@@ -125,13 +125,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => handleNavigate({ screen: 'home' })}
-            className="flex items-center cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] rounded"
+            className="flex items-center gap-3 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] rounded-xl group"
+            aria-label="Hummingbird Fuel Home"
           >
-            <img
-              alt="Hummingbird Fuel Logo"
-              className="h-8 w-auto object-contain"
-              src="https://lh3.googleusercontent.com/aida/AEtjO1XLi-jZTCiky9IhQb5zJtiwBMYASXOAJz0tXIAmozXDKLUJR9cLuI8CkR9v8CmnnDSOL5OmSZBLwDpNBGBn_iYOzf24lBrOSrlImaJPdYgqQAw_CcUI92BTyL9nSgtF8Mx9Z-DyaAbWa4fQcSweeu-ngQpmAzUWVSwvatt8n4EKrLSGrb0SrvuBEiWR3sPY9gcv7YWSp7A_4gbLn0qemdhqZBrresFpKgqJd-hL6NCPM5DaHCMAU-z0gQ"
-            />
+            <div className="h-10 px-1.5 rounded-xl bg-white flex items-center justify-center border border-[#ff5a1f]/40 shadow-[0_0_14px_rgba(255,90,31,0.2)] group-hover:border-[#ff5a1f] group-hover:shadow-[0_0_18px_rgba(255,90,31,0.35)] transition-all overflow-hidden shrink-0">
+              <img
+                alt="Hummingbird Fuel Logo"
+                className="h-9 w-auto object-contain"
+                src="/assets/aistudio/HummingbirdFuel_3452be21.png"
+              />
+            </div>
+            <span className="font-['Space_Grotesk'] text-lg xl:text-xl font-bold tracking-tight text-[#e5e1e4] hidden lg:inline-block whitespace-nowrap">
+              HUMMINGBIRD<span className="text-[#ff5a1f]">.FUEL</span>
+            </span>
           </button>
         </div>
 

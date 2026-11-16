@@ -33,14 +33,19 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-5 flex flex-col items-start gap-4">
             <button
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 cursor-pointer text-left"
+              className="flex items-center gap-3 cursor-pointer text-left group"
               title="Hummingbird Fuel"
             >
-              <img
-                alt="Hummingbird Fuel Logo"
-                className="h-8 w-auto object-contain"
-                src="https://lh3.googleusercontent.com/aida/AEtjO1XLi-jZTCiky9IhQb5zJtiwBMYASXOAJz0tXIAmozXDKLUJR9cLuI8CkR9v8CmnnDSOL5OmSZBLwDpNBGBn_iYOzf24lBrOSrlImaJPdYgqQAw_CcUI92BTyL9nSgtF8Mx9Z-DyaAbWa4fQcSweeu-ngQpmAzUWVSwvatt8n4EKrLSGrb0SrvuBEiWR3sPY9gcv7YWSp7A_4gbLn0qemdhqZBrresFpKgqJd-hL6NCPM5DaHCMAU-z0gQ"
-              />
+              <div className="h-12 px-2 rounded-xl bg-white flex items-center justify-center border border-[#ff5a1f]/35 shadow-[0_0_16px_rgba(255,90,31,0.18)] group-hover:border-[#ff5a1f] transition-all overflow-hidden shrink-0">
+                <img
+                  alt="Hummingbird Fuel Logo"
+                  className="h-10 w-auto object-contain"
+                  src="/assets/aistudio/HummingbirdFuel_3452be21.png"
+                />
+              </div>
+              <span className="font-['Space_Grotesk'] text-xl font-bold tracking-tight text-[#e5e1e4] whitespace-nowrap">
+                HUMMINGBIRD<span className="text-[#ff5a1f]">.FUEL</span>
+              </span>
             </button>
 
             <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 max-w-md leading-relaxed">
