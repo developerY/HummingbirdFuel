@@ -170,15 +170,6 @@ export default function App() {
               onSimulateSpray={() => setIsSprayDemoOpen(true)}
             />
 
-            <IntroVideoSection
-              onOrderClick={() => {
-                handleNavigateRoute({ screen: 'store', subpage: 'all' });
-              }}
-              onExploreScienceClick={() => {
-                handleNavigateRoute({ screen: 'science' });
-              }}
-            />
-
             <MicrodoseCalculator onSimulateSpray={() => setIsSprayDemoOpen(true)} />
 
             <CircadianProtocol onLearnMore={() => handleNavigateRoute({ screen: 'science' })} />
@@ -284,6 +275,14 @@ export default function App() {
             <FinalBanner
               onGetStarted={() => handleNavigateRoute({ screen: 'store', subpage: 'all' })}
               onTalkToBiohacker={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            />
+            <IntroVideoSection
+              onOrderClick={() => {
+                handleNavigateRoute({ screen: 'store', subpage: 'all' });
+              }}
+              onExploreScienceClick={() => {
+                handleNavigateRoute({ screen: 'science' });
+              }}
             />
           </>
         )}
