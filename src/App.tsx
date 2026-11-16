@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { Breadcrumbs } from './components/Breadcrumbs';
 import { CommandPalette } from './components/CommandPalette';
 import { Hero } from './components/Hero';
+import { IntroVideoSection } from './components/IntroVideoSection';
 import { MicrodoseCalculator } from './components/MicrodoseCalculator';
 import { CircadianProtocol } from './components/CircadianProtocol';
 import { DeliveryPhysics } from './components/DeliveryPhysics';
@@ -167,6 +168,15 @@ export default function App() {
                 handleNavigateRoute({ screen: 'science' });
               }}
               onSimulateSpray={() => setIsSprayDemoOpen(true)}
+            />
+
+            <IntroVideoSection
+              onOrderClick={() => {
+                handleNavigateRoute({ screen: 'store', subpage: 'all' });
+              }}
+              onExploreScienceClick={() => {
+                handleNavigateRoute({ screen: 'science' });
+              }}
             />
 
             <MicrodoseCalculator onSimulateSpray={() => setIsSprayDemoOpen(true)} />
