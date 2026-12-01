@@ -19,10 +19,10 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 
   const screenLabels: Record<string, string> = {
     store: 'Store',
-    science: 'Science • Sublingual Delivery',
-    cyberphysical: 'Cyber-Physical Systems',
-    fuel: 'Science • Sublingual Delivery',
-    contact: 'Contact & Concierge',
+    science: 'Science · Precision Microdosing',
+    cyberphysical: 'Closed-Loop Bio-Control Architecture',
+    fuel: 'Science · Precision Microdosing',
+    contact: 'Contact & Lab Inquiry',
   };
 
   const subpageLabels: Record<string, string> = {
@@ -36,12 +36,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   };
 
   const subtabLabels: Record<string, string> = {
-    overview: '01. Reality Matrix',
-    ingestion: '02. Sensors & Pipeline',
-    algorithm: '03. Bateman PK/PD Simulator',
-    delivery: '04. McCarthy Hardware & Spray Kinetics',
-    clinical: '05. Clinical Verticals (ADHD / Oncology)',
-    regulatory: '06. 2026 FDA Section 520(o) Engine',
+    overview: '01. Scientific Foundations',
+    algorithm: '02. Bateman PK/PD & UMP Bio-Simulator',
+    ingestion: '03. Wearables, PSG Blind Spot & Bayesian AI',
+    delivery: '04. Rust Stack, Hybrid AI & Spray Spec',
+    clinical: '03. Wearables & Bayesian AI',
+    regulatory: '05. 2026 Compliance & Safety Gates',
   };
 
   const handleCopyCurrentLink = () => {

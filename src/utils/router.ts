@@ -167,25 +167,25 @@ export const NAV_DESTINATIONS: NavDestination[] = [
   },
   {
     id: 'page-science',
-    title: 'Science • Sublingual Cellular Delivery',
+    title: 'Science · Precision Circadian Microdosing',
     category: 'Pages',
-    description: 'Direct lingual venous conduit vs. hepatic first-pass loss, AM/PM matrices, and wearable telemetry',
+    description: 'Bateman pharmacokinetics, McCarthy 2025 spray vs. buccal gum calibration, PSG sleep evidence, and citations',
     icon: 'biotech',
     route: { screen: 'science' },
-    keywords: ['science', 'sublingual', 'mucosa', 'absorption', 'delivery', 'bioavailability', 'formulations']
+    keywords: ['science', 'microdosing', 'bateman', 'mccarthy', 'buccal gum', 'absorption', 'formulations', 'citations']
   },
   {
     id: 'page-cyberphysical',
-    title: 'Cyber-Physical Systems & Clinical Explorer',
+    title: 'Closed-Loop Bio-Control & Technical Architecture',
     category: 'Pages',
-    description: 'Closed-loop Bateman PK/PD simulator, ISF sensors, McCarthy 2025 RCT, ADHD/oncology, and FDA engine',
+    description: 'Live Bateman PK/PD + Borbély–UMP bio-simulator, 2D Bayesian filter, Rust/UniFFI + 3-tier AI stack, and 2026 safety gates',
     icon: 'memory',
     route: { screen: 'cyberphysical', subtab: 'overview' },
-    keywords: ['cyber-physical', 'pk/pd', 'clinical', 'bateman', 'simulator', 'fda', 'mccarthy', 'hardware']
+    keywords: ['cyber-physical', 'pk/pd', 'bateman', 'ump', 'borbely', 'simulator', 'bayesian', 'rust', 'uniffi', 'fda']
   },
   {
     id: 'page-store',
-    title: 'Store • Full Catalog & Hardware',
+    title: 'Store · Full Catalog & Hardware',
     category: 'Pages',
     description: '24H Mastery Kits, AM Day Fuel, PM Night Reset, and Aviation Titanium hardware',
     icon: 'storefront',
@@ -194,74 +194,64 @@ export const NAV_DESTINATIONS: NavDestination[] = [
   },
   {
     id: 'page-contact',
-    title: 'Contact Biohacker Clinical Concierge',
+    title: 'Contact & Lab Specialists',
     category: 'Pages',
-    description: 'Direct inquiry for customized circadian dosing protocols and enterprise inquiries',
+    description: 'Direct inquiry for circadian dosing protocols, lab documentation, and intro video',
     icon: 'support_agent',
     route: { screen: 'contact' },
-    keywords: ['contact', 'support', 'help', 'email', 'concierge', 'advisory']
+    keywords: ['contact', 'support', 'help', 'email', 'lab', 'video']
   },
 
-  // Cyber-Physical Sub-Modules
+  // Scientific & Technical Sub-Modules
   {
     id: 'cp-overview',
-    title: 'Cyber-Physical > Overview & Reality Matrix',
+    title: 'Bio-Control > 01. Scientific Foundations & Evidence Calibration',
     category: 'Cyber-Physical Modules',
-    description: '6-dimension matrix comparing 2026 Wearable Delivery vs true Cyber-Physical Systems',
+    description: 'McCarthy 2025 spray PK calibration, Antonio 2024 delay myth debunk, ISSN sport trade-off, and sub-10s logging UX',
     icon: 'grid_view',
     route: { screen: 'cyberphysical', subtab: 'overview' },
-    keywords: ['reality matrix', 'comparison', 'speculative', 'latency', 'cyber-physical', 'overview'],
-    badge: 'Reality Matrix'
-  },
-  {
-    id: 'cp-sensors',
-    title: 'Cyber-Physical > Sensors & OS Ingestion',
-    category: 'Cyber-Physical Modules',
-    description: 'ISF microneedles vs optical PPG, 60m wake latency buffer, and SDNN vs RMSSD filtering',
-    icon: 'sensors',
-    route: { screen: 'cyberphysical', subtab: 'ingestion' },
-    keywords: ['sensors', 'isf', 'microneedle', 'ppg', 'latency', 'wake buffer', 'hrv', 'sdnn', 'rmssd'],
-    badge: 'Sensors'
+    keywords: ['foundations', 'mccarthy', 'antonio', 'issn', 'guardrails', 'logging', 'overview'],
+    badge: 'Foundations'
   },
   {
     id: 'cp-simulator',
-    title: 'Cyber-Physical > Bateman PK/PD Simulator',
+    title: 'Bio-Control > 02. Live Bateman PK/PD & Borbély–UMP Simulator',
     category: 'Cyber-Physical Modules',
-    description: 'Live interactive Bateman superposition curves, CYP1A2 genotypes, and Borbély UMP alertness',
+    description: 'Interactive 20h active caffeine & alertness simulator across CYP1A2 phenotypes, sleep debt, spray & buccal gum',
     icon: 'query_stats',
     route: { screen: 'cyberphysical', subtab: 'algorithm' },
-    keywords: ['bateman', 'simulator', 'pk/pd', 'pharmacokinetics', 'cyp1a2', 'genotype', 'alertness', 'borbely', 'curve'],
+    keywords: ['bateman', 'simulator', 'pk/pd', 'pharmacokinetics', 'cyp1a2', 'alertness', 'borbely', 'ump', 'curve'],
     badge: 'Live Simulator'
   },
   {
-    id: 'cp-spray',
-    title: 'Cyber-Physical > McCarthy 2025 Hardware & Spray Kinetics',
+    id: 'cp-sensors',
+    title: 'Bio-Control > 03. Wearables, PSG Blind Spot & 2D Bayesian AI',
     category: 'Cyber-Physical Modules',
-    description: 'McCarthy et al. 2025 double-blind RCT trial results and sub-5-micron piezoelectric actuation',
-    icon: 'air',
-    route: { screen: 'cyberphysical', subtab: 'delivery' },
-    keywords: ['spray', 'mccarthy', 'rct', 'trial', 'piezoelectric', 'solenoid', 'droplet', 'dv50', 'kinetics'],
-    badge: 'McCarthy Hardware'
+    description: '28-day Student-t (ν=3) half-life filter, Gardiner 2025 PSG blind spot, SDNN/RMSSD isolation, and Dec 2026 wearable matrix',
+    icon: 'sensors',
+    route: { screen: 'cyberphysical', subtab: 'ingestion' },
+    keywords: ['wearables', 'bayesian', 'student-t', 'psg', 'gardiner', 'hrv', 'sdnn', 'rmssd', 'healthkit', 'oura', 'whoop', 'garmin'],
+    badge: 'Bayesian AI'
   },
   {
-    id: 'cp-clinical',
-    title: 'Cyber-Physical > Clinical Verticals (ADHD & Oncology)',
+    id: 'cp-stack',
+    title: 'Bio-Control > 04. Rust Core, 3-Tier Hybrid AI & Spray Engineering',
     category: 'Cyber-Physical Modules',
-    description: 'ADHD tachyphylaxis vs steady micro-titration & oncology circadian chronotherapy gating',
-    icon: 'healing',
-    route: { screen: 'cyberphysical', subtab: 'clinical' },
-    keywords: ['adhd', 'oncology', 'cancer', 'chronotherapy', 'tachyphylaxis', 'methylphenidate', 'clinical'],
-    badge: 'Clinical Verticals'
+    description: '4-stage closed-loop stack (Swift/Kotlin + Rust UniFFI), on-device Foundation Models / Gemini Nano, Live Activity, and 500 mg DSHEA spray spec',
+    icon: 'memory',
+    route: { screen: 'cyberphysical', subtab: 'delivery' },
+    keywords: ['rust', 'uniffi', 'hybrid ai', 'gemini nano', 'foundation models', 'jitai', 'live activity', 'widgetkit', 'spray', 'dshea'],
+    badge: 'Tech Stack'
   },
   {
     id: 'cp-regulatory',
-    title: 'Cyber-Physical > 2026 FDA Section 520(o) Engine',
+    title: 'Bio-Control > 05. 2026 Compliance Matrix & Rust Safety Gates',
     category: 'Cyber-Physical Modules',
-    description: 'Interactive FDA regulatory diagnostic engine under 21st Century Cures Act & SaMD rules',
+    description: 'Interactive 4-gate pharmacological safety tester plus FDA Jan 2026, EU MDR/AI Act, FTC HBNR, Apple 5.1.3, Play API 36, and GDPR/MHMDA controls',
     icon: 'gavel',
     route: { screen: 'cyberphysical', subtab: 'regulatory' },
-    keywords: ['fda', 'regulatory', 'section 520', 'cures act', 'samd', 'combination product', '510k', 'law'],
-    badge: 'FDA Engine'
+    keywords: ['fda', 'regulatory', 'compliance', 'safety gate', 'fluvoxamine', 'eu mdr', 'ftc', 'cloudkit', 'gdpr', 'mhmda'],
+    badge: 'Safety & 2026 Rules'
   },
 
   // Store Subpages & Categories

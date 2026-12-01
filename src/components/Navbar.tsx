@@ -115,7 +115,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     });
   };
 
-  const isScienceActive = currentRoute.screen === 'fuel';
+  const isScienceActive =
+    currentRoute.screen === 'fuel' ||
+    currentRoute.screen === 'science' ||
+    currentRoute.screen === 'cyberphysical';
   const isStoreActive = currentRoute.screen === 'store';
 
   return (
@@ -237,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           AM Cognitive Day Fuel
                         </div>
                         <div className="font-['Manrope'] text-[11px] text-[#8d90a5]">
-                          Lion's Mane + 5mg Micro-Alkaloid Velocity
+                          Lion's Mane + 10 mg Metered Microdose Spray
                         </div>
                       </div>
                     </button>
@@ -302,7 +305,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center">
               <button
                 type="button"
-                onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'overview' })}
+                onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'overview' })}
                 className={`font-['Manrope'] text-[14px] lg:text-[15px] transition-all cursor-pointer relative py-2 focus:outline-none select-none ${
                   isScienceActive ? 'text-[#ff5a1f] font-semibold' : 'text-[#e4beb3]/80 hover:text-[#e5e1e4]'
                 }`}
@@ -326,22 +329,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 <div className="rounded-2xl bg-[#14151b] border border-[#282a36] shadow-2xl p-4">
                   <div className="text-[10px] font-['JetBrains_Mono'] text-[#ffb59e] uppercase tracking-wider px-3 py-1 font-bold border-b border-[#282a36]/60 flex items-center justify-between mb-3">
-                    <span>Science Subpage Explorer</span>
+                    <span>Science &amp; Engineering Explorer</span>
                     <span className="text-[9px] text-[#8d90a5]">Direct URL Deep-Links</span>
                   </div>
 
                   <div className="grid grid-cols-1 gap-3">
-                    {/* Subpage 1: Cyber-Physical Architecture */}
+                    {/* Subpage 1: Closed-Loop Circadian Bio-Control Architecture */}
                     <div className="p-3 rounded-xl bg-[#1a1b22] border border-[#ff5a1f]/30">
                       <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-[#ff5a1f] animate-pulse"></span>
-                          <span className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4]">
-                            Subpage 01: Cyber-Physical Systems &amp; Clinical Reality
-                          </span>
-                        </div>
+                        <span className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4]">
+                          Subpage 01: Closed-Loop Bio-Control &amp; Technical Stack
+                        </span>
                         <button
-                          onClick={(e) => handleCopyLink(e, { screen: 'fuel', subpage: 'cyberphysical', subtab: 'overview' })}
+                          onClick={(e) => handleCopyLink(e, { screen: 'cyberphysical', subtab: 'overview' })}
                           title="Copy deep link to subpage"
                           className="text-[#8d90a5] hover:text-[#ff5a1f] text-[10px] font-['JetBrains_Mono'] flex items-center gap-0.5 cursor-pointer"
                         >
@@ -352,66 +352,55 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                       <div className="grid grid-cols-2 gap-1.5 text-[11px] font-['Manrope']">
                         <button
-                          onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'overview' })}
+                          onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'overview' })}
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">grid_view</span>
-                          <span className="truncate">Reality Matrix</span>
+                          <span className="truncate">Scientific Foundations</span>
                         </button>
 
                         <button
-                          onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'ingestion' })}
-                          className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
-                        >
-                          <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">sensors</span>
-                          <span className="truncate">Sensors &amp; Pipeline</span>
-                        </button>
-
-                        <button
-                          onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'algorithm' })}
+                          onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'algorithm' })}
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">query_stats</span>
-                          <span className="truncate">Bateman Simulator</span>
+                          <span className="truncate">PK/PD Bio-Simulator</span>
                         </button>
 
                         <button
-                          onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'delivery' })}
+                          onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'ingestion' })}
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
-                          <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">air</span>
-                          <span className="truncate">McCarthy Hardware</span>
+                          <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">sensors</span>
+                          <span className="truncate">Wearables &amp; Bayesian AI</span>
                         </button>
 
                         <button
-                          onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'clinical' })}
+                          onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'delivery' })}
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
-                          <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">biotech</span>
-                          <span className="truncate">ADHD &amp; Oncology</span>
+                          <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">memory</span>
+                          <span className="truncate">Rust Stack, AI &amp; Spray</span>
                         </button>
 
                         <button
-                          onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'regulatory' })}
-                          className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
+                          onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'regulatory' })}
+                          className="col-span-2 p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">gavel</span>
-                          <span className="truncate">2026 FDA Engine</span>
+                          <span className="truncate">2026 Compliance Matrix &amp; Rust Safety Gate Tester</span>
                         </button>
                       </div>
                     </div>
 
-                    {/* Subpage 2: Sublingual Cellular Delivery */}
+                    {/* Subpage 2: Pharmacokinetics & Microdosing Science */}
                     <div className="p-3 rounded-xl bg-[#1a1b22] border border-[#00f0ff]/30">
                       <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-[#00f0ff]"></span>
-                          <span className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4]">
-                            Subpage 02: Sublingual Bio-Delivery &amp; Formulations
-                          </span>
-                        </div>
+                        <span className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4]">
+                          Subpage 02: Precision Microdosing &amp; Delivery Science
+                        </span>
                         <button
-                          onClick={(e) => handleCopyLink(e, { screen: 'fuel', subpage: 'delivery' })}
+                          onClick={(e) => handleCopyLink(e, { screen: 'science' })}
                           title="Copy deep link to subpage"
                           className="text-[#8d90a5] hover:text-[#00f0ff] text-[10px] font-['JetBrains_Mono'] flex items-center gap-0.5 cursor-pointer"
                         >
@@ -421,14 +410,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
 
                       <p className="font-['Manrope'] text-[11px] text-[#8d90a5] mb-2 leading-relaxed">
-                        90-second venous bypass eliminating hepatic first-pass loss, AM/PM molecular matrix, and human wearable telemetry data.
+                        Bateman compartmental kinetics, McCarthy 2025 spray vs. buccal gum calibration, PSG sleep evidence, and peer-reviewed literature.
                       </p>
 
                       <button
-                        onClick={() => handleNavigate({ screen: 'fuel', subpage: 'delivery' })}
+                        onClick={() => handleNavigate({ screen: 'science' })}
                         className="w-full py-1.5 px-3 rounded-lg bg-[#00f0ff]/10 hover:bg-[#00f0ff]/20 text-[#00f0ff] font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider text-center cursor-pointer transition-colors"
                       >
-                        Open Sublingual Bio-Delivery Page →
+                        Open Microdosing Science Page &rarr;
                       </button>
                     </div>
                   </div>
@@ -561,55 +550,49 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {mobileScienceExpanded && (
-              <div className="mt-3 pl-2 space-y-2 border-l-2 border-[#ff5a1f]/40 font-['Manrope'] text-xs">
+              <div className="mt-3 pl-2 space-y-2 border-l border-[#ff5a1f]/40 font-['Manrope'] text-xs">
                 <div className="text-[10px] font-['JetBrains_Mono'] text-[#ffb59e] uppercase tracking-wider font-bold">
-                  Subpage 01 • Cyber-Physical Architecture
+                  Subpage 01 · Closed-Loop Bio-Control
                 </div>
                 <button
-                  onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'overview' })}
+                  onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'overview' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • Reality Matrix
+                  · Scientific Foundations &amp; Evidence
                 </button>
                 <button
-                  onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'ingestion' })}
+                  onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'algorithm' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • Sensors &amp; Pipeline
+                  · Bateman PK/PD &amp; UMP Bio-Simulator
                 </button>
                 <button
-                  onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'algorithm' })}
+                  onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'ingestion' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • Bateman PK/PD Simulator
+                  · Wearables, PSG Blind Spot &amp; Bayesian AI
                 </button>
                 <button
-                  onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'delivery' })}
+                  onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'delivery' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • Spray Kinetics &amp; McCarthy Hardware
+                  · Rust Stack, 3-Tier AI &amp; Spray Engineering
                 </button>
                 <button
-                  onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'clinical' })}
+                  onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'regulatory' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • ADHD &amp; Oncology Verticals
-                </button>
-                <button
-                  onClick={() => handleNavigate({ screen: 'fuel', subpage: 'cyberphysical', subtab: 'regulatory' })}
-                  className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
-                >
-                  • 2026 FDA Section 520(o) Engine
+                  · 2026 Compliance Matrix &amp; Safety Gates
                 </button>
 
                 <div className="pt-2 text-[10px] font-['JetBrains_Mono'] text-[#00f0ff] uppercase tracking-wider font-bold">
-                  Subpage 02 • Cellular Delivery
+                  Subpage 02 · Microdosing Science
                 </div>
                 <button
-                  onClick={() => handleNavigate({ screen: 'fuel', subpage: 'delivery' })}
+                  onClick={() => handleNavigate({ screen: 'science' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#00f0ff]"
                 >
-                  • Sublingual Venous Conduit &amp; Matrices
+                  · Bateman Kinetics, Spray vs. Gum &amp; Literature
                 </button>
               </div>
             )}

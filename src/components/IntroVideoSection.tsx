@@ -263,7 +263,7 @@ export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
               Meet <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5a1f] to-[#ffb77f]">Hummingbird Fuel</span>
             </h2>
             <p className="font-['Manrope'] text-sm sm:text-base text-[#e4beb3]/80 mt-2 leading-relaxed">
-              Watch how precision sublingual micro-mist delivery bypasses digestive lag to give you clean circadian focus all day and restorative sleep at night.
+              Watch how exact 10 mg metered fractionation and sleep-constrained pharmacokinetic modeling deliver steady daytime alertness while protecting restorative sleep at night.
             </p>
           </div>
 

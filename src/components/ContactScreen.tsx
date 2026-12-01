@@ -3,27 +3,28 @@ import React, { useState } from 'react';
 export const ContactScreen: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedCoa, setSelectedCoa] = useState<string | null>(null);
+  const [submitRef, setSubmitRef] = useState<string | null>(null);
 
   const faqs = [
     {
-      q: 'How quickly does the sublingual mist absorb compared to coffee or pills?',
-      a: 'Unlike swallowed pills or energy drinks that must transit the digestive tract and get metabolized by the liver over 45-60 minutes, Hummingbird Fuel nano-droplets absorb directly into the sublingual mucosa within 90 seconds. Clinical telemetry records initial cerebral bioavailability at 90 seconds, with zero digestive irritation.'
+      q: 'How does the metered microdose spray compare pharmacologically to coffee or buccal gum?',
+      a: 'Oral caffeine is already ~99% bioavailable with negligible first-pass loss. Per McCarthy et al. (Feb 2025, n = 14), oral sprays match swallowed beverages in blood Tmax (~90 min, kₐ = 2.06 /h) because liquid mist is swallowed rapidly. The spray’s real advantage is exact 10 mg metered dose determinism—eliminating retail coffee’s 8–9× variance, liquid bloat, and sugar. When ~10–15 minute rapid onset is required, buccal chewing gum chewed ≥5 minutes (kₐ = 3.21 /h) provides true mucosal uptake.'
     },
     {
-      q: 'Will the AM Day Fuel formula cause a rapid heart rate or jitters?',
-      a: 'No. The AM formula combines micro-calibrated natural caffeine alkaloids with Lion\'s Mane hericenones and methylated B-complex. Because the dosage is strictly metered (0.12ml calibrated per spray), it eliminates the adrenergic heart spike typically triggered by 200mg+ energy drink megadoses.'
+      q: 'Will the AM Day Fuel formula cause jitters or impair nighttime sleep?',
+      a: 'When timed via the closed-loop Bateman PK and Borbély–UMP model, front-loaded 10–40 mg microdoses keep active body load below the 180 mg jitter ceiling (~3.8 mg/L) and clear active caffeine to ≤50 mg (≤35 mg for slow CYP1A2 metabolizers) by target bedtime, avoiding the sympathetic spikes and deep-sleep suppression seen with 200+ mg boluses.'
     },
     {
       q: 'Does Hummingbird Fuel break intermittent fasting?',
-      a: 'No. Both the AM Day Fuel and PM Night Reset formulas contain zero grams of sugar, zero glycemic impact (Glycemic Index: 0.0), and negligible calories (<0.5 kcal per microdose). It does not disrupt autophagy, insulin sensitivity, or fasting windows.'
+      a: 'No. Both the AM Day Fuel and PM Night Reset formulas contain zero grams of sugar, zero glycemic impact (Glycemic Index: 0.0), and negligible calories (<0.5 kcal per microdose).'
     },
     {
       q: 'Does the PM Night Reset spray contain synthetic melatonin?',
-      a: 'No synthetic melatonin is included. Synthetic melatonin frequently causes morning grogginess, down-regulates endogenous pineal production, and leads to dependency. Instead, the PM formula uses high-purity L-Theanine, Chelated Magnesium Bisglycinate, and apigenin botanicals to stimulate natural GABAergic tone and vagal descent.'
+      a: 'No synthetic melatonin is included. Instead, the PM formula combines L-Theanine, Chelated Magnesium Bisglycinate, and chamomile apigenin alongside your personalized afternoon caffeine cutoff to support evening relaxation and natural sleep wellness.'
     },
     {
-      q: 'How many sprays are in each pocket canister and how long does it last?',
-      a: 'Each aviation-grade aluminum flask contains 90 calibrated sprays. With standard daily dosing (2 sprays in the morning for Day Fuel, or 2 sprays before bed for Night Reset), a single canister provides a generous 45-day supply.'
+      q: 'How many sprays are in each safety-capped pocket flask?',
+      a: 'Aligned with FDA’s 2018 Highly Concentrated Caffeine Guidance and DSHEA 21 CFR § 101.36, the sealed, non-refillable child-resistant flask carries a hard maximum payload of 500 mg (50 metered 10 mg actuations)—keeping even an entire bottle well below 1 g clinical toxicity thresholds.'
     }
   ];
 
@@ -108,10 +109,15 @@ export const ContactScreen: React.FC = () => {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                alert('Transmission received by our bio-optimization engineers. Reference #HF-' + Math.floor(100000 + Math.random() * 900000));
+                setSubmitRef('HF-' + Math.floor(100000 + Math.random() * 900000));
               }}
               className="flex flex-col gap-4"
             >
+              {submitRef && (
+                <div className="p-3.5 rounded-lg bg-[#00f0ff]/10 border border-[#00f0ff]/40 text-xs font-['JetBrains_Mono'] text-[#00f0ff]">
+                  Inquiry logged by our bio-optimization team. Reference #{submitRef}.
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-['JetBrains_Mono'] text-[#8d90a5] block mb-1">Your Full Name</label>

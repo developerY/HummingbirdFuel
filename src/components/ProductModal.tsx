@@ -66,8 +66,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <span className="text-[#e5e1e4]">{product.spraysCount}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#8d90a5]">Bio-Uptake:</span>
-                <span className="text-[#ffb77f]">&lt;90 seconds</span>
+                <span className="text-[#8d90a5]">Oral Bioavailability:</span>
+                <span className="text-[#ffb77f]">~99% (10 mg/spray)</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#8d90a5]">Flavor Note:</span>

@@ -18,19 +18,11 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="absolute -top-32 right-10 w-96 h-96 rounded-full bg-[#00f0ff]/5 blur-[120px] pointer-events-none"></div>
 
       <div className="w-full max-w-[1280px] mx-auto px-5 md:px-12 relative z-10">
-        {/* Top Telemetry Micro-Badge */}
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#121318] border border-[#282a36] shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#ff5a1f] animate-ping"></span>
-            <span className="font-['JetBrains_Mono'] text-xs text-[#ffb59e] uppercase tracking-widest font-semibold">
-              Next-Gen Bio-Enhancement
-            </span>
-          </div>
-
-          <div className="hidden sm:inline-flex items-center gap-1.5 font-['JetBrains_Mono'] text-xs text-[#8d90a5] px-3 py-1 rounded-md bg-[#1c1b1d] border border-[#282a36]">
-            <span className="material-symbols-outlined text-[15px] text-[#ffb95a]">bolt</span>
-            <span>PATENTED SUBLINGUAL DELIVERY</span>
-          </div>
+        {/* Top Telemetry Line */}
+        <div className="flex flex-wrap items-center gap-3 mb-6 text-xs font-['JetBrains_Mono'] text-[#ffb59e]">
+          <span>Closed-Loop Circadian Bio-Control</span>
+          <span aria-hidden="true" className="text-[#8d90a5]">·</span>
+          <span className="text-[#8d90a5]">10 mg Metered Microdose Titration</span>
         </div>
 
         {/* Main Hero Grid */}
@@ -51,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({
             </h1>
 
             <p className="font-['Manrope'] text-base md:text-lg text-[#e4beb3]/90 max-w-xl mb-8 leading-relaxed">
-              Artificial Intelligent Microdose Energy Spray. Master your metabolic trajectory: Clean, crash-free cognitive fuel all day, and rapid sublingual neuro-reset for deep regenerative sleep at night.
+              Precision 10 mg microdose energy spray paired with closed-loop circadian pharmacokinetics. Sustain steady daytime alertness below the 180 mg jitter ceiling while clearing active load to &le;50 mg before bedtime for restorative sleep wellness.
             </p>
 
             {/* CTA Pod */}
@@ -76,10 +68,10 @@ export const Hero: React.FC<HeroProps> = ({
 
               <button
                 onClick={onSimulateSpray}
-                title="Trigger Nano-Mist Dispersion Simulation"
+                title="Trigger 10 mg Metered Mist Dispersion Simulation"
                 className="inline-flex items-center justify-center gap-2 px-4 py-4 rounded-lg bg-[#1a1c24] border border-[#ff5a1f]/30 text-[#ffb77f] hover:text-[#fff] hover:bg-[#ff5a1f]/20 font-['JetBrains_Mono'] text-xs uppercase tracking-wider transition-all cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[18px] text-[#ff5a1f] animate-pulse">air</span>
+                <span className="material-symbols-outlined text-[18px] text-[#ff5a1f]">air</span>
                 <span className="hidden xl:inline">Test Mist</span>
               </button>
             </div>
@@ -87,27 +79,31 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Micro Dose Telemetry Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full pt-2">
               <div className="p-3.5 rounded-lg bg-[#121318] border border-[#282a36]">
-                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5] uppercase">Sugar Content</div>
-                <div className="font-['Space_Grotesk'] text-xl font-bold text-[#ffb59e]">
-                  0.0<span className="font-['JetBrains_Mono'] text-xs font-normal">g</span>
+                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Sugar Content</div>
+                <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#ffb59e]">
+                  0.0<span className="text-xs font-normal">g</span>
                 </div>
               </div>
 
               <div className="p-3.5 rounded-lg bg-[#121318] border border-[#282a36]">
-                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5] uppercase">Absorption</div>
-                <div className="font-['Space_Grotesk'] text-xl font-bold text-[#ffb77f]">
-                  &lt;90<span className="font-['JetBrains_Mono'] text-xs font-normal">sec</span>
+                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Metered Dose</div>
+                <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#ffb77f]">
+                  10<span className="text-xs font-normal">mg/spray</span>
                 </div>
               </div>
 
               <div className="p-3.5 rounded-lg bg-[#121318] border border-[#282a36]">
-                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5] uppercase">Crash Index</div>
-                <div className="font-['Space_Grotesk'] text-xl font-bold text-[#e5e1e4]">ZERO</div>
+                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Bedtime Ceiling</div>
+                <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#00f0ff]">
+                  &le;50<span className="text-xs font-normal">mg</span>
+                </div>
               </div>
 
               <div className="p-3.5 rounded-lg bg-[#121318] border border-[#282a36]">
-                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5] uppercase">Circadian Sync</div>
-                <div className="font-['Space_Grotesk'] text-xl font-bold text-[#00f0ff]">100%</div>
+                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Flask Safety Cap</div>
+                <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#e5e1e4]">
+                  500<span className="text-xs font-normal">mg max</span>
+                </div>
               </div>
             </div>
           </div>
@@ -116,7 +112,7 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="lg:col-span-5 relative flex items-center justify-center">
             <div className="relative w-full aspect-square max-w-[480px] flex items-center justify-center">
               {/* Radiating Energy Rings */}
-              <div className="absolute inset-0 rounded-full bg-[#2a2a2c]/40 animate-pulse pointer-events-none"></div>
+              <div className="absolute inset-0 rounded-full bg-[#2a2a2c]/40 pointer-events-none"></div>
               <div className="absolute inset-4 rounded-full border border-[#ff5a1f]/20 pointer-events-none animate-spin" style={{ animationDuration: '40s' }}></div>
               <div className="absolute inset-8 rounded-full bg-[#121318]/90 shadow-2xl flex items-center justify-center overflow-hidden border border-[#282a36]">
                 <img
@@ -126,17 +122,17 @@ export const Hero: React.FC<HeroProps> = ({
                 />
               </div>
 
-              {/* Overlapping Floating Nano-Mist HUD Tag */}
+              {/* Overlapping Floating Metered Dose HUD Tag */}
               <div className="absolute -bottom-3 -left-2 sm:-left-4 p-3.5 rounded-xl bg-[#121318]/95 backdrop-blur-xl border border-[#282a36] shadow-xl flex items-center gap-3 max-w-xs transition-transform hover:-translate-y-1">
                 <div className="w-10 h-10 rounded-lg bg-[#ff5a1f]/20 flex items-center justify-center text-[#ff5a1f] shrink-0 border border-[#ff5a1f]/30">
                   <span className="material-symbols-outlined text-[24px]">air</span>
                 </div>
                 <div className="min-w-0">
                   <div className="font-['JetBrains_Mono'] text-[10px] text-[#ffb59e] uppercase font-bold tracking-wider">
-                    Sublingual Micro-Mist
+                    Metered Microdose Spray
                   </div>
                   <div className="font-['Manrope'] text-xs font-medium text-[#e5e1e4] truncate">
-                    99.8% Mucosal Bio-Uptake
+                    10 mg Exact Actuation · ~99% Bioavailable
                   </div>
                 </div>
               </div>
@@ -145,7 +141,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="absolute -top-3 -right-2 sm:-right-4 p-3.5 rounded-xl bg-[#121318]/95 backdrop-blur-xl border border-[#282a36] shadow-xl flex items-center gap-2.5 transition-transform hover:-translate-y-1">
                 <span className="material-symbols-outlined text-[#ffb95a] text-[20px]">schedule</span>
                 <span className="font-['JetBrains_Mono'] text-xs font-semibold text-[#e5e1e4] uppercase tracking-wider">
-                  Day / Night Sync
+                  Bateman PK · UMP Sync
                 </span>
               </div>
             </div>

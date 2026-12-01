@@ -34,10 +34,9 @@ export const CyberPhysicalScreen: React.FC<CyberPhysicalScreenProps> = ({
       <div className="w-full max-w-[1280px] mx-auto px-5 md:px-12">
         {/* Page Top Actions Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#282a36]">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff5a1f] animate-pulse"></span>
-            <span className="font-['Space_Grotesk'] text-sm sm:text-base font-bold text-[#e5e1e4] uppercase tracking-wider">
-              Clinical Reality &amp; Architecture Engine
+          <div className="flex items-center gap-2 text-xs font-['JetBrains_Mono'] text-[#ffb59e]">
+            <span className="font-['Space_Grotesk'] text-sm sm:text-base font-bold text-[#e5e1e4]">
+              Closed-Loop Circadian Bio-Control Architecture
             </span>
           </div>
 
@@ -45,10 +44,10 @@ export const CyberPhysicalScreen: React.FC<CyberPhysicalScreenProps> = ({
             {onNavigateToScience && (
               <button
                 onClick={onNavigateToScience}
-                className="text-xs font-['JetBrains_Mono'] text-[#8d90a5] hover:text-[#00f0ff] flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#16171d] border border-[#282a36] hover:border-[#00f0ff]/40 transition-all cursor-pointer"
+                className="text-xs font-['JetBrains_Mono'] text-[#8d90a5] hover:text-[#00f0ff] flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#16171d] border border-[#282a36] hover:border-[#00f0ff]/40 transition-all cursor-pointer whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[15px] text-[#00f0ff]">biotech</span>
-                <span>View Sublingual Delivery Page →</span>
+                <span>View Microdosing Science &rarr;</span>
               </button>
             )}
 

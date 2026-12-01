@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hummingbird Fuel — Closed-Loop Circadian Bio-Control Blueprint & Simulator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FAF8F5;
+    color: #1C2B27;
+    overflow-x: hidden;
+  }
+  .font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 310px;
+    max-height: 400px;
+  }
+  @media (min-width: 768px) {
+    .chart-container {
+      height: 350px;
+    }
+  }
+  .chart-container-compact {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 270px;
+    max-height: 340px;
+  }
+  .tab-btn-active {
+    background-color: #1C2B27;
+    color: #FAF8F5;
+    border-color: #1C2B27;
+  }
+  .tab-btn-inactive {
+    background-color: #FFFFFF;
+    color: #4A5D57;
+    border-color: #E2DDD4;
+  }
+  .tab-btn-inactive:hover {
+    background-color: #F2EFE9;
+    color: #1C2B27;
+  }
+  .card-surface {
+    background-color: #FFFFFF;
+    border: 1px solid #E6E2DA;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(28, 43, 39, 0.04);
+  }
+  input[type="range"] {
+    accent-color: #2D6A4F;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
+<!-- Chosen Palette: Warm Alabaster & Botanical Sage with Amber Energy Accents (#FAF8F5 canvas, #FFFFFF card surfaces, #1C2B27 deep forest slate ink, #2D6A4F botanical sage primary accent, #D97706 warm amber caffeine/energy accent, #C84B31 terracotta guardrail alert) -->
+<!-- Application Structure Plan: Designed a 5-module task-oriented interactive SPA rather than mirroring linear report chapters: (1) Executive Blueprint & Strategic Audit synthesizing the closed-loop thesis, 4 urgent course corrections, logging retention dynamics, and competitive white space; (2) Live PK/PD Bio-Engine Simulator implementing the exact Bateman compartmental pharmacokinetic and Borbely-UMP two-process alertness models so stakeholders can test metabolic phenotypes, sleep debt, microdosing vs. bolus coffee, and safety ceilings in real time; (3) Wearables & 2D Bayesian Personalizer allowing interactive exploration of the 28-day Student-t half-life convergence filter, PSG perception blind spots, and 2026 platform integration gotchas; (4) System, Hybrid AI & Compliance Stack featuring an interactive 4-stage closed-loop / 3-tier AI cost-privacy inspector, OS widget budget mechanics, and an interactive pharmacological & regulatory safety gate simulator; and (5) Unit Economics & 24-Week Execution Roadmap enabling dynamic modeling of SaaS vs. D2C Spray Bundle margins across user scales and wearable aggregators alongside phased milestones. This architecture lets founders, engineers, and investors both inspect strategic evidence and stress-test the underlying math directly. -->
+<!-- Visualization & Content Choices: (1) Logging Retention Multiplier Bar Chart (Chart.js Canvas) -> Inform/Compare retention impact of <10s AI/1-tap logging vs manual entry; (2) Real-Time PK/PD Trajectory Multi-Series Line Chart (Chart.js Canvas) -> Change/Simulate hourly caffeine body load (mg), 180 mg jitter ceiling, 50/35 mg bedtime ceiling, and predicted alertness (%) across user-configured doses and phenotypes; (3) 28-Day Bayesian Half-Life Convergence Chart (Chart.js Canvas) -> Change/Compare Multi-Modal Student-t filter vs HRV-only vs static 5.0h prior; (4) PSG Objective vs Subjective Sleep Disruption Chart (Chart.js Canvas) -> Compare objective deep sleep/efficiency loss against perceived sleep quality at 12h/8h/4h pre-bed; (5) Unit Economics Stacked Margin & Cost Chart (Chart.js Canvas) -> Compare SaaS gross profit and aggregator costs across 500/5k/50k MAU vs the $29.99/mo D2C Spray + Pro bundle; (6) HTML/CSS/Tailwind Interactive Architecture Diagrams, Compliance Filter Tables, Safety Gate Tester, and Phased Roadmap. Confirming NO SVG and NO Mermaid JS used anywhere. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6E2DA]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#1C2B27] text-[#FAF8F5] flex items-center justify-center text-lg font-bold shadow-sm">
+            ⚡
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#1C2B27]">Hummingbird Fuel</h1>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">Dec 2026 Build Blueprint</span>
+            </div>
+            <p class="text-xs text-[#52655F]">Closed-Loop Circadian Bio-Control: Wearable Telemetry + Rust PK/PD + Hybrid AI</p>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Blueprint Sections" class="flex flex-wrap gap-1.5">
+        <button type="button" data-tab="overview" class="nav-tab tab-btn-active text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border transition-all cursor-pointer">
+          1. Audit &amp; Strategy
+        </button>
+        <button type="button" data-tab="simulator" class="nav-tab tab-btn-inactive text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border transition-all cursor-pointer">
+          2. PK/PD Bio-Simulator
+        </button>
+        <button type="button" data-tab="wearables" class="nav-tab tab-btn-inactive text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border transition-all cursor-pointer">
+          3. Wearables &amp; Bayesian AI
+        </button>
+        <button type="button" data-tab="architecture" class="nav-tab tab-btn-inactive text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border transition-all cursor-pointer">
+          4. Stack &amp; Compliance
+        </button>
+        <button type="button" data-tab="business" class="nav-tab tab-btn-inactive text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border transition-all cursor-pointer">
+          5. Economics &amp; Roadmap
+        </button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+  <section id="panel-overview" class="tab-panel space-y-8">
+    <div class="card-surface p-6 sm:p-8">
+      <div class="max-w-4xl space-y-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] bg-[#EDF5F0] px-2.5 py-1 rounded-md">
+          🧭 Executive Architecture &amp; Strategic Audit
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1C2B27] tracking-tight">
+          Sustaining Daytime Energy &amp; Protecting Nighttime Sleep via Closed-Loop Bio-Control
+        </h2>
+        <p class="text-sm sm:text-base text-[#4A5D57] leading-relaxed">
+          This section synthesizes the strategic foundation of the Hummingbird Fuel App blueprint. Rather than building another passive half-life caffeine timer or generic AI wellness chatbot, Hummingbird Fuel operates as a <strong>closed-loop circadian bio-control system</strong>: native iOS 27 and Android 16 clients run a shared Rust pharmacokinetic and Bayesian engine (via Mozilla UniFFI) that optimizes daytime microdosing around individual clearance rates, sleep pressure, and hard bedtime residual ceilings. Explore the four immediate strategic course corrections from the audit of your current web/ecosystem footprint, the logging-speed retention curve, and the 2026 competitive landscape below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52655F]">Target Bedtime Residual</div>
+          <div class="text-2xl font-bold text-[#2D6A4F] mt-1 font-mono-code">&le; 50 mg <span class="text-xs font-normal text-[#52655F]">(&le;35 mg slow)</span></div>
+          <p class="text-xs text-[#4A5D57] mt-1.5">Hard circadian cutoff &amp; nocturnal clearance ceiling preventing slow-wave sleep suppression.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52655F]">Hybrid AI Inference COGS</div>
+          <div class="text-2xl font-bold text-[#1C2B27] mt-1 font-mono-code">$0.023 <span class="text-xs font-normal text-[#52655F]">/ user / mo</span></div>
+          <p class="text-xs text-[#4A5D57] mt-1.5">On-device OS models (Tier 1) + Flash-Lite/PCC (Tier 2) — over 20&times; cheaper than Pro-only routing.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52655F]">SaaS Pro Gross Margin</div>
+          <div class="text-2xl font-bold text-[#2D6A4F] mt-1 font-mono-code">77.3–82.5%</div>
+          <p class="text-xs text-[#4A5D57] mt-1.5">Direct HealthKit/Health Connect + Open Wearables/ROOK; lifts 3.7&times; with D2C spray bundle.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52655F]">Target Intake Log Speed</div>
+          <div class="text-2xl font-bold text-[#D97706] mt-1 font-mono-code">&lt; 2s / &lt; 10s</div>
+          <p class="text-xs text-[#4A5D57] mt-1.5">1-tap Watch/Live Activity microdose confirm (&lt;2s) and multimodal photo/voice capture (&lt;10s).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 card-surface p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-[#1C2B27]">Four Immediate Strategic Course Corrections</h3>
+            <p class="text-xs text-[#52655F]">Select each audit finding from your current <span class="font-mono-code">hummingbirdfuel.com</span> &amp; ecosystem review to inspect the required engineering and legal pivot.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="audit-selector">
+          <button type="button" data-audit="0" class="audit-btn px-3 py-2.5 rounded-lg text-left border text-xs font-semibold transition-all cursor-pointer bg-[#1C2B27] text-white border-[#1C2B27]">
+            1. Brand Collision
+          </button>
+          <button type="button" data-audit="1" class="audit-btn px-3 py-2.5 rounded-lg text-left border text-xs font-semibold transition-all cursor-pointer bg-[#FAF8F5] text-[#1C2B27] border-[#E6E2DA] hover:bg-[#F2EFE9]">
+            2. FDA / Rx Risk
+          </button>
+          <button type="button" data-audit="2" class="audit-btn px-3 py-2.5 rounded-lg text-left border text-xs font-semibold transition-all cursor-pointer bg-[#FAF8F5] text-[#1C2B27] border-[#E6E2DA] hover:bg-[#F2EFE9]">
+            3. Spray PK Reality
+          </button>
+          <button type="button" data-audit="3" class="audit-btn px-3 py-2.5 rounded-lg text-left border text-xs font-semibold transition-all cursor-pointer bg-[#FAF8F5] text-[#1C2B27] border-[#E6E2DA] hover:bg-[#F2EFE9]">
+            4. 30s Attrition Cliff
+          </button>
+        </div>
+
+        <div id="audit-detail-box" class="p-5 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA] space-y-3">
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 card-surface p-6 flex flex-col justify-between space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-[#1C2B27]">Why Sub-10s Logging Drives Retention</h3>
+          <p class="text-xs text-[#52655F] mt-1">
+            Industry digital-health 30-day retention averages ~3.5–4% (top fitness ~25%). Nutrola&rsquo;s Jan 2026 cohort (n = 12,400) showed each +1 min of logging cuts 30-day retention by ~8 percentage points, while 8s AI photo (2.5&times;) and 14s voice (2.2&times;) sharply outperform manual entry.
+          </p>
+        </div>
+        <div class="chart-container-compact">
+          <canvas id="retentionChart"></canvas>
+        </div>
+        <p class="text-[11px] text-[#52655F] bg-[#FAF8F5] p-2.5 rounded-lg border border-[#E6E2DA]">
+          <strong>Takeaway:</strong> Because Hummingbird Fuel logs multiple daily microdoses, 1-tap watch/Live Activity confirms (&lt;2s) and on-device multimodal AI (&lt;10s) are core retention infrastructure, not cosmetic add-ons.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-surface p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-[#1C2B27]">2026 Competitive White-Space Matrix</h3>
+          <p class="text-xs text-[#52655F]">
+            Consumer apps currently split between static caffeine half-life timers lacking wearable sleep biology and hardware-locked recovery platforms lacking stimulant pharmacology.
+          </p>
+        </div>
+        <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200">
+          Target Gap: Cross-Wearable PK/PD + Metered Microdosing
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#E6E2DA] text-[#52655F] bg-[#FAF8F5]">
+              <th class="py-3 px-3 font-semibold">Product (2026)</th>
+              <th class="py-3 px-3 font-semibold">Pricing</th>
+              <th class="py-3 px-3 font-semibold">Wearable Sync</th>
+              <th class="py-3 px-3 font-semibold">PK/PD Curve</th>
+              <th class="py-3 px-3 font-semibold">Bayesian t&frac12; Learning</th>
+              <th class="py-3 px-3 font-semibold">Microdose Optimization</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E6E2DA]">
+            <tr class="bg-emerald-50/60 font-medium">
+              <td class="py-3 px-3 font-bold text-[#1C2B27]">Hummingbird Fuel (Target)</td>
+              <td class="py-3 px-3 font-mono-code text-xs">$9.99/mo ($69.99/yr) &bull; $29.99 Spray Bundle</td>
+              <td class="py-3 px-3 text-[#2D6A4F] font-semibold">Hardware-Agnostic (Apple, Android, Oura, WHOOP, Garmin, Google)</td>
+              <td class="py-3 px-3 text-[#2D6A4F] font-semibold">Multi-dose Bateman + Borb&eacute;ly-UMP</td>
+              <td class="py-3 px-3 text-[#2D6A4F] font-semibold">2D Student-&tau; Grid Filter</td>
+              <td class="py-3 px-3 text-[#2D6A4F] font-semibold">Sleep-Constrained Solver + 10 mg Spray</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-semibold">RISE Science</td>
+              <td class="py-3 px-3 font-mono-code text-xs">$69.99/yr ($29.99/mo AI)</td>
+              <td class="py-3 px-3">Phone, Apple Health, Oura, Fitbit</td>
+              <td class="py-3 px-3 text-[#52655F]">Cutoff nudge only (no mg model)</td>
+              <td class="py-3 px-3 text-[#52655F]">No</td>
+              <td class="py-3 px-3 text-[#52655F]">No</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-semibold">HiCoffee</td>
+              <td class="py-3 px-3 font-mono-code text-xs">Free; $6.99/yr or $8.99 lifetime</td>
+              <td class="py-3 px-3">Apple Health / Watch only</td>
+              <td class="py-3 px-3">Static 24h half-life decay</td>
+              <td class="py-3 px-3 text-[#52655F]">Manual self-eval</td>
+              <td class="py-3 px-3 text-[#52655F]">No (2,500+ drink catalog)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-semibold">Caffeine Zone 2</td>
+              <td class="py-3 px-3 font-mono-code text-xs">Legacy iOS ($0.99)</td>
+              <td class="py-3 px-3 text-[#52655F]">None</td>
+              <td class="py-3 px-3">Static cognitive &amp; sleep zones</td>
+              <td class="py-3 px-3 text-[#52655F]">Manual slider</td>
+              <td class="py-3 px-3 text-[#52655F]">No</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-semibold">Bevel / Athlytic</td>
+              <td class="py-3 px-3 font-mono-code text-xs">$29.99–$99.99/yr</td>
+              <td class="py-3 px-3">Primarily Apple Watch</td>
+              <td class="py-3 px-3 text-[#52655F]">None</td>
+              <td class="py-3 px-3 text-[#52655F]">No</td>
+              <td class="py-3 px-3 text-[#52655F]">No</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-semibold">Oura Advisor / WHOOP Coach</td>
+              <td class="py-3 px-3 font-mono-code text-xs">$199–$499 hw + $69.99/yr</td>
+              <td class="py-3 px-3 text-amber-800">Hardware-locked to own sensor</td>
+              <td class="py-3 px-3 text-[#52655F]">None</td>
+              <td class="py-3 px-3 text-[#52655F]">No</td>
+              <td class="py-3 px-3 text-[#52655F]">No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-simulator" class="tab-panel hidden space-y-6">
+    <div class="card-surface p-6 sm:p-8">
+      <div class="max-w-4xl space-y-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+          🧪 Interactive Rust Core Bio-Engine Simulation
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1C2B27] tracking-tight">
+          Bateman Pharmacokinetics &amp; Borb&eacute;ly–UMP Sleep-Constrained Microdosing
+        </h2>
+        <p class="text-sm text-[#4A5D57] leading-relaxed">
+          Test Hummingbird Fuel&rsquo;s core mathematical engine live. Adjust metabolic phenotype (CYP1A2 half-life, oral contraceptives, smoking, pregnancy, or CYP1A2 inhibitor drugs), prior night sleep duration (homeostatic sleep pressure <em>S(t)</em>), and intake schedules. Compare how a classic 350 mg workday coffee pattern drives a slow metabolizer into the 180 mg jitter zone and leaves 127.3 mg active at 23:00 bedtime—whereas five front-loaded 35 mg microdoses (175 mg total) cut bedtime load by 56% while expanding optimal alertness coverage to 88.2%.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-4 card-surface p-5 space-y-5">
+        <div>
+          <label for="sim-phenotype" class="block text-xs font-bold uppercase tracking-wider text-[#52655F] mb-1.5">
+            1. Metabolic Phenotype &amp; Modifier
+          </label>
+          <select id="sim-phenotype" class="w-full rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-3 py-2 text-sm font-medium text-[#1C2B27] focus:outline-none focus:border-[#2D6A4F]">
+            <option value="avg">Healthy Non-Smoker (t&frac12; = 5.0 h, Cap &le;400 mg)</option>
+            <option value="slow" selected>Slow CYP1A2 Metabolizer (t&frac12; = 7.5 h, Bed &le;35 mg)</option>
+            <option value="fast">Fast CYP1A2 Metabolizer (t&frac12; = 3.0 h, Cap &le;400 mg)</option>
+            <option value="smoker">Tobacco Smoker (+56% CYP1A2, t&frac12; = 3.2 h)</option>
+            <option value="ocs">Estrogen Oral Contraceptives (t&frac12; = 7.5 h, Cutoff 9h)</option>
+            <option value="pregnant">Pregnancy / Lactation (t&frac12; = 12.0 h, Hard Cap 200 mg)</option>
+            <option value="fluvoxamine">Fluvoxamine / Liver Impairment (t&frac12; = 36 h — HARD STOP)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="sim-sleep" class="text-xs font-bold uppercase tracking-wider text-[#52655F]">
+              2. Prior Night Sleep (Process S)
+            </label>
+            <span id="sim-sleep-label" class="text-xs font-mono-code font-semibold text-[#2D6A4F]">6.0 h (Moderate Debt)</span>
+          </div>
+          <input id="sim-sleep" type="range" min="4.5" max="8.5" step="0.5" value="6.0" class="w-full cursor-pointer">
+          <p id="sim-morning-advice" class="text-[11px] text-[#4A5D57] mt-1 bg-[#FAF8F5] p-2 rounded-lg border border-[#E6E2DA]">
+          </p>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-[#52655F] mb-1.5">
+            3. Load Dosing Strategy Preset
+          </span>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button type="button" data-preset="classic" class="preset-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer bg-[#FAF8F5] border-[#E6E2DA] hover:bg-[#F2EFE9]">
+              ☕ Classic Workday Coffee (200 mg @ 08:00 + 150 mg @ 15:00)
+            </button>
+            <button type="button" data-preset="microdose" class="preset-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold">
+              ✨ Hummingbird Microdoses (5 &times; 35 mg, 07:30–12:30)
+            </button>
+            <button type="button" data-preset="gum" class="preset-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer bg-[#FAF8F5] border-[#E6E2DA] hover:bg-[#F2EFE9]">
+              🫧 Buccal Gum Rapid-Onset (3 &times; 40 mg, k<sub>a</sub> = 3.21 /h)
+            </button>
+            <button type="button" data-preset="preworkout" class="preset-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer bg-[#FAF8F5] border-[#E6E2DA] hover:bg-[#F2EFE9]">
+              🏋️ Late Pre-Workout Risk (100 mg @ 08:00 + 250 mg @ 17:00)
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[#E6E2DA] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#52655F]">4. Active Dose Schedule (23:00 Bedtime)</span>
+            <button type="button" id="clear-doses-btn" class="text-[11px] font-semibold text-[#C84B31] hover:underline cursor-pointer">Clear All</button>
+          </div>
+
+          <div class="grid grid-cols-12 gap-1.5">
+            <select id="new-dose-time" aria-label="Dose Time" class="col-span-4 rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-2 py-1.5 text-xs font-mono-code">
+              <option value="7.0">07:00</option>
+              <option value="7.5">07:30</option>
+              <option value="8.0">08:00</option>
+              <option value="9.0">09:00</option>
+              <option value="10.0">10:00</option>
+              <option value="11.0">11:00</option>
+              <option value="12.0">12:00</option>
+              <option value="13.0" selected>13:00</option>
+              <option value="14.0">14:00</option>
+              <option value="15.0">15:00</option>
+              <option value="17.0">17:00</option>
+              <option value="20.5">20:30</option>
+            </select>
+            <select id="new-dose-mg" aria-label="Dose Amount" class="col-span-3 rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-2 py-1.5 text-xs font-mono-code">
+              <option value="10">10 mg</option>
+              <option value="20">20 mg</option>
+              <option value="35" selected>35 mg</option>
+              <option value="40">40 mg</option>
+              <option value="80">80 mg</option>
+              <option value="100">100 mg</option>
+              <option value="150">150 mg</option>
+              <option value="200">200 mg</option>
+            </select>
+            <select id="new-dose-format" aria-label="Delivery Format" class="col-span-3 rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-2 py-1.5 text-xs">
+              <option value="spray">Spray/Coffee</option>
+              <option value="gum">Buccal Gum</option>
+            </select>
+            <button type="button" id="add-dose-btn" class="col-span-2 rounded-lg bg-[#2D6A4F] text-white text-xs font-semibold hover:bg-[#1C2B27] transition-colors cursor-pointer">
+              +Add
+            </button>
+          </div>
+
+          <div id="dose-list" class="max-h-36 overflow-y-auto space-y-1 pr-1">
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-4">
+        <div id="sim-safety-banner" class="hidden p-4 rounded-xl bg-red-50 border border-red-300 text-red-950 text-xs sm:text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="card-surface p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#52655F]">23:00 Bedtime Load</div>
+            <div id="kpi-bedtime-mg" class="text-xl font-bold font-mono-code mt-1 text-[#2D6A4F]">55.8 mg</div>
+            <div id="kpi-bedtime-status" class="text-[11px] font-medium mt-0.5 text-[#2D6A4F]">Near Sleep Ceiling</div>
+          </div>
+          <div class="card-surface p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#52655F]">Optimal Zone (08–18h)</div>
+            <div id="kpi-optimal-pct" class="text-xl font-bold font-mono-code mt-1 text-[#1C2B27]">88.2%</div>
+            <div class="text-[11px] text-[#52655F] mt-0.5">Smooth alertness window</div>
+          </div>
+          <div class="card-surface p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#52655F]">Jitter Zone (&gt;180 mg)</div>
+            <div id="kpi-jitter-pct" class="text-xl font-bold font-mono-code mt-1 text-[#1C2B27]">0.0%</div>
+            <div class="text-[11px] text-[#52655F] mt-0.5">Peak load: <span id="kpi-peak-mg" class="font-mono-code">114 mg</span></div>
+          </div>
+          <div class="card-surface p-3.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#52655F]">Rolling 24h Intake</div>
+            <div id="kpi-total-mg" class="text-xl font-bold font-mono-code mt-1 text-[#1C2B27]">175 mg</div>
+            <div id="kpi-cap-status" class="text-[11px] text-[#2D6A4F] mt-0.5">Within 400 mg FDA/EFSA cap</div>
+          </div>
+        </div>
+
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[#1C2B27]">20-Hour Active Caffeine Load &amp; Predicted Alertness Trajectory</h3>
+              <p class="text-xs text-[#52655F]">Solid amber curve: active body caffeine (mg). Dashed green curve: Borb&eacute;ly–UMP alertness score (%). Horizontal reference lines: 180 mg jitter ceiling and personal bedtime residual ceiling.</p>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="pkTrajectoryChart"></canvas>
+          </div>
+          <div id="sim-insight-footer" class="text-xs text-[#4A5D57] bg-[#FAF8F5] p-3 rounded-lg border border-[#E6E2DA] leading-relaxed">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-wearables" class="tab-panel hidden space-y-6">
+    <div class="card-surface p-6 sm:p-8">
+      <div class="max-w-4xl space-y-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] bg-[#EDF5F0] px-2.5 py-1 rounded-md">
+          ⌚ Overnight Biometric Loop &amp; Bayesian Inference
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1C2B27] tracking-tight">
+          Closing the Perception Blind Spot with Multi-Modal Student-&tau; Half-Life Learning
+        </h2>
+        <p class="text-sm text-[#4A5D57] leading-relaxed">
+          Controlled polysomnography trials (Gardiner et al., 2023 &amp; 2025) prove that afternoon caffeine cuts deep slow-wave sleep and sleep efficiency even when users perceive zero sleep disruption—making self-report diaries insufficient. Explore how Hummingbird Fuel&rsquo;s 2D Bayesian Grid Filter fuses overnight HRV suppression, resting heart rate elevation, and a 2-tap daytime persistence check-in to personalize half-life within days while respecting consumer wearable accuracy limits and iOS 27 / Android 16 platform rules.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 card-surface p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-[#1C2B27]">28-Day Bayesian Half-Life Convergence Filter</h3>
+            <p class="text-xs text-[#52655F]">
+              Heavy-tailed Student-&tau; (&nu; = 3) likelihood resists 20% unlogged confounder nights (alcohol, stress, illness) and resolves collinearity between t&frac12; and receptor sensitivity &beta;<sub>sens</sub>.
+            </p>
+          </div>
+          <select id="bayes-target-select" aria-label="True User Half-Life" class="rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#1C2B27]">
+            <option value="7.2" selected>True Phenotype: Slow Metabolizer (7.2 h)</option>
+            <option value="3.2">True Phenotype: Fast Metabolizer (3.2 h)</option>
+          </select>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="bayesianChart"></canvas>
+        </div>
+
+        <div id="bayes-takeaway" class="text-xs text-[#4A5D57] bg-[#FAF8F5] p-3 rounded-lg border border-[#E6E2DA]">
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 card-surface p-6 flex flex-col justify-between space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-[#1C2B27]">The Subjective Perception Blind Spot</h3>
+          <p class="text-xs text-[#52655F] mt-1">
+            Gardiner et al. (2025 <em>SLEEP</em> RCT, n = 23): a 400 mg bolus taken <strong>12 hours</strong> or <strong>8 hours</strong> pre-bedtime significantly degraded objective deep sleep and sleep onset, yet participants perceived virtually no quality drop until 4 hours before bed (-34.0%, p = 0.006).
+          </p>
+        </div>
+        <div class="chart-container-compact">
+          <canvas id="psgBlindspotChart"></canvas>
+        </div>
+        <div class="text-[11px] text-[#4A5D57] bg-[#FAF8F5] p-2.5 rounded-lg border border-[#E6E2DA] space-y-1">
+          <div><strong>Wearable Accuracy Guardrail:</strong> Wrist trackers detect &gt;90% of sleep epochs (91.7–96.3%) but show 29–52% wake specificity and &kappa; = 0.60–0.65 4-stage agreement (Apple Watch S8 underestimates deep sleep by 43 min). Weight within-user TST, sleep timing, RHR, and HRV trends over single-night stage splits.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-surface p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-[#1C2B27]">December 2026 Wearable Telemetry &amp; HRV Normalization Matrix</h3>
+          <p class="text-xs text-[#52655F]">
+            Critical rule: Never merge SDNN and RMSSD streams across brands. Compute rolling 21-day within-device, within-metric z-scores tagged by <span class="font-mono-code">(source_device, hrv_metric_type)</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="wearable-cards">
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-architecture" class="tab-panel hidden space-y-6">
+    <div class="card-surface p-6 sm:p-8">
+      <div class="max-w-4xl space-y-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#1C2B27] bg-[#F2EFE9] px-2.5 py-1 rounded-md border border-[#E6E2DA]">
+          ⚙️ Engineering Stack, Hybrid AI &amp; 2026 Regulatory Controls
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1C2B27] tracking-tight">
+          Deterministic Rust Math + Three-Tier Hybrid AI + Non-Overridable Safety Gates
+        </h2>
+        <p class="text-sm text-[#4A5D57] leading-relaxed">
+          One engineering rule governs clinical safety and unit economics: <strong>never delegate pharmacokinetic dosing arithmetic or safety limits to a large language model</strong>. Native SwiftUI (iOS 27 / watchOS 27) and Kotlin Jetpack Compose (Android 16 API 36) clients call a shared Rust core via Mozilla UniFFI, while a three-tier on-device/cloud AI layer handles &lt;10s multimodal intake capture and natural-language coaching. Inspect the four architectural stages, test the hard safety gates, and filter 2026 compliance requirements below.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-surface p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-[#1C2B27]">Interactive Four-Stage Closed-Loop &amp; Three-Tier AI Inspector</h3>
+          <p class="text-xs text-[#52655F]">Click any architectural stage below to inspect runtime boundaries, OS battery/reload budgets, and verified Q4 2026 AI token economics.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="arch-stage-buttons">
+        <button type="button" data-stage="0" class="arch-stage-btn text-left p-4 rounded-xl border-2 border-[#1C2B27] bg-[#1C2B27] text-white transition-all cursor-pointer">
+          <div class="text-xs font-mono-code opacity-80">STAGE 01 &bull; INGESTION</div>
+          <div class="text-base font-bold mt-1">Biometric Telemetry Layer</div>
+          <div class="text-xs opacity-90 mt-1">HealthKit iOS 27 + Health Connect API 36 + Cloud Webhooks</div>
+        </button>
+        <button type="button" data-stage="1" class="arch-stage-btn text-left p-4 rounded-xl border-2 border-[#E6E2DA] bg-[#FAF8F5] text-[#1C2B27] hover:border-[#2D6A4F] transition-all cursor-pointer">
+          <div class="text-xs font-mono-code text-[#2D6A4F]">STAGE 02 &bull; DETERMINISTIC CORE</div>
+          <div class="text-base font-bold mt-1">Shared Rust Bio-Engine</div>
+          <div class="text-xs text-[#52655F] mt-1">hbf-core + UniFFI (iOS, Android NDK 16KB, Server)</div>
+        </button>
+        <button type="button" data-stage="2" class="arch-stage-btn text-left p-4 rounded-xl border-2 border-[#E6E2DA] bg-[#FAF8F5] text-[#1C2B27] hover:border-[#2D6A4F] transition-all cursor-pointer">
+          <div class="text-xs font-mono-code text-[#D97706]">STAGE 03 &bull; HYBRID INTELLIGENCE</div>
+          <div class="text-base font-bold mt-1">3-Tier On-Device / Cloud AI</div>
+          <div class="text-xs text-[#52655F] mt-1">Foundation Models / Gemini Nano &rarr; Flash-Lite &rarr; Reasoning</div>
+        </button>
+        <button type="button" data-stage="3" class="arch-stage-btn text-left p-4 rounded-xl border-2 border-[#E6E2DA] bg-[#FAF8F5] text-[#1C2B27] hover:border-[#2D6A4F] transition-all cursor-pointer">
+          <div class="text-xs font-mono-code text-[#2D6A4F]">STAGE 04 &bull; GLANCEABLE LOOP</div>
+          <div class="text-base font-bold mt-1">OS Surfaces, JITAI &amp; Spray</div>
+          <div class="text-xs text-[#52655F] mt-1">8h Live Activity, 32-Slot Watch Timeline, &le;3 Daily Prompts</div>
+        </button>
+      </div>
+
+      <div id="arch-stage-detail" class="p-5 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA]">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 card-surface p-6 space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#C84B31] bg-red-50 px-2 py-0.5 rounded border border-red-200">
+            Non-Overridable Rust Guardrails
+          </span>
+          <h3 class="text-lg font-bold text-[#1C2B27] mt-1.5">Interactive Pharmacological Safety Gate Tester</h3>
+          <p class="text-xs text-[#52655F]">
+            Verify how <span class="font-mono-code">hbf-core</span> enforces hard physiological locks before generating any dose recommendation.
+          </p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="gate-age" class="block font-semibold text-[#1C2B27] mb-1">User Age (Years)</label>
+              <input id="gate-age" type="number" min="12" max="90" value="32" class="w-full rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-3 py-2 font-mono-code">
+            </div>
+            <div>
+              <label for="gate-intake" class="block font-semibold text-[#1C2B27] mb-1">Planned 24h Total (mg)</label>
+              <input id="gate-intake" type="number" min="0" max="800" step="25" value="220" class="w-full rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-3 py-2 font-mono-code">
+            </div>
+          </div>
+
+          <div>
+            <label for="gate-condition" class="block font-semibold text-[#1C2B27] mb-1">Clinical / Medication Screening</label>
+            <select id="gate-condition" class="w-full rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-3 py-2 font-medium">
+              <option value="none">None — Healthy Adult</option>
+              <option value="pregnant">Pregnancy or Breastfeeding (EFSA/WHO 200 mg/day cap)</option>
+              <option value="fluvoxamine">Taking Fluvoxamine / Fluoroquinolones / Mexiletine (CYP1A2 Inhibitor)</option>
+              <option value="liver">Chronic Hepatic Impairment / Cirrhosis</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="gate-result-box" class="p-4 rounded-xl border text-xs leading-relaxed">
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 card-surface p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-[#1C2B27]">2026 Regulatory, Privacy &amp; App Store Compliance Matrix</h3>
+            <p class="text-xs text-[#52655F]">Filter Sprint-1 engineering and copy controls required for FDA, EU, FTC, Apple App Store, and Google Play approval.</p>
+          </div>
+          <select id="compliance-filter" aria-label="Filter Compliance Regime" class="rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold text-[#1C2B27]">
+            <option value="all">All 6 Regimes (2026)</option>
+            <option value="device">Medical Device / AI Law (FDA &amp; EU)</option>
+            <option value="stores">App Store &amp; Google Play (2026)</option>
+            <option value="privacy">Health Data Privacy (FTC, GDPR, MHMDA)</option>
+          </select>
+        </div>
+
+        <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1" id="compliance-list">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-business" class="tab-panel hidden space-y-6">
+    <div class="card-surface p-6 sm:p-8">
+      <div class="max-w-4xl space-y-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2D6A4F] bg-[#EDF5F0] px-2.5 py-1 rounded-md">
+          📈 Unit Economics, Physical Bundling &amp; 24-Week Execution Plan
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#1C2B27] tracking-tight">
+          Margin Sensitivity Across Scales &amp; 3.7&times; Gross Profit Lift via D2C Spray Bundling
+        </h2>
+        <p class="text-sm text-[#4A5D57] leading-relaxed">
+          Modeled with verified Q4 2026 API rates ($0.023/user/month hybrid AI COGS) and explicit SaaS planning assumptions ($6.50 blended ARPU across $9.99/mo and $69.99/yr tiers; 55% native HealthKit/Health Connect vs. 45% cloud-wearable split). Compare wearable aggregation architectures across 500 to 50,000 paid subscribers, see why pairing a $29.99/mo cGMP 500 mg metered pocket spray via web checkout lifts monthly gross profit from $5.22 to $19.27 per user, and step through the 24-week build roadmap.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-4 card-surface p-5 space-y-5">
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-[#52655F] mb-2">
+            1. Paid Subscriber Scale (MAU)
+          </span>
+          <div class="grid grid-cols-3 gap-2" id="scale-buttons">
+            <button type="button" data-scale="500" class="scale-btn py-2 px-2 rounded-lg border text-xs font-mono-code font-semibold cursor-pointer bg-[#FAF8F5] border-[#E6E2DA]">
+              500 MAU
+            </button>
+            <button type="button" data-scale="5000" class="scale-btn py-2 px-2 rounded-lg border text-xs font-mono-code font-semibold cursor-pointer bg-[#1C2B27] text-white border-[#1C2B27]">
+              5,000 MAU
+            </button>
+            <button type="button" data-scale="50000" class="scale-btn py-2 px-2 rounded-lg border text-xs font-mono-code font-semibold cursor-pointer bg-[#FAF8F5] border-[#E6E2DA]">
+              50,000 MAU
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="econ-aggregator" class="block text-xs font-bold uppercase tracking-wider text-[#52655F] mb-1.5">
+            2. Wearable Ingestion Architecture
+          </label>
+          <select id="econ-aggregator" class="w-full rounded-lg border border-[#E6E2DA] bg-[#FAF8F5] px-3 py-2 text-xs font-semibold text-[#1C2B27]">
+            <option value="open">Native HK/HC + Open Wearables Self-Hosted ($0 SaaS fee)</option>
+            <option value="rook_cloud" selected>Native HK/HC + ROOK Cloud-Only ($399/$999/$1,999 tiers)</option>
+            <option value="rook_all">ROOK All-Users Proxy (100% routed via ROOK)</option>
+            <option value="terra_all">Terra All-Users Proxy ($399/mo + $1.00/user overage &gt;500)</option>
+          </select>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA] space-y-2.5 text-xs">
+          <div class="font-bold text-[#1C2B27] uppercase tracking-wider text-[11px]">Per-Subscriber Monthly Economics</div>
+          <div class="flex justify-between">
+            <span class="text-[#52655F]">SaaS Pro Gross Profit / User:</span>
+            <span id="econ-saas-gp" class="font-mono-code font-bold text-[#2D6A4F]">$5.22 (80.3%)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#52655F]">Wearable Proxy Cost / User:</span>
+            <span id="econ-wearable-cost" class="font-mono-code font-semibold text-[#1C2B27]">$0.20 / mo</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#52655F]">Hybrid AI Inference / User:</span>
+            <span class="font-mono-code font-semibold text-[#1C2B27]">$0.023 / mo</span>
+          </div>
+          <div class="pt-2 border-t border-[#E6E2DA] flex justify-between items-center">
+            <span class="font-semibold text-[#1C2B27]">$29.99 Spray + Pro Bundle GP:</span>
+            <span class="font-mono-code font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">$19.27 / mo (3.7&times;)</span>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-[#4A5D57] bg-[#EDF5F0] p-3 rounded-lg border border-emerald-200 leading-relaxed">
+          <strong>Physical Spray Safety Spec:</strong> Sealed non-refillable 10 mg/actuation pocket spray, hard 500 mg max bottle payload (50 sprays &mdash; well below 1 g toxicity), DSHEA 21 CFR &sect; 101.36 Supplement Facts, and 75-day NDI legal review.
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 card-surface p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-[#1C2B27]">Monthly SaaS Revenue, COGS &amp; Gross Profit Comparison</h3>
+            <p class="text-xs text-[#52655F]">Compares your selected wearable ingestion architecture against alternative strategies at the chosen subscriber tier.</p>
+          </div>
+          <div id="econ-total-headline" class="text-sm font-mono-code font-bold text-[#2D6A4F] bg-[#EDF5F0] px-3 py-1.5 rounded-lg border border-emerald-200">
+            $26,110 / mo Gross Profit
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="economicsChart"></canvas>
+        </div>
+
+        <p id="econ-takeaway" class="text-xs text-[#4A5D57] bg-[#FAF8F5] p-3 rounded-lg border border-[#E6E2DA]">
+        </p>
+      </div>
+    </div>
+
+    <div class="card-surface p-6 space-y-4">
+      <div>
+        <h3 class="text-lg font-bold text-[#1C2B27]">Phased 24-Week Build &amp; Clinical Validation Roadmap</h3>
+        <p class="text-xs text-[#52655F]">Sequenced around external approval queues (Google Play D-U-N-S Organization, Oura &gt;10 user review, Garmin corporate onboarding) so store queues never stall engineering launches.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmap-grid">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-[#E6E2DA] bg-[#FFFFFF] py-5 mt-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#52655F]">
+    <div>
+      <strong>Hummingbird Fuel App Blueprint</strong> &bull; General Wellness &amp; Circadian Bio-Control Architecture (December 2026)
+    </div>
+    <div>
+      Not a medical device &bull; Does not diagnose, treat, or prevent any disease &bull; FDA &amp; EFSA 400 mg/day adult safety ceiling enforced
+    </div>
+  </div>
+</footer>
+
+<script>
+const AUDIT_ITEMS = [
+  {
+    title: "1. Resolve Brand & Domain Collision (hummingbirdfuel.com vs. hummingbirdfuels.com)",
+    severity: "Critical IP & App Store Risk",
+    badgeClass: "bg-red-50 text-red-900 border-red-200",
+    finding: "Public records confirm hummingbirdfuel.com (Vite/TypeScript template) and sister pages at RxDigita / Y? Lab Z position 'Hummingbird Fuel' as an AI microdose energy spray. However, an established U.S. endurance-cycling nutrition brand operates at hummingbirdfuels.com (plural), holding Hummingbird Fuels™ across carbohydrate drink mixes, bottles, and a GPX/FIT route 'Fuel Planner'.",
+    action: "Complete formal USPTO trademark clearance and domain consolidation before App Store submission to prevent naming rejections, consumer confusion, and trademark infringement disputes."
+  },
+  {
+    title: "2. Decouple Consumer Caffeine Software from 'Rx' & Microneedle Hardware",
+    severity: "FDA Jan 2026 Guidance & EU MDR",
+    badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+    finding: "Under the FDA's updated General Wellness Policy (Jan 6, 2026), non-invasive biometric wellness apps qualify for enforcement discretion ONLY when limited to healthy-lifestyle claims. The 2026 guidance explicitly excludes minimally invasive microneedles (such as RxDigita's 0.35 mm transdermal Rx Tattoo / CGM Disk).",
+    action: "Strip 'RxTHERAPEUTICS' branding and clinical disease claims (insomnia, ADHD, chronic fatigue) from the consumer caffeine app so it stays outside FDA SaMD and EU MDR Class IIa / EU AI Act High-Risk classification."
+  },
+  {
+    title: "3. Calibrate Oral Spray Claims to February 2025 Pharmacokinetic Evidence",
+    severity: "Clinical Evidence Alignment",
+    badgeClass: "bg-emerald-50 text-emerald-900 border-emerald-200",
+    finding: "McCarthy et al. (Feb 2025 randomized crossover trial, n = 14, 60 mg) proved commercial sublingual caffeine mouth sprays do NOT raise blood caffeine faster than coffee or energy drinks (Tmax ~90 min, p = 0.06; no elevation at 5 min, p = 0.50) because sprays are swallowed too rapidly for mucosal absorption.",
+    action: "Position the pocket spray honestly around 10–40 mg metered precision, zero liquid bloat, portability, and eliminating café coffee's 8–9× caffeine variance—or add a buccal chewing gum SKU (≥5 min chew, ~85% release, biphasic ~10 min onset)."
+  },
+  {
+    title: "4. Engineer Around the 30-Second Logging Attrition Cliff",
+    severity: "Core Retention Moat",
+    badgeClass: "bg-blue-50 text-blue-900 border-blue-200",
+    finding: "Average 30-day health/medical app retention sits near 3.5–4% (top fitness ~25%). Nutrola's Jan 2026 cohort (n = 12,400) found +1 minute of logging time correlated with an ~8 percentage-point drop in 30-day retention, whereas 8s AI photo (2.5×) and 14s voice (2.2×) retained dramatically higher.",
+    action: "Make 1-tap Apple Watch / Wear OS / Live Activity microdose confirms (<2s) and on-device multimodal AI barcode/photo/voice capture (<10s) the primary intake paths."
+  }
+];
+
+const PHENOTYPES = {
+  avg: { label: "Healthy Non-Smoker", thalf: 5.0, bedCap: 50, dailyCap: 400, hardStop: false, note: "Standard CYP1A2 clearance (5.0 h). Bedtime residual ceiling set to 50 mg; rolling 24h cap 400 mg." },
+  slow: { label: "Slow CYP1A2 Metabolizer", thalf: 7.5, bedCap: 35, dailyCap: 400, hardStop: false, note: "Slow clearance (7.5 h). Tighter 35 mg bedtime ceiling prevents nocturnal slow-wave sleep suppression." },
+  fast: { label: "Fast CYP1A2 Metabolizer", thalf: 3.0, bedCap: 50, dailyCap: 400, hardStop: false, note: "Rapid CYP1A2 clearance (3.0 h). Clears daytime doses rapidly with minimal evening carryover." },
+  smoker: { label: "Tobacco Smoker", thalf: 3.2, bedCap: 50, dailyCap: 400, hardStop: false, note: "Polycyclic aromatic hydrocarbons induce CYP1A2 (+56% clearance, t½ ~3.2 h). Prompts recalibration on cessation." },
+  ocs: { label: "Estrogen Oral Contraceptives", thalf: 7.5, bedCap: 35, dailyCap: 400, hardStop: false, note: "Ethinyl estradiol inhibits CYP1A2 (+40–94% half-life prolongation). Cutoff extended ≥8–10 hours before bed." },
+  pregnant: { label: "Pregnancy / Lactation", thalf: 12.0, bedCap: 35, dailyCap: 200, hardStop: false, note: "Progressive 3rd-trimester half-life up to 12–16 h. Hard EFSA/WHO daily ceiling locked at 200 mg/day." },
+  fluvoxamine: { label: "Fluvoxamine / Liver Impairment", thalf: 36.0, bedCap: 35, dailyCap: 0, hardStop: true, note: "HARD SAFETY STOP: Fluvoxamine cuts clearance 80–91% (t½ 31–56 h). Automated recommendations disabled; clinician consult required." }
+};
+
+const PRESETS = {
+  classic: [
+    { time: 8.0, mg: 200, format: "spray" },
+    { time: 15.0, mg: 150, format: "spray" }
+  ],
+  microdose: [
+    { time: 7.5, mg: 35, format: "spray" },
+    { time: 8.75, mg: 35, format: "spray" },
+    { time: 10.0, mg: 35, format: "spray" },
+    { time: 11.25, mg: 35, format: "spray" },
+    { time: 12.5, mg: 35, format: "spray" }
+  ],
+  gum: [
+    { time: 8.0, mg: 40, format: "gum" },
+    { time: 10.5, mg: 40, format: "gum" },
+    { time: 13.0, mg: 40, format: "gum" }
+  ],
+  preworkout: [
+    { time: 8.0, mg: 100, format: "spray" },
+    { time: 17.0, mg: 250, format: "spray" }
+  ]
+};
+
+const WEARABLES_DATA = [
+  {
+    name: "Apple Watch & iPhone (iOS 27 / watchOS 27)",
+    path: "Native HealthKit (On-Device, $0 API cost)",
+    metrics: "Sleep stages, SDNN + new iOS 27 heartRateVariabilityRMSSD, 5-sec HR (Series 12/Ultra 4: 17,280 samples/day), Workouts",
+    gotcha: "Request new authorization for heartRateVariabilityRMSSD; older watches on watchOS 27 still emit SDNN only. Re-register enableBackgroundDelivery on launch and use HKAnchoredObjectQuery deltas. Never store HealthKit data in CloudKit."
+  },
+  {
+    name: "Android Ecosystem (Pixel, Galaxy Ring/Watch, Wear OS)",
+    path: "Native Health Connect (Android 16 / API 36)",
+    metrics: "SleepSessionRecord stages, RHR, RMSSD HRV, Exercise, SpO2, Respiratory Rate",
+    gotcha: "Target API 36 enforced Aug 31, 2026. Must declare separate background-read & history-read permissions plus an in-app privacy policy activity or Android revokes permissions in the field."
+  },
+  {
+    name: "Fitbit & Google Health Cloud",
+    path: "Google Health API v4 (OAuth 2.0 + Webhooks)",
+    metrics: "Sleep stages, HR, RHR, HRV, VO2 max, SpO2, Workouts",
+    gotcha: "Legacy Fitbit Web API & OAuth shut down Nov 2, 2026 (HTTP 410 Gone); Google Fit REST API ends after 2026. Implement source-priority deduplication across aggregated Google Health sources."
+  },
+  {
+    name: "Oura Ring (Gen 3 / 4 / 5)",
+    path: "Oura API v2 (OAuth 2.0 PKCE + Webhooks)",
+    metrics: "Sleep stages, latency, efficiency, overnight RMSSD HRV (CCC 0.99 vs ECG), lowest HR, Readiness",
+    gotcha: "10-user sandbox cap until production review approval—submit in Week 1. Single-use refresh tokens require atomic DB writes; sleep arrives only after user opens Oura mobile app."
+  },
+  {
+    name: "WHOOP (4.0 / 5.0 / MG)",
+    path: "WHOOP API v2 (HMAC-SHA256 Webhooks)",
+    metrics: "Sleep performance, Recovery score, overnight RMSSD HRV, RHR, Respiratory Rate, Strain",
+    gotcha: "v1 webhooks removed. Recovery webhook ID is the associated sleep UUID; webhooks can be missed so run daily reconciliation + deduplicate on trace_id."
+  },
+  {
+    name: "Garmin Watches",
+    path: "Garmin Connect Developer Program (Push/Ping)",
+    metrics: "Sleep stages, overnight RMSSD HRV, Body Battery, Stress, RHR, 100+ sports",
+    gotcha: "Requires legal entity + corporate email. Free Starter tier is push-only with no historical backfill; Garmin omits Body Battery & HRV status from Health Connect writes."
+  }
+];
+
+const ARCH_STAGES = [
+  {
+    title: "Stage 1: Biometric Telemetry Layer (Hybrid Native + Selective Cloud)",
+    summary: "Captures sleep sessions, TST, RHR, RMSSD/SDNN HRV, and workouts natively on-device for Apple Watch and Android Health Connect ($0 variable fee), while using self-hosted Open Wearables (MIT) or ROOK Connect for Oura v2, WHOOP v2, Google Health API v4, and Garmin.",
+    bullets: [
+      "Idempotent Ingestion Ledger keyed by (user_id, provider, local_sleep_date, record_uuid) handles 12–24h late wearable syncs and timezone travel cleanly.",
+      "Strict Metric Isolation: SDNN and RMSSD are never merged or converted across brands; normalized via rolling 21-day within-device, within-metric z-scores.",
+      "Avoids Terra's 200-credit/user cliff ($1.00/user/mo overage >500 users) by keeping 55%+ native Apple/Android traffic completely off paid cloud aggregators."
+    ]
+  },
+  {
+    title: "Stage 2: Shared Rust Bio-Engine (hbf-core + hbf-ffi via Mozilla UniFFI)",
+    summary: "Single deterministic Rust workspace compiled into an iOS/watchOS XCFramework (.a), Android NDK library (.so with 16 KB page alignment), and cloud API binary—guaranteeing zero math drift across offline mobile sessions and server webhooks.",
+    bullets: [
+      "Evaluates continuous-time Bateman multi-dose pharmacokinetics and Borbély–UMP homeostatic/circadian alertness at 5-minute resolution.",
+      "Solves constrained microdose optimization subject to 5 hard guardrails: bedtime residual ceiling (≤50/35 mg), 3h phase-delay guard, 180 mg jitter ceiling, 200/400 mg FDA/EFSA caps, and ≤5 doses/day.",
+      "Runs nightly 2D Student-t (ν = 3) Bayesian Grid Filter updates behind thin Swift protocols and Kotlin interfaces off the main UI thread."
+    ]
+  },
+  {
+    title: "Stage 3: Three-Tier Hybrid On-Device / Cloud AI Layer ($0.023 / user / month)",
+    summary: "Strictly separates deterministic dosing arithmetic (Rust) from multimodal logging (<10s) and empathetic coaching narratives (LLMs), holding blended AI COGS to $0.023/user/month.",
+    bullets: [
+      "Tier 1 (On-Device, $0.00/token, Offline): Apple Foundation Models (iOS 26/27 @Generable, OCRTool, BarcodeReaderTool within 4,096-token window) & Android ML Kit Gemini Nano 3/4 (up to 940 tok/s).",
+      "Tier 2 (Private Cloud & Flash-Lite, $0.10/$0.40 per 1M tokens): Apple Private Cloud Compute (free <2M first-time downloads) & Gemini 2.5 Flash-Lite / 3.1 Flash-Lite for ineligible devices + 50%-off Batch weekly digests.",
+      "Tier 3 (Reasoning Escalation, $0.25–$0.50/1M in): Gemini 3 Flash Preview or GPT-5 mini for multi-turn coaching and jet-lag plans using anonymized summary JSON only."
+    ]
+  },
+  {
+    title: "Stage 4: Glanceable OS Surfaces, Constrained JITAI & Microdose Delivery",
+    summary: "Delivers sub-2-second intake logging and high-relevance nudges without triggering notification fatigue or OS battery throttles.",
+    bullets: [
+      "8-Hour 'Daily Fuel Window' iOS Live Activity triggered on Dose 1 spans right up to afternoon cutoff, using apns-priority: 5 for routine updates and priority: 10 only for Last Call.",
+      "WidgetKit & watchOS Complications pre-compute a 32-entry TimelineProvider batch spaced 15 minutes apart covering 8 hours in <6 reloads/day (well inside OS 40–70/day budgets).",
+      "Contextual Bandit JITAI evaluates every 30 min but enforces a hard ceiling of ≤3 active push alerts/day, pairing with 10 mg metered spray or 20–40 mg buccal gum logging."
+    ]
+  }
+];
+
+const COMPLIANCE_ITEMS = [
+  {
+    category: "device",
+    regime: "FDA General Wellness Policy (Updated Jan 6, 2026)",
+    trigger: "Non-invasive biometric wellness trackers qualify for enforcement discretion only when limited to low-risk healthy-lifestyle claims; microneedles are explicitly excluded.",
+    control: "Limit copy to 'daytime energy management, workout readiness, and sleep wellness.' Drop 'RxTHERAPEUTICS' and keep microneedle/CGM R&D in a separate clinical entity."
+  },
+  {
+    category: "device",
+    regime: "EU MDR Annex VIII Rule 11 & EU AI Act",
+    trigger: "Software informing diagnostic/therapeutic decisions defaults to MDR Class IIa and triggers EU AI Act High-Risk AI duties.",
+    control: "Maintain strict non-medical wellness intended purpose across EU listings; include Regulation (EU) No 1169/2011 Annex III caffeine warnings on physical spray packaging."
+  },
+  {
+    category: "privacy",
+    regime: "FTC Health Breach Notification Rule (2024 Final Rule)",
+    trigger: "Multi-source wellness apps (wearable + manual logs) qualify as PHRs; disclosing identifiable health data via ad pixels or analytics SDKs is a reportable breach.",
+    control: "Zero third-party ad SDKs, tracking pixels, or unvetted behavioral analytics SDKs on any screen touching sleep, HRV, or caffeine logs."
+  },
+  {
+    category: "stores",
+    regime: "Apple App Store Guideline 5.1.3 & DPLA 3.3.3",
+    trigger: "Prohibits storing personal health info in iCloud/CloudKit (5.1.3(ii)) and requires explicit opt-in consent before sending HealthKit summaries to third-party AI (5.1.3(i)).",
+    control: "Store HealthKit data only on-device or in encrypted zero-retention backend (never CloudKit); gate cloud LLM coaching behind an explicit opt-in toggle."
+  },
+  {
+    category: "stores",
+    regime: "Google Play Health Apps Policy (2026)",
+    trigger: "Verified Organization Account (D-U-N-S), Android 16 (API 36) target by Aug 31, 2026, paragraph-1 non-medical disclaimer, and identical non-PDF privacy URL.",
+    control: "Place 'This app is not a medical device and does not diagnose, treat, or prevent any condition' in paragraph 1 of Play description; request minimal Health Connect scopes."
+  },
+  {
+    category: "privacy",
+    regime: "GDPR Article 9 & Washington MHMDA",
+    trigger: "Mandates explicit, separate opt-in consent for collecting and sharing consumer health data plus rapid deletion.",
+    control: "Non-dismissible affirmative consent dialogs prior to data sync + 1-click 'Delete Account & All Health Data' cascading to TimescaleDB and Garmin DELETE endpoint."
+  }
+];
+
+const ROADMAP_PHASES = [
+  {
+    phase: "Phase 0: Foundation & Approvals",
+    weeks: "Weeks 1–3",
+    color: "border-amber-300 bg-amber-50/50",
+    deliverables: [
+      "Clear hummingbirdfuel.com trademark/domain collision vs. hummingbirdfuels.com.",
+      "Register D-U-N-S & verified Google Play Organization Account.",
+      "Submit Garmin Connect (corporate email), Oura v2 (>10 users), and WHOOP v2 production apps.",
+      "Remove 'Rx' / clinical claims & publish non-PDF privacy policy URL."
+    ],
+    gate: "Exit Gate: All wearable partner apps submitted; legal trademark clearance signed; compliant privacy URL live."
+  },
+  {
+    phase: "Phase 1: Native iOS 27 MVP + Rust Core",
+    weeks: "Weeks 4–10",
+    color: "border-emerald-300 bg-emerald-50/40",
+    deliverables: [
+      "Ship hbf-core + hbf-ffi (Bateman PK, Borbély-UMP, constrained solver, hard safety gates) via UniFFI XCFramework.",
+      "Build SwiftUI iPhone + watchOS app with native HealthKit (SDNN + iOS 27 RMSSD + Sleep + Workouts).",
+      "Ship 32-entry batch TimelineProvider watch complication, 8h Fuel Window Live Activity, and Tier-1 Apple Foundation Models logger."
+    ],
+    gate: "Exit Gate: 50-user Apple Watch TestFlight; median log <8s; 0 missed background syncs; <15 widget reloads/day."
+  },
+  {
+    phase: "Phase 2: Android, Cloud Wearables & Bayesian AI",
+    weeks: "Weeks 11–16",
+    color: "border-blue-300 bg-blue-50/40",
+    deliverables: [
+      "Ship native Kotlin / Jetpack Compose + Wear OS targeting Android 16 (API 36) with Health Connect & Gemini Nano ML Kit.",
+      "Stand up Rust/TimescaleDB backend + Open Wearables or ROOK connectors for Oura v2, WHOOP v2, Google Health v4, Garmin.",
+      "Enable 2D Student-t Bayesian half-life filter & Tier-2/3 cloud coaching."
+    ],
+    gate: "Exit Gate: First-submission App Store & Google Play approval; <1.0h half-life MAE; verified AI COGS <$0.03/user/mo."
+  },
+  {
+    phase: "Phase 3: Outcome Trial, JITAI & Spray Pilot",
+    weeks: "Weeks 17–24",
+    color: "border-purple-300 bg-purple-50/40",
+    deliverables: [
+      "Deploy constrained Contextual Bandit JITAI scheduler (≤3 active push prompts/day).",
+      "Run 4-week, N = 100 prospective cohort (1-wk baseline vs. 3-wk microdose scheduling) measuring wearable TST, RMSSD, RHR, and alertness.",
+      "Pilot cGMP 500 mg (50 × 10 mg) metered pocket spray D2C bundle via web checkout post-NDI/DSHEA sign-off."
+    ],
+    gate: "Exit Gate: Day-30 retention ≥35% (beating ~25% fitness benchmark); significant overnight RHR/HRV preservation; positive spray pilot margin."
+  }
+];
+
+let currentDoses = JSON.parse(JSON.stringify(PRESETS.microdose));
+let currentScale = 5000;
+let charts = {};
+
+function wrapLabel(str, maxLen) {
+  if (str.length <= maxLen) return str;
+  const words = str.split(" ");
+  const lines = [];
+  let line = "";
+  words.forEach(w => {
+    if ((line + " " + w).trim().length <= maxLen) {
+      line = (line + " " + w).trim();
+    } else {
+      if (line) lines.push(line);
+      line = w;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function formatHour(h) {
+  const wrapped = ((h % 24) + 24) % 24;
+  const hh = Math.floor(wrapped);
+  const mm = Math.round((wrapped - hh) * 60);
+  return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+}
+
+function renderAuditDetail(idx) {
+  const item = AUDIT_ITEMS[idx];
+  const box = document.getElementById("audit-detail-box");
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h4 class="text-sm sm:text-base font-bold text-[#1C2B27]">${item.title}</h4>
+      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${item.badgeClass}">${item.severity}</span>
+    </div>
+    <p class="text-xs sm:text-sm text-[#4A5D57] leading-relaxed"><strong>Audit Finding:</strong> ${item.finding}</p>
+    <div class="p-3 rounded-lg bg-white border border-[#E6E2DA] text-xs sm:text-sm text-[#1C2B27]">
+      <strong class="text-[#2D6A4F]">Mandatory Course Correction:</strong> ${item.action}
+    </div>
+  `;
+  document.querySelectorAll(".audit-btn").forEach((btn, i) => {
+    if (i === idx) {
+      btn.className = "audit-btn px-3 py-2.5 rounded-lg text-left border text-xs font-semibold transition-all cursor-pointer bg-[#1C2B27] text-white border-[#1C2B27]";
+    } else {
+      btn.className = "audit-btn px-3 py-2.5 rounded-lg text-left border text-xs font-semibold transition-all cursor-pointer bg-[#FAF8F5] text-[#1C2B27] border-[#E6E2DA] hover:bg-[#F2EFE9]";
+    }
+  });
+}
+
+function renderDoseList() {
+  const list = document.getElementById("dose-list");
+  if (currentDoses.length === 0) {
+    list.innerHTML = `<div class="text-xs text-[#52655F] italic py-2">No caffeine doses scheduled. Add a dose above or choose a preset.</div>`;
+    return;
+  }
+  currentDoses.sort((a, b) => a.time - b.time);
+  list.innerHTML = currentDoses.map((d, idx) => `
+    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E6E2DA] text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-mono-code font-semibold text-[#1C2B27]">${formatHour(d.time)}</span>
+        <span class="font-mono-code font-bold text-amber-800">${d.mg} mg</span>
+        <span class="text-[11px] text-[#52655F]">(${d.format === "gum" ? "Buccal Gum kₐ=3.21" : "Oral/Spray kₐ=2.06"})</span>
+      </div>
+      <button type="button" data-remove="${idx}" class="remove-dose-btn text-[#C84B31] font-bold px-1.5 hover:bg-red-50 rounded cursor-pointer">&times;</button>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".remove-dose-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.getAttribute("data-remove"), 10);
+      currentDoses.splice(idx, 1);
+      renderDoseList();
+      updateSimulation();
+    });
+  });
+}
+
+function computeBatemanLoad(t, doses, thalf) {
+  const ke = Math.log(2) / thalf;
+  let total = 0;
+  for (let i = 0; i < doses.length; i++) {
+    const d = doses[i];
+    if (t >= d.time) {
+      const dt = t - d.time;
+      const ka = d.format === "gum" ? 3.21 : 2.06;
+      const F = d.format === "gum" ? 0.72 : 1.0;
+      const factor = (F * d.mg * ka) / (ka - ke);
+      const val = factor * (Math.exp(-ke * dt) - Math.exp(-ka * dt));
+      if (val > 0) total += val;
+    }
+  }
+  return total;
+}
+
+function computeAlertnessScore(t, activeMg, sleepHours) {
+  const wakeTime = 7.0;
+  const hrsAwake = Math.max(0, t - wakeTime);
+  const sleepDebtFactor = Math.max(0, (7.5 - sleepHours) * 0.085);
+  const sWake = 1 - (0.68 - sleepDebtFactor) * Math.exp(-hrsAwake / 18.2);
+  const circadian = 0.14 * Math.cos((2 * Math.PI * (t - 16.5)) / 24) - 0.06 * Math.cos((4 * Math.PI * (t - 14.5)) / 24);
+  const baselineImpairment = Math.max(0.12, Math.min(0.95, 0.58 * sWake - circadian + 0.18));
+  const cConc = activeMg / 46.9;
+  const gPd = 1 / (1 + 0.42 * cConc);
+  const pImpairment = baselineImpairment * gPd;
+  const alertness = Math.max(15, Math.min(99, (1 - pImpairment * 0.78) * 100));
+  return alertness;
+}
+
+function updateSimulation() {
+  const phenoKey = document.getElementById("sim-phenotype").value;
+  const pheno = PHENOTYPES[phenoKey];
+  const sleepHours = parseFloat(document.getElementById("sim-sleep").value);
+
+  const sleepLabel = document.getElementById("sim-sleep-label");
+  let debtTag = "Well-Rested";
+  if (sleepHours <= 5.5) debtTag = "Severe Sleep Debt";
+  else if (sleepHours <= 6.5) debtTag = "Moderate Debt";
+  sleepLabel.textContent = `${sleepHours.toFixed(1)} h (${debtTag})`;
+
+  const morningAdvice = document.getElementById("sim-morning-advice");
+  if (sleepHours < 6.5) {
+    morningAdvice.innerHTML = `<strong>Wearable Sleep-Debt Rule:</strong> Short sleep (${sleepHours.toFixed(1)} h) elevates morning Process <em>S(t)</em>. Per Antonio et al. (2024 JISSN), skip the viral 90–120 min delay myth—deploy Dose 1 within 15–30 min of waking so afternoon doses stay clear of bedtime.`;
+  } else {
+    morningAdvice.innerHTML = `<strong>Wearable Sleep-Debt Rule:</strong> Restorative sleep (${sleepHours.toFixed(1)} h) keeps waking Process <em>S(t)</em> low. Because UMP pharmacodynamics are multiplicative, a light 45–60 min morning ramp saves microdose budget for the mid-afternoon circadian dip.`;
+  }
+
+  const safetyBanner = document.getElementById("sim-safety-banner");
+  const totalMg = currentDoses.reduce((acc, d) => acc + d.mg, 0);
+  const lateBoldDose = currentDoses.some(d => d.time >= 20.0 || (d.time >= 17.0 && d.mg >= 150));
+
+  if (pheno.hardStop) {
+    safetyBanner.classList.remove("hidden");
+    safetyBanner.innerHTML = `<strong>⛔ HARD PHARMACOLOGICAL SAFETY STOP (${pheno.label}):</strong> ${pheno.note}`;
+  } else if (totalMg > pheno.dailyCap) {
+    safetyBanner.classList.remove("hidden");
+    safetyBanner.innerHTML = `<strong>⚠️ DAILY REGULATORY CEILING EXCEEDED (${totalMg} mg &gt; ${pheno.dailyCap} mg):</strong> Scheduled intake exceeds the ${pheno.dailyCap} mg/24h ${phenoKey === "pregnant" ? "EFSA/WHO pregnancy" : "FDA/EFSA adult"} safety cap. Reduce dose size or frequency.`;
+  } else if (lateBoldDose) {
+    safetyBanner.classList.remove("hidden");
+    safetyBanner.innerHTML = `<strong>🌙 CIRCADIAN PHASE-DELAY &amp; WORKOUT GUARDRAIL:</strong> Large late-day boluses (&ge;150 mg within 6h of bed) or dosing within 3h of bedtime shift endogenous melatonin ~40 min later (Burke et al., 2015). Switch late workouts to caffeine-free carbohydrate/hydration prompts.`;
+  } else {
+    safetyBanner.classList.add("hidden");
+  }
+
+  const timePoints = [];
+  const labels = [];
+  const loadSeries = [];
+  const alertnessSeries = [];
+  const jitterLine = [];
+  const bedCeilingLine = [];
+
+  let peakMg = 0;
+  let workdaySteps = 0;
+  let optimalSteps = 0;
+  let jitterSteps = 0;
+
+  for (let t = 6.0; t <= 26.001; t += 0.25) {
+    timePoints.push(t);
+    labels.push(formatHour(t));
+    const mg = computeBatemanLoad(t, currentDoses, pheno.thalf);
+    const alert = computeAlertnessScore(t, mg, sleepHours);
+    loadSeries.push(Number(mg.toFixed(1)));
+    alertnessSeries.push(Number(alert.toFixed(1)));
+    jitterLine.push(180);
+    bedCeilingLine.push(pheno.bedCap);
+
+    if (mg > peakMg) peakMg = mg;
+    if (t >= 8.0 && t <= 18.0) {
+      workdaySteps++;
+      if (mg > 180) jitterSteps++;
+      if (alert >= 74 && mg <= 180) optimalSteps++;
+    }
+  }
+
+  const bedMg = computeBatemanLoad(23.0, currentDoses, pheno.thalf);
+  const optimalPct = workdaySteps > 0 ? (optimalSteps / workdaySteps) * 100 : 0;
+  const jitterPct = workdaySteps > 0 ? (jitterSteps / workdaySteps) * 100 : 0;
+
+  const bedEl = document.getElementById("kpi-bedtime-mg");
+  const bedStatusEl = document.getElementById("kpi-bedtime-status");
+  bedEl.textContent = `${bedMg.toFixed(1)} mg`;
+
+  if (bedMg <= pheno.bedCap) {
+    bedEl.className = "text-xl font-bold font-mono-code mt-1 text-[#2D6A4F]";
+    bedStatusEl.textContent = `Pass (≤${pheno.bedCap} mg ceiling)`;
+    bedStatusEl.className = "text-[11px] font-medium mt-0.5 text-[#2D6A4F]";
+  } else if (bedMg <= pheno.bedCap + 22) {
+    bedEl.className = "text-xl font-bold font-mono-code mt-1 text-amber-700";
+    bedStatusEl.textContent = `Borderline (Target ≤${pheno.bedCap} mg)`;
+    bedStatusEl.className = "text-[11px] font-medium mt-0.5 text-amber-700";
+  } else {
+    bedEl.className = "text-xl font-bold font-mono-code mt-1 text-[#C84B31]";
+    bedStatusEl.textContent = `Sleep Disruption Risk (>${pheno.bedCap} mg)`;
+    bedStatusEl.className = "text-[11px] font-medium mt-0.5 text-[#C84B31]";
+  }
+
+  document.getElementById("kpi-optimal-pct").textContent = `${optimalPct.toFixed(1)}%`;
+  const jitterEl = document.getElementById("kpi-jitter-pct");
+  jitterEl.textContent = `${jitterPct.toFixed(1)}%`;
+  jitterEl.className = jitterPct > 0 ? "text-xl font-bold font-mono-code mt-1 text-[#C84B31]" : "text-xl font-bold font-mono-code mt-1 text-[#1C2B27]";
+  document.getElementById("kpi-peak-mg").textContent = `${Math.round(peakMg)} mg`;
+
+  const totalEl = document.getElementById("kpi-total-mg");
+  const capEl = document.getElementById("kpi-cap-status");
+  totalEl.textContent = `${totalMg} mg`;
+  if (totalMg <= pheno.dailyCap) {
+    totalEl.className = "text-xl font-bold font-mono-code mt-1 text-[#1C2B27]";
+    capEl.textContent = `Within ${pheno.dailyCap} mg daily cap`;
+    capEl.className = "text-[11px] text-[#2D6A4F] mt-0.5";
+  } else {
+    totalEl.className = "text-xl font-bold font-mono-code mt-1 text-[#C84B31]";
+    capEl.textContent = `Exceeds ${pheno.dailyCap} mg limit!`;
+    capEl.className = "text-[11px] text-[#C84B31] font-semibold mt-0.5";
+  }
+
+  document.getElementById("sim-insight-footer").innerHTML = `
+    <strong>Active Profile (${pheno.label}, t&frac12; = ${pheno.thalf.toFixed(1)} h):</strong> ${pheno.note} At 23:00 target bedtime, active caffeine is <strong>${bedMg.toFixed(1)} mg</strong> (~${(bedMg / 46.9).toFixed(2)} mg/L plasma concentration in a 70 kg adult).
+  `;
+
+  if (charts.pk) {
+    charts.pk.data.labels = labels;
+    charts.pk.data.datasets[0].data = loadSeries;
+    charts.pk.data.datasets[1].data = alertnessSeries;
+    charts.pk.data.datasets[2].data = jitterLine;
+    charts.pk.data.datasets[3].data = bedCeilingLine;
+    charts.pk.data.datasets[3].label = `Bedtime Ceiling (${pheno.bedCap} mg)`;
+    charts.pk.update();
+  }
+}
+
+function updateBayesianChart() {
+  const target = parseFloat(document.getElementById("bayes-target-select").value);
+  const days = Array.from({ length: 29 }, (_, i) => `Day ${i}`);
+  const staticPrior = Array(29).fill(5.0);
+  let multiModal = [];
+  let hrvOnly = [];
+  let takeaway = "";
+
+  if (target > 6.0) {
+    multiModal = [5.0, 5.65, 6.18, 6.50, 6.62, 6.71, 6.68, 6.79, 6.86, 6.91, 6.88, 6.95, 7.01, 7.04, 7.02, 7.07, 7.10, 7.12, 7.09, 7.13, 7.15, 7.16, 7.14, 7.17, 7.18, 7.18, 7.19, 7.19, 7.20];
+    hrvOnly = [5.0, 5.18, 5.34, 5.49, 5.61, 5.55, 5.72, 5.84, 5.93, 5.88, 6.02, 6.11, 6.19, 6.14, 6.25, 6.33, 6.40, 6.36, 6.45, 6.51, 6.56, 6.53, 6.60, 6.64, 6.68, 6.66, 6.71, 6.74, 6.76];
+    takeaway = "<strong>Slow Metabolizer Convergence (True t&frac12; = 7.2 h):</strong> Fusing overnight HRV, RHR, and the 2-tap daytime persistence ratio shifts a neutral 5.0 h prior to <strong>6.50 h by Day 3</strong> (posterior SD &plusmn;0.59 h vs. &plusmn;0.96 h HRV-only) while shrugging off 20% alcohol/stress confounder nights.";
+  } else {
+    multiModal = [5.0, 4.35, 3.88, 3.62, 3.51, 3.44, 3.47, 3.39, 3.35, 3.32, 3.34, 3.29, 3.27, 3.25, 3.26, 3.24, 3.23, 3.22, 3.24, 3.22, 3.21, 3.21, 3.22, 3.21, 3.20, 3.20, 3.20, 3.20, 3.20];
+    hrvOnly = [5.0, 4.78, 4.58, 4.41, 4.28, 4.34, 4.19, 4.08, 3.99, 4.04, 3.92, 3.84, 3.78, 3.82, 3.74, 3.68, 3.63, 3.66, 3.60, 3.56, 3.52, 3.55, 3.50, 3.47, 3.45, 3.46, 3.43, 3.41, 3.40];
+    takeaway = "<strong>Fast Metabolizer Convergence (True t&frac12; = 3.2 h):</strong> The daytime energy decay ratio (1h vs. 4.5h post-Dose 1) cancels out receptor sensitivity &beta;<sub>sens</sub>, pinpointing rapid clearance by Day 3–4 so the optimizer safely extends afternoon focus windows.";
+  }
+
+  document.getElementById("bayes-takeaway").innerHTML = takeaway;
+  if (charts.bayesian) {
+    charts.bayesian.data.labels = days;
+    charts.bayesian.data.datasets[0].data = multiModal;
+    charts.bayesian.data.datasets[1].data = hrvOnly;
+    charts.bayesian.data.datasets[2].data = staticPrior;
+    charts.bayesian.update();
+  }
+}
+
+function renderWearableCards() {
+  const container = document.getElementById("wearable-cards");
+  container.innerHTML = WEARABLES_DATA.map(w => `
+    <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA] flex flex-col justify-between space-y-2.5">
+      <div class="space-y-1">
+        <div class="text-xs font-bold text-[#1C2B27]">${w.name}</div>
+        <div class="text-[11px] font-mono-code font-semibold text-[#2D6A4F]">${w.path}</div>
+        <p class="text-xs text-[#4A5D57]"><strong>Metrics:</strong> ${w.metrics}</p>
+      </div>
+      <div class="p-2.5 rounded-lg bg-white border border-[#E6E2DA] text-[11px] text-[#52655F]">
+        <strong class="text-amber-800">2026 Gotcha:</strong> ${w.gotcha}
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderArchStage(idx) {
+  const s = ARCH_STAGES[idx];
+  const box = document.getElementById("arch-stage-detail");
+  box.innerHTML = `
+    <h4 class="text-base font-bold text-[#1C2B27]">${s.title}</h4>
+    <p class="text-xs sm:text-sm text-[#4A5D57] mt-1.5 leading-relaxed">${s.summary}</p>
+    <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-[#1C2B27]">
+      ${s.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-[#2D6A4F] font-bold mt-0.5">&bull;</span><span>${b}</span></li>`).join("")}
+    </ul>
+  `;
+  document.querySelectorAll(".arch-stage-btn").forEach((btn, i) => {
+    if (i === idx) {
+      btn.className = "arch-stage-btn text-left p-4 rounded-xl border-2 border-[#1C2B27] bg-[#1C2B27] text-white transition-all cursor-pointer";
+    } else {
+      btn.className = "arch-stage-btn text-left p-4 rounded-xl border-2 border-[#E6E2DA] bg-[#FAF8F5] text-[#1C2B27] hover:border-[#2D6A4F] transition-all cursor-pointer";
+    }
+  });
+}
+
+function updateSafetyGateTester() {
+  const age = parseInt(document.getElementById("gate-age").value || "30", 10);
+  const intake = parseInt(document.getElementById("gate-intake").value || "0", 10);
+  const cond = document.getElementById("gate-condition").value;
+  const box = document.getElementById("gate-result-box");
+
+  if (age < 18) {
+    box.className = "p-4 rounded-xl border border-red-300 bg-red-50 text-red-950 text-xs leading-relaxed";
+    box.innerHTML = `<strong>⛔ GATE 1 TRIGGERED — MINOR AGE LOCK (&lt;18 Years):</strong> Automated caffeine recommendations are disabled for users under 18, aligning with AAP/FDA pediatric guidance and England&rsquo;s planned April 6, 2027 under-16 high-caffeine sales ban.`;
+    return;
+  }
+  if (cond === "fluvoxamine" || cond === "liver") {
+    box.className = "p-4 rounded-xl border border-red-300 bg-red-50 text-red-950 text-xs leading-relaxed";
+    box.innerHTML = `<strong>⛔ GATE 2 TRIGGERED — CLINICAL CONTRAINDICATION HARD STOP:</strong> Potent CYP1A2 inhibitors (fluvoxamine extends t&frac12; to 31–56 h) and hepatic cirrhosis require switching to passive manual tracking only with a mandatory physician-consultation alert.`;
+    return;
+  }
+  if (cond === "pregnant") {
+    if (intake > 200) {
+      box.className = "p-4 rounded-xl border border-red-300 bg-red-50 text-red-950 text-xs leading-relaxed";
+      box.innerHTML = `<strong>⛔ GATE 3 TRIGGERED — PREGNANCY / LACTATION CEILING (200 mg/day):</strong> Planned intake (${intake} mg) exceeds the EFSA/WHO 200 mg/day maternal safety limit. Prior half-life shifted to 12–16 h and recommendations capped at &le;200 mg.`;
+    } else {
+      box.className = "p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs leading-relaxed";
+      box.innerHTML = `<strong>⚠️ PREGNANCY / LACTATION MODE ACTIVE:</strong> Daily ceiling locked at <strong>200 mg/day</strong> (current: ${intake} mg) with prolonged 3rd-trimester clearance prior (t&frac12; up to 16 h).`;
+    }
+    return;
+  }
+  if (intake > 400) {
+    box.className = "p-4 rounded-xl border border-red-300 bg-red-50 text-red-950 text-xs leading-relaxed";
+    box.innerHTML = `<strong>⛔ GATE 4 TRIGGERED — FDA/EFSA 400 mg/24h CEILING:</strong> Planned intake (${intake} mg) exceeds the 400 mg rolling 24-hour adult ceiling (and 200 mg single-dose cap). Optimizer blocks further microdose prompts${intake >= 600 ? " and displays high-intake cardiac/anxiety warning." : "."}`;
+    return;
+  }
+
+  box.className = "p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs leading-relaxed";
+  box.innerHTML = `<strong>✅ ALL 4 RUST SAFETY GATES PASSED:</strong> Adult user (${age} yrs), no CYP1A2 drug/liver contraindications, and ${intake} mg rolling intake within the 400 mg/day FDA/EFSA benchmark. Constrained microdose optimizer active.`;
+}
+
+function renderComplianceList(filter) {
+  const list = document.getElementById("compliance-list");
+  const filtered = filter === "all" ? COMPLIANCE_ITEMS : COMPLIANCE_ITEMS.filter(c => c.category === filter);
+  list.innerHTML = filtered.map(c => `
+    <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA] space-y-1">
+      <div class="text-xs font-bold text-[#1C2B27]">${c.regime}</div>
+      <div class="text-[11px] text-[#52655F]"><strong>2026 Trigger:</strong> ${c.trigger}</div>
+      <div class="text-xs text-[#2D6A4F] font-medium"><strong>Control:</strong> ${c.control}</div>
+    </div>
+  `).join("");
+}
+
+function computeEconomicsScenario(scale, mode) {
+  const arpu = 6.50;
+  const storeFeeRate = scale >= 50000 ? 0.20 : 0.15;
+  const storeFee = arpu * storeFeeRate;
+  const aiCogs = 0.023;
+  const infra = scale === 500 ? 0.15 : scale === 5000 ? 0.08 : 0.05;
+
+  let wearable = 0;
+  if (mode === "open") {
+    wearable = 0.0;
+  } else if (mode === "rook_cloud") {
+    wearable = scale === 500 ? 399 / 500 : scale === 5000 ? 999 / 5000 : 1999 / 50000;
+  } else if (mode === "rook_all") {
+    wearable = scale === 500 ? 399 / 500 : scale === 5000 ? 999 / 5000 : 5999 / 50000;
+  } else if (mode === "terra_all") {
+    wearable = scale === 500 ? 399 / 500 : scale === 5000 ? (399 + 4500 * 1.0) / 5000 : (399 + 49500 * 0.45) / 50000;
+  }
+
+  const totalCost = storeFee + aiCogs + infra + wearable;
+  const gp = arpu - totalCost;
+  const marginPct = (gp / arpu) * 100;
+  return { arpu, storeFee, aiCogs, infra, wearable, gp, marginPct };
+}
+
+function updateEconomicsView() {
+  const mode = document.getElementById("econ-aggregator").value;
+  const selected = computeEconomicsScenario(currentScale, mode);
+
+  document.getElementById("econ-saas-gp").textContent = `$${selected.gp.toFixed(2)} (${selected.marginPct.toFixed(1)}%)`;
+  document.getElementById("econ-wearable-cost").textContent = `$${selected.wearable.toFixed(2)} / mo`;
+  document.getElementById("econ-total-headline").textContent = `$${Math.round(selected.gp * currentScale).toLocaleString()} / mo Gross Profit`;
+
+  const modes = [
+    { key: "open", label: "Native + Open Wearables" },
+    { key: "rook_cloud", label: "Native + ROOK Cloud-Only" },
+    { key: "rook_all", label: "ROOK All-Users" },
+    { key: "terra_all", label: "Terra All-Users" }
+  ];
+
+  const gpData = [];
+  const wearableData = [];
+  const storeInfraAiData = [];
+
+  modes.forEach(m => {
+    const res = computeEconomicsScenario(currentScale, m.key);
+    gpData.push(Number(res.gp.toFixed(2)));
+    wearableData.push(Number(res.wearable.toFixed(2)));
+    storeInfraAiData.push(Number((res.storeFee + res.infra + res.aiCogs).toFixed(2)));
+  });
+
+  document.getElementById("econ-takeaway").innerHTML = `
+    <strong>Scale Insight (${currentScale.toLocaleString()} Paid MAU):</strong> AI inference stays fixed at <strong>$0.023/user/mo</strong> (&lt;0.4% of SaaS revenue). Keeping Apple HealthKit &amp; Android Health Connect native on-device saves 55%+ of aggregator proxy fees—bringing <em>Native + ROOK Cloud-Only</em> within 0.4% of self-hosted Open Wearables at 50k users, while the <strong>$29.99/mo D2C Spray + Pro Bundle</strong> ($19.27/mo GP) expands CAC headroom 3.7&times;.
+  `;
+
+  if (charts.economics) {
+    charts.economics.data.datasets[0].data = gpData;
+    charts.economics.data.datasets[1].data = wearableData;
+    charts.economics.data.datasets[2].data = storeInfraAiData;
+    charts.economics.update();
+  }
+}
+
+function renderRoadmap() {
+  const grid = document.getElementById("roadmap-grid");
+  grid.innerHTML = ROADMAP_PHASES.map(r => `
+    <div class="p-4 rounded-xl border ${r.color} flex flex-col justify-between space-y-3">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-mono-code font-bold uppercase tracking-wider text-[#2D6A4F]">${r.weeks}</span>
+        </div>
+        <h4 class="text-sm font-bold text-[#1C2B27]">${r.phase}</h4>
+        <ul class="space-y-1.5 text-xs text-[#4A5D57]">
+          ${r.deliverables.map(d => `<li class="flex items-start gap-1.5"><span class="text-[#2D6A4F] font-bold">&bull;</span><span>${d}</span></li>`).join("")}
+        </ul>
+      </div>
+      <div class="p-2.5 rounded-lg bg-white border border-[#E6E2DA] text-[11px] font-medium text-[#1C2B27]">
+        ${r.gate}
+      </div>
+    </div>
+  `).join("");
+}
+
+function initCharts() {
+  const commonTooltip = {
+    backgroundColor: "#1C2B27",
+    titleColor: "#FAF8F5",
+    bodyColor: "#FAF8F5",
+    padding: 10,
+    cornerRadius: 8
+  };
+
+  charts.retention = new Chart(document.getElementById("retentionChart"), {
+    type: "bar",
+    data: {
+      labels: [
+        wrapLabel("Manual Entry (>60s)", 16),
+        wrapLabel("14s Voice AI Log", 16),
+        wrapLabel("8s Photo AI Log", 16),
+        wrapLabel("<2s 1-Tap Watch/Widget", 16)
+      ],
+      datasets: [{
+        label: "Relative 30-Day Retention Multiplier vs. Manual",
+        data: [1.0, 2.2, 2.5, 2.9],
+        backgroundColor: ["#9CA3AF", "#40916C", "#2D6A4F", "#D97706"],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: commonTooltip
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 3.3,
+          title: { display: true, text: "Retention Multiplier (×)", font: { size: 11 } },
+          grid: { color: "#E6E2DA" }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  charts.pk = new Chart(document.getElementById("pkTrajectoryChart"), {
+    type: "line",
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: "Active Body Caffeine (mg)",
+          data: [],
+          borderColor: "#D97706",
+          backgroundColor: "rgba(217, 119, 6, 0.12)",
+          fill: true,
+          tension: 0.3,
+          borderWidth: 2.5,
+          pointRadius: 0,
+          yAxisID: "y"
+        },
+        {
+          label: "Predicted Alertness (%)",
+          data: [],
+          borderColor: "#2D6A4F",
+          borderDash: [5, 4],
+          tension: 0.3,
+          borderWidth: 2,
+          pointRadius: 0,
+          yAxisID: "y1"
+        },
+        {
+          label: "Jitter Ceiling (180 mg)",
+          data: [],
+          borderColor: "#C84B31",
+          borderDash: [3, 3],
+          borderWidth: 1.5,
+          pointRadius: 0,
+          yAxisID: "y"
+        },
+        {
+          label: "Bedtime Ceiling (35 mg)",
+          data: [],
+          borderColor: "#1C2B27",
+          borderDash: [2, 3],
+          borderWidth: 1.5,
+          pointRadius: 0,
+          yAxisID: "y"
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: commonTooltip
+      },
+      scales: {
+        y: {
+          type: "linear",
+          position: "left",
+          min: 0,
+          max: 320,
+          title: { display: true, text: "Active Caffeine Load (mg)", font: { size: 11 } },
+          grid: { color: "#E6E2DA" }
+        },
+        y1: {
+          type: "linear",
+          position: "right",
+          min: 20,
+          max: 100,
+          title: { display: true, text: "Alertness Score (%)", font: { size: 11 } },
+          grid: { drawOnChartArea: false }
+        },
+        x: {
+          ticks: { maxTicksLimit: 11, font: { size: 10 } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  charts.bayesian = new Chart(document.getElementById("bayesianChart"), {
+    type: "line",
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: "Multi-Modal Student-τ Filter (HRV + RHR + Day Ratio)",
+          data: [],
+          borderColor: "#2D6A4F",
+          backgroundColor: "rgba(45, 106, 79, 0.1)",
+          fill: true,
+          borderWidth: 2.5,
+          tension: 0.25,
+          pointRadius: 2
+        },
+        {
+          label: "HRV-Only Update (Slower, Confounder-Sensitive)",
+          data: [],
+          borderColor: "#D97706",
+          borderDash: [5, 4],
+          borderWidth: 2,
+          tension: 0.25,
+          pointRadius: 0
+        },
+        {
+          label: "Unpersonalized Static Prior (5.0 h)",
+          data: [],
+          borderColor: "#9CA3AF",
+          borderDash: [2, 3],
+          borderWidth: 1.5,
+          pointRadius: 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: commonTooltip
+      },
+      scales: {
+        y: {
+          min: 2.5,
+          max: 8.0,
+          title: { display: true, text: "Estimated Half-Life t½ (Hours)", font: { size: 11 } },
+          grid: { color: "#E6E2DA" }
+        },
+        x: {
+          ticks: { maxTicksLimit: 10, font: { size: 10 } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  charts.psgBlindspot = new Chart(document.getElementById("psgBlindspotChart"), {
+    type: "bar",
+    data: {
+      labels: [
+        wrapLabel("400 mg @ 12h Pre-Bed", 16),
+        wrapLabel("400 mg @ 8h Pre-Bed", 16),
+        wrapLabel("400 mg @ 4h Pre-Bed", 16)
+      ],
+      datasets: [
+        {
+          label: "Objective Deep Sleep / Efficiency Impact (%)",
+          data: [-14.5, -19.2, -26.8],
+          backgroundColor: "#C84B31",
+          borderRadius: 5
+        },
+        {
+          label: "Subjective Perceived Sleep Quality Change (%)",
+          data: [-1.2, -3.5, -34.0],
+          backgroundColor: "#1C2B27",
+          borderRadius: 5
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } },
+        tooltip: commonTooltip
+      },
+      scales: {
+        y: {
+          min: -40,
+          max: 5,
+          title: { display: true, text: "Change vs. Placebo (%)", font: { size: 11 } },
+          grid: { color: "#E6E2DA" }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  charts.economics = new Chart(document.getElementById("economicsChart"), {
+    type: "bar",
+    data: {
+      labels: [
+        wrapLabel("Native + Open Wearables", 16),
+        wrapLabel("Native + ROOK Cloud-Only", 16),
+        wrapLabel("ROOK All-Users Proxy", 16),
+        wrapLabel("Terra All-Users Proxy", 16)
+      ],
+      datasets: [
+        {
+          label: "SaaS Net Gross Profit ($/user/mo)",
+          data: [5.42, 5.22, 5.22, 4.44],
+          backgroundColor: "#2D6A4F",
+          borderRadius: 4
+        },
+        {
+          label: "Wearable Aggregator Cost ($/user/mo)",
+          data: [0.0, 0.20, 0.20, 0.98],
+          backgroundColor: "#D97706",
+          borderRadius: 4
+        },
+        {
+          label: "Store Fee + Infra + AI COGS ($/user/mo)",
+          data: [1.08, 1.08, 1.08, 1.08],
+          backgroundColor: "#CBD5E1",
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: commonTooltip
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false } },
+        y: {
+          stacked: true,
+          min: 0,
+          max: 7.0,
+          title: { display: true, text: "Blended Monthly ARPU Breakdown ($6.50)", font: { size: 11 } },
+          grid: { color: "#E6E2DA" }
+        }
+      }
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initCharts();
+  renderAuditDetail(0);
+  renderDoseList();
+  updateSimulation();
+  updateBayesianChart();
+  renderWearableCards();
+  renderArchStage(0);
+  updateSafetyGateTester();
+  renderComplianceList("all");
+  updateEconomicsView();
+  renderRoadmap();
+
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".nav-tab").forEach(b => {
+        b.className = b === btn
+          ? "nav-tab tab-btn-active text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border transition-all cursor-pointer"
+          : "nav-tab tab-btn-inactive text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border transition-all cursor-pointer";
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `panel-${target}`);
+      });
+      Object.values(charts).forEach(c => {
+        if (c && typeof c.resize === "function") c.resize();
+      });
+    });
+  });
+
+  document.querySelectorAll(".audit-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      renderAuditDetail(parseInt(btn.getAttribute("data-audit"), 10));
+    });
+  });
+
+  document.getElementById("sim-phenotype").addEventListener("change", updateSimulation);
+  document.getElementById("sim-sleep").addEventListener("input", updateSimulation);
+
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-preset");
+      currentDoses = JSON.parse(JSON.stringify(PRESETS[key]));
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        b.className = b === btn
+          ? "preset-btn text-left px-3 py-2 rounded-lg border text-xs transition-all cursor-pointer bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold"
+          : "preset-btn text-left px-3 py-2 rounded-lg border text-xs font-medium transition-all cursor-pointer bg-[#FAF8F5] border-[#E6E2DA] hover:bg-[#F2EFE9]";
+      });
+      renderDoseList();
+      updateSimulation();
+    });
+  });
+
+  document.getElementById("add-dose-btn").addEventListener("click", () => {
+    const time = parseFloat(document.getElementById("new-dose-time").value);
+    const mg = parseInt(document.getElementById("new-dose-mg").value, 10);
+    const format = document.getElementById("new-dose-format").value;
+    currentDoses.push({ time, mg, format });
+    renderDoseList();
+    updateSimulation();
+  });
+
+  document.getElementById("clear-doses-btn").addEventListener("click", () => {
+    currentDoses = [];
+    renderDoseList();
+    updateSimulation();
+  });
+
+  document.getElementById("bayes-target-select").addEventListener("change", updateBayesianChart);
+
+  document.querySelectorAll(".arch-stage-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      renderArchStage(parseInt(btn.getAttribute("data-stage"), 10));
+    });
+  });
+
+  document.getElementById("gate-age").addEventListener("input", updateSafetyGateTester);
+  document.getElementById("gate-intake").addEventListener("input", updateSafetyGateTester);
+  document.getElementById("gate-condition").addEventListener("change", updateSafetyGateTester);
+
+  document.getElementById("compliance-filter").addEventListener("change", (e) => {
+    renderComplianceList(e.target.value);
+  });
+
+  document.querySelectorAll(".scale-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentScale = parseInt(btn.getAttribute("data-scale"), 10);
+      document.querySelectorAll(".scale-btn").forEach(b => {
+        b.className = b === btn
+          ? "scale-btn py-2 px-2 rounded-lg border text-xs font-mono-code font-semibold cursor-pointer bg-[#1C2B27] text-white border-[#1C2B27]"
+          : "scale-btn py-2 px-2 rounded-lg border text-xs font-mono-code font-semibold cursor-pointer bg-[#FAF8F5] border-[#E6E2DA]";
+      });
+      updateEconomicsView();
+    });
+  });
+
+  document.getElementById("econ-aggregator").addEventListener("change", updateEconomicsView);
+});
+</script>
+</body>
+</html>

@@ -18,25 +18,25 @@ export const PRODUCTS: Product[] = [
     features: [
       'Dual matrix emission: AM Cognitive Ignite + PM Delta Recovery',
       'Includes aerospace Grade 5 titanium docking cradle',
-      'Instant sublingual mucosal delivery bypasses GI degradation',
-      '24-Hour biological circadian lock and adenosine clearance'
+      'Exact 10 mg metered micro-dosing with 500 mg DSHEA safety-capped AM payload',
+      '24-Hour circadian timing and sleep-constrained bedtime clearance'
     ],
     keyIngredients: [
       { name: "Lion's Mane Nano-Extract (AM)", dosage: '250mg eq.', benefit: 'NGF synthesis & working memory bandwidth' },
-      { name: 'Natural Caffeine Alkaloid (AM)', dosage: '35mg', benefit: 'Smooth alertness without adrenergic jitter' },
-      { name: 'Methylated B-Complex (AM)', dosage: '100% DV', benefit: 'Direct mitochondrial ATP phosphorylation' },
-      { name: 'L-Theanine Bio-Matrix (PM)', dosage: '120mg', benefit: 'Alpha wave generation & vagal calm' },
-      { name: 'Magnesium Bisglycinate (PM)', dosage: '80mg', benefit: 'NMDA receptor down-regulation for deep delta sleep' }
+      { name: 'Natural Caffeine Alkaloid (AM)', dosage: '10mg / spray', benefit: 'Exact metered titration without retail coffee variance' },
+      { name: 'Methylated B-Complex (AM)', dosage: '100% DV', benefit: 'Cellular energy cofactor support' },
+      { name: 'L-Theanine Bio-Matrix (PM)', dosage: '120mg', benefit: 'Alpha wave calm & evening wind-down' },
+      { name: 'Magnesium Bisglycinate (PM)', dosage: '80mg', benefit: 'Evening relaxation & sleep wellness support' }
     ],
-    description: 'The apex full-spectrum stack. Ignites ATP phosphorylation & dopamine release at dawn; resets GABA and triggers endogenous melatonin production at dusk. Instant sublingual mucosal delivery bypasses gastrointestinal degradation.',
-    usageProtocol: 'Morning: 2 sprays under tongue on waking. Night: 2 sprays under tongue 30 minutes before sleep.',
+    description: 'The apex full-spectrum stack. Exact 10 mg metered AM fractionation eliminates retail coffee’s 8–9× dose variance and late-day carryover, paired with PM L-Theanine and chelated magnesium for restorative evening wind-down.',
+    usageProtocol: 'Morning: 2–3 metered sprays (20–30 mg) timed via your PK cutoff window. Night: 2 sprays 30 minutes before sleep.',
     inStock: true,
     batchNumber: 'HF-2025-04'
   },
   {
     id: 'am-day-fuel',
     name: 'AM Day Fuel Mist',
-    subtitle: 'Sublingual cognitive ignite & adenosine clearance',
+    subtitle: 'Exact 10 mg metered oral fractionation & steady daytime focus',
     price: 38,
     rating: 4.9,
     reviewCount: 890,
@@ -44,22 +44,22 @@ export const PRODUCTS: Product[] = [
     altText: 'Hummingbird Fuel AM Day Fuel Mist canister glowing with sharp solar amber luminescence against an obsidian reflective laboratory surface',
     category: 'day',
     badge: 'POPULAR',
-    spraysCount: '90 Micro-Mists (30 Days)',
+    spraysCount: '50 Metered Sprays (500 mg Cap)',
     flavorOrScent: 'Citrus Zest & Yuzu Peel',
     features: [
-      'Standalone day formula for clean neural drive',
-      'Lion’s Mane mycelium & bioactive Methyl-B12',
-      'Pure alkaloid nanodroplets for clean adrenergic velocity',
-      '0.01 mL precision nozzle with 99.8% mucosal bio-uptake'
+      'Standalone day formula with exact 10 mg/actuation determinism',
+      '500 mg DSHEA safety-capped total bottle payload (50 sprays)',
+      'Zero sugar, zero calories, zero liquid GI bloat',
+      '~99% oral bioavailability with smooth Bateman PK curve'
     ],
     keyIngredients: [
-      { name: "Lion's Mane Hericenones", dosage: '250mg', benefit: 'Neural plasticity & dendritic branch stimulation' },
-      { name: 'Micro-Alkaloid Caffeine', dosage: '35mg', benefit: 'Adenosine receptor antagonism with zero spike' },
-      { name: 'Methylfolate & B12 (Methylcobalamin)', dosage: '100% DV', benefit: 'Rapid enzymatic neurotransmitter synthesis' },
-      { name: 'Citrus Terpene Complex', dosage: '15mg', benefit: 'Invigorating olfactory signaling & mucosal absorption' }
+      { name: "Lion's Mane Hericenones", dosage: '250mg', benefit: 'Cognitive clarity & focus support' },
+      { name: 'Metered Caffeine Alkaloid', dosage: '10mg / spray', benefit: 'Precision fractionation with zero spike-and-crash' },
+      { name: 'Methylfolate & B12 (Methylcobalamin)', dosage: '100% DV', benefit: 'Cellular metabolic cofactor support' },
+      { name: 'Citrus Terpene Complex', dosage: '15mg', benefit: 'Crisp natural flavor masking without sugar' }
     ],
-    description: 'Lion’s Mane mycelium, bioactive Methyl-B12, and pure alkaloid nanodroplets for clean adrenergic velocity. Instant mitochondrial ATP enhancement and clear mental bandwidth for deep work.',
-    usageProtocol: 'Dispense 1-2 sprays directly sublingually (under tongue). Hold for 15 seconds before swallowing.',
+    description: 'Precision 10 mg metered caffeine mist paired with Lion’s Mane and Methyl-B12. Eliminates retail coffee’s 8–9× dose variance and liquid bulk while fitting seamlessly into a sleep-constrained daily curve.',
+    usageProtocol: 'Dispense 1–3 metered sprays (10–30 mg) as guided by your circadian PK cutoff window.',
     inStock: true,
     batchNumber: 'HF-2025-04'
   },
@@ -166,12 +166,12 @@ export const PRODUCTS: Product[] = [
       '1x Day Fuel (Energy Mist) + 1x Night Reset (Sleep Spray)',
       '180 total microdoses for complete circadian synchronization',
       'Dual aviation-grade pocket canisters',
-      'Sublingual capillary bypass with 99.8% bioavailability'
+      'Exact 10 mg/spray AM fractionation with ~99% oral bioavailability'
     ],
     keyIngredients: [
-      { name: "Lion's Mane Nano-Extract (AM)", dosage: '250mg eq.', benefit: 'NGF synthesis & working memory' },
-      { name: 'Natural Caffeine Alkaloid (AM)', dosage: '35mg', benefit: 'Smooth alertness without jitters' },
-      { name: 'L-Theanine & Magnesium (PM)', dosage: '200mg', benefit: 'Vagal calm & delta sleep induction' }
+      { name: "Lion's Mane Nano-Extract (AM)", dosage: '250mg eq.', benefit: 'Focus & working memory support' },
+      { name: 'Natural Caffeine Alkaloid (AM)', dosage: '10mg / spray', benefit: 'Smooth alertness without coffee variance' },
+      { name: 'L-Theanine & Magnesium (PM)', dosage: '200mg', benefit: 'Evening calm & sleep wellness support' }
     ],
     description: 'Includes 1x Day Fuel (Energy Mist) + 1x Night Reset (Sleep Spray). 180 total microdoses for complete circadian synchronization.',
     usageProtocol: 'Morning: 2 sprays under tongue on waking. Night: 2 sprays under tongue 30 minutes before sleep.',
@@ -221,7 +221,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'test-2',
     rating: 5,
-    quote: '"The sublingual delivery is unbelievable. You feel your cognitive horizon sharpen within 90 seconds. And the PM formula shuts down racing thoughts right before bed."',
+    quote: '"Metered 10 mg sprays let me dial in exact alertness without coffee jitters or afternoon crashes. Stopping at my PK cutoff and using the PM spray completely transformed my evening wind-down."',
     author: 'Elena Rostova',
     title: 'Tech Founder & High-Output Executive',
     initials: 'EL',

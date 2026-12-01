@@ -10,27 +10,25 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
       <div className="w-full max-w-[1280px] mx-auto px-5 md:px-12">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-14">
-          <span className="font-['JetBrains_Mono'] text-xs text-[#ffb59e] uppercase tracking-widest mb-2 font-semibold">
-            Circadian Resonance
+          <span className="font-['JetBrains_Mono'] text-xs text-[#ffb59e] mb-2 font-semibold">
+            Circadian Bio-Control Protocol
           </span>
           <h2 className="font-['Space_Grotesk'] text-3xl md:text-4xl lg:text-5xl font-bold text-[#e5e1e4] tracking-tight mb-4">
             Energy All Day. Sleep All Night.
           </h2>
           <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 leading-relaxed">
-            Conventional stimulants flood your system with synthetic caffeine and crash your adrenals. Hummingbird Fuel uses dual-polarity sublingual nano-mists to sync flawlessly with your biological clock.
+            Conventional 200+ mg boluses overshoot the 180 mg jitter ceiling and leave disruptive caffeine circulating at bedtime. Hummingbird Fuel couples front-loaded 10 mg metered microdoses with individualized CYP1A2 clearance windows.
           </p>
         </div>
 
         {/* Dual Protocol Cards (AM / PM Split) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* AM PROTOCOL: DAY FUEL */}
-          <div className="relative rounded-2xl bg-[#121318] border border-[#282a36] p-7 md:p-9 flex flex-col justify-between overflow-hidden group hover:bg-[#1a1c24] transition-all shadow-xl">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff5a1f]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#ff5a1f]/20 transition-all duration-500"></div>
-
+          <div className="relative rounded-2xl bg-[#121318] border border-[#282a36] p-7 md:p-9 flex flex-col justify-between overflow-hidden group hover:bg-[#1a1c24] transition-all">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="px-3 py-1 rounded bg-[#ff5a1f]/20 text-[#ffb59e] font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold border border-[#ff5a1f]/30">
-                  Phase 01 // AM Protocol
+                <span className="font-['JetBrains_Mono'] text-xs text-[#ffb59e] font-semibold">
+                  Phase 01 · AM Daytime Microdosing
                 </span>
                 <span className="material-symbols-outlined text-[#ff5a1f] text-[28px]">
                   light_mode
@@ -38,11 +36,11 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
               </div>
 
               <h3 className="font-['Space_Grotesk'] text-2xl md:text-3xl font-bold text-[#e5e1e4] mb-3">
-                Day Fuel: Cognitive Ignite
+                Day Fuel: Precision Titration
               </h3>
 
               <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 mb-6 leading-relaxed">
-                Delivers micro-dosed methylated B-complex, natural caffeine alkaloid micro-droplets, and Lion’s Mane nano-compounds directly via oral mucosa for immediate cellular ATP creation.
+                Delivers exact 10 mg metered caffeine micro-aliquots alongside Lion’s Mane extract and methylated B-vitamins—timed to wearable sleep debt and Borbély–UMP alertness curves.
               </p>
 
               {/* Metric list */}
@@ -51,44 +49,42 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Immediate 90-second mental clarity without jitters</span>
+                  <span>Maintains active load below 180 mg (~3.8 mg/L) to eliminate sympathetic jitters</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Sublingual bypass prevents stomach acidity and bloating</span>
+                  <span>Zero sugar, zero liquid bloat, and zero retail café 8–9&times; dose volatility</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Zero afternoon slump; smoothly metabolized before dusk</span>
+                  <span>Front-loaded slots cut slow-metabolizer bedtime load by 56% with half the caffeine</span>
                 </li>
               </ul>
             </div>
 
             <div className="p-4 rounded-xl bg-[#201f21] border border-[#282a36] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="font-['JetBrains_Mono'] text-xs text-[#8d90a5]">DOSAGE:</span>
+                <span className="font-['JetBrains_Mono'] text-xs text-[#8d90a5]">CADENCE:</span>
                 <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] font-semibold">
-                  1-2 Sprays Under Tongue
+                  10–40 mg &ge;60 min Apart
                 </span>
               </div>
-              <span className="font-['JetBrains_Mono'] text-xs text-[#ff5a1f] font-bold uppercase tracking-wider">
-                PEAK: 10:00 AM
+              <span className="font-['JetBrains_Mono'] text-xs text-[#ff5a1f] font-bold">
+                CAP: &le;400 mg/24h
               </span>
             </div>
           </div>
 
           {/* PM PROTOCOL: NIGHT RESET */}
-          <div className="relative rounded-2xl bg-[#121318] border border-[#282a36] p-7 md:p-9 flex flex-col justify-between overflow-hidden group hover:bg-[#1a1c24] transition-all shadow-xl">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#00f0ff]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#00f0ff]/20 transition-all duration-500"></div>
-
+          <div className="relative rounded-2xl bg-[#121318] border border-[#282a36] p-7 md:p-9 flex flex-col justify-between overflow-hidden group hover:bg-[#1a1c24] transition-all">
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="px-3 py-1 rounded bg-[#00f0ff]/15 text-[#00f0ff] font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold border border-[#00f0ff]/30">
-                  Phase 02 // PM Protocol
+                <span className="font-['JetBrains_Mono'] text-xs text-[#00f0ff] font-semibold">
+                  Phase 02 · PM Sleep Wellness
                 </span>
                 <span className="material-symbols-outlined text-[#00f0ff] text-[28px]">
                   bedtime
@@ -96,11 +92,11 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
               </div>
 
               <h3 className="font-['Space_Grotesk'] text-2xl md:text-3xl font-bold text-[#e5e1e4] mb-3">
-                Night Reset: Delta Recovery
+                Night Reset: Clearance &amp; Calm
               </h3>
 
               <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 mb-6 leading-relaxed">
-                A gentle neuro-chemical descent. AI-quantified L-Theanine, Magnesium Bisglycinate micro-droplets, and botanical calmants signal the vagus nerve to induce rapid Delta-wave and REM rejuvenation.
+                Enforces an individualized afternoon cutoff (&le;50 mg standard, &le;35 mg slow metabolizer at bedtime) paired with L-Theanine, Chelated Magnesium Bisglycinate, and apigenin for evening decompression.
               </p>
 
               {/* Metric list */}
@@ -109,32 +105,32 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Reduces sleep latency to under 12 minutes</span>
+                  <span>Protects endogenous melatonin phase (zero intake within 3h of bed; Burke et al., 2015)</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Enhances nocturnal cellular mitochondrial repair</span>
+                  <span>Guards slow-wave delta architecture &amp; overnight RMSSD HRV verified by wearables</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Zero morning grogginess or synthetic hormone dependency</span>
+                  <span>Zero synthetic melatonin and zero morning grogginess</span>
                 </li>
               </ul>
             </div>
 
             <div className="p-4 rounded-xl bg-[#201f21] border border-[#282a36] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="font-['JetBrains_Mono'] text-xs text-[#8d90a5]">DOSAGE:</span>
+                <span className="font-['JetBrains_Mono'] text-xs text-[#8d90a5]">TARGET:</span>
                 <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] font-semibold">
-                  2 Sprays 30m Pre-Sleep
+                  &le;50 mg (&le;35 mg Slow) at Bed
                 </span>
               </div>
-              <span className="font-['JetBrains_Mono'] text-xs text-[#00f0ff] font-bold uppercase tracking-wider">
-                RECOVERY: 10:30 PM
+              <span className="font-['JetBrains_Mono'] text-xs text-[#00f0ff] font-bold">
+                NIGHTLY BAYES SYNC
               </span>
             </div>
           </div>

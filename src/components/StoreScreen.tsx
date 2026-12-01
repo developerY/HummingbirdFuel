@@ -303,7 +303,7 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
                 </h2>
 
                 <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 mt-2 leading-relaxed">
-                  The apex full-spectrum stack. Ignites ATP phosphorylation &amp; dopamine release at dawn; resets GABA and triggers endogenous melatonin production at dusk. Instant sublingual mucosal delivery bypasses gastrointestinal degradation.
+                  The apex full-spectrum stack. Exact 10 mg metered AM fractionation sustains daytime focus without coffee’s dose volatility, while PM L-Theanine and chelated magnesium support evening wind-down and circadian sleep architecture.
                 </p>
               </div>
 
