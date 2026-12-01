@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({
               <div className="h-12 px-2 rounded-xl bg-white flex items-center justify-center border border-[#ff5a1f]/35 shadow-[0_0_16px_rgba(255,90,31,0.18)] group-hover:border-[#ff5a1f] transition-all overflow-hidden shrink-0">
                 <img
                   alt="Hummingbird Fuel Logo"
-                  className="h-10 w-auto object-contain"
+                  className="h-10 w-auto object-contain -scale-x-100"
                   src="/assets/aistudio/HummingbirdFuel_3452be21.png"
                 />
               </div>

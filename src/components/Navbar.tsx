@@ -134,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="h-10 px-1.5 rounded-xl bg-white flex items-center justify-center border border-[#ff5a1f]/40 shadow-[0_0_14px_rgba(255,90,31,0.2)] group-hover:border-[#ff5a1f] group-hover:shadow-[0_0_18px_rgba(255,90,31,0.35)] transition-all overflow-hidden shrink-0">
               <img
                 alt="Hummingbird Fuel Logo"
-                className="h-9 w-auto object-contain"
+                className="h-9 w-auto object-contain -scale-x-100"
                 src="/assets/aistudio/HummingbirdFuel_3452be21.png"
               />
             </div>
