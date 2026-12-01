@@ -16,7 +16,7 @@ interface CyberPhysicalScienceSubpageProps {
   onCopyDeepLink?: (tab: CyberPhysicalSubTab) => void;
 }
 
-type PhenotypeKey = 'avg' | 'slow' | 'fast' | 'smoker' | 'ocs' | 'pregnant' | 'fluvoxamine';
+type ClearancePaceKey = 'standard' | 'slower' | 'faster' | 'conservative';
 type DoseFormat = 'spray' | 'gum';
 
 interface DoseEvent {
@@ -26,71 +26,42 @@ interface DoseEvent {
   format: DoseFormat;
 }
 
-interface PhenotypeSpec {
+interface ClearanceProfileSpec {
   label: string;
   thalf: number;
   bedCap: number;
   dailyCap: number;
-  hardStop: boolean;
   note: string;
 }
 
-const PHENOTYPES: Record<PhenotypeKey, PhenotypeSpec> = {
-  avg: {
-    label: 'Healthy Non-Smoker',
+const CLEARANCE_PROFILES: Record<ClearancePaceKey, ClearanceProfileSpec> = {
+  standard: {
+    label: 'Standard Clearance Pace',
     thalf: 5.0,
     bedCap: 50,
     dailyCap: 400,
-    hardStop: false,
-    note: 'Baseline hepatic CYP1A2 clearance (5.0 h mean; 1.5–9.5 h range). Bedtime residual ceiling 50 mg; rolling 24h cap 400 mg.',
+    note: 'Default adult estimated clearance pace (5.0 h half-life). Bedtime estimate target ≤50 mg; configurable daily ceiling 400 mg.',
   },
-  slow: {
-    label: 'Slow CYP1A2 Metabolizer',
+  slower: {
+    label: 'Slower Clearance Pace',
     thalf: 7.5,
     bedCap: 35,
     dailyCap: 400,
-    hardStop: false,
-    note: 'Slow hepatic clearance (7.5 h). Tighter 35 mg bedtime residual ceiling prevents nocturnal slow-wave sleep suppression.',
+    note: 'Slower estimated clearance pace (7.5 h half-life). Tighter 35 mg bedtime estimate target and earlier afternoon cutoff window.',
   },
-  fast: {
-    label: 'Fast CYP1A2 Metabolizer',
+  faster: {
+    label: 'Faster Clearance Pace',
     thalf: 3.0,
     bedCap: 50,
     dailyCap: 400,
-    hardStop: false,
-    note: 'Rapid CYP1A2 clearance (3.0 h). Clears daytime doses rapidly with minimal evening carryover at 23:00 bedtime.',
+    note: 'Faster estimated clearance pace (3.0 h half-life). Clears daytime servings more quickly with lower evening carryover.',
   },
-  smoker: {
-    label: 'Tobacco Smoker (+56% CYP1A2)',
-    thalf: 3.2,
-    bedCap: 50,
-    dailyCap: 400,
-    hardStop: false,
-    note: 'Polycyclic aromatic hydrocarbons induce CYP1A2 (+56% clearance, t½ ~3.2 h). Prompts recalibration upon smoking cessation.',
-  },
-  ocs: {
-    label: 'Estrogen Oral Contraceptives',
+  conservative: {
+    label: 'Conservative Wellness Ceiling',
     thalf: 7.5,
     bedCap: 35,
-    dailyCap: 400,
-    hardStop: false,
-    note: 'Ethinyl estradiol inhibits CYP1A2 (+40–94% half-life prolongation). Extends cutoff window ≥8–10 hours before bedtime.',
-  },
-  pregnant: {
-    label: 'Pregnancy / Lactation',
-    thalf: 12.0,
-    bedCap: 35,
     dailyCap: 200,
-    hardStop: false,
-    note: 'Progressive 3rd-trimester half-life up to 12–16 h (3–4× non-pregnant). Hard EFSA/WHO daily ceiling locked at 200 mg/day.',
-  },
-  fluvoxamine: {
-    label: 'Fluvoxamine / Hepatic Impairment',
-    thalf: 36.0,
-    bedCap: 35,
-    dailyCap: 0,
-    hardStop: true,
-    note: 'HARD SAFETY STOP: Fluvoxamine cuts clearance 80–91% (t½ 31–56 h); cirrhosis extends t½ to 8–14 h. Automated dosing disabled.',
+    note: 'Lower user-configured daily ceiling (200 mg/day) paired with a 7.5 h clearance estimate and 35 mg bedtime cutoff.',
   },
 };
 
@@ -120,247 +91,282 @@ const PRESETS: Record<'classic' | 'microdose' | 'gum' | 'preworkout', Omit<DoseE
 const EVIDENCE_CALIBRATIONS = [
   {
     id: 0,
-    shortTitle: '1. Spray PK Evidence',
-    title: 'Calibrate Oral Spray Claims to February 2025 Pharmacokinetic Evidence',
-    domain: 'Clinical Pharmacokinetics · McCarthy et al. (2025)',
+    shortTitle: '1. Spray Kinetics',
+    status: 'LIVE IN V1',
+    title: 'Calibrate Metered 10 mg Spray Positioning to 2025 Research',
+    domain: 'Published Crossover Research · McCarthy et al. (2025)',
     finding:
-      'Orally ingested caffeine is already ~99% bioavailable with negligible hepatic first-pass loss (Vd ≈ 0.67 L/kg, or ~46.9 L for a 70 kg adult). A February 2025 randomized crossover trial (McCarthy et al., n = 14, 60 mg) proved commercial sublingual caffeine mouth sprays do not raise serum caffeine faster or yield higher AUC than coffee or energy drinks (Tmax ~90 min, p = 0.06; no elevation vs. baseline at 5 min, p = 0.50) because sprays are swallowed too rapidly for sustained mucosal absorption (kₐ = 2.06 /h).',
+      'Orally ingested caffeine already has high oral availability (~99%). A February 2025 randomized crossover study (McCarthy et al., n = 14, 60 mg) showed commercial oral caffeine sprays exhibit a similar time-to-peak (~90 min, p = 0.06) to coffee and energy drinks because liquid mist is swallowed rapidly (kₐ = 2.06 /h).',
     engineering:
-      'Position metered oral spray honestly around exact 10 mg/actuation dose determinism (eliminating retail coffee’s 8–9× variance), zero liquid bloat or calories, portability, and a sealed 500 mg max bottle safety payload. When true ~10–15 min onset is needed, caffeinated chewing gum chewed ≥5 min (kₐ = 3.21 /h, ~85% release in 5 min, biphasic peaks near ~10 min & ~45 min in 9/14 subjects, F ≈ 0.64–0.77) provides genuine buccal transport.',
+      'Position Hummingbird Fuel honestly around exact 10 mg/actuation dose determinism (eliminating retail coffee’s 8–9× variance), zero sugar or liquid bloat, portability, and a sealed 500 mg max bottle payload. When faster ~10–15 min onset is desired, caffeinated chewing gum chewed ≥5 min (kₐ = 3.21 /h, ~85% release in 5 min) offers quicker buccal release.',
   },
   {
     id: 1,
-    shortTitle: '2. Timing Myths & Sport',
-    title: 'Debunk Morning Delay Folklore & Model Evening Exercise Trade-Offs',
-    domain: 'Circadian Neurobiology · Antonio et al. (2024) & ISSN (2021)',
+    shortTitle: '2. Timing & Sport',
+    status: 'LIVE IN V1',
+    title: 'Evidence-Based Morning Timing & Evening Workout Trade-Offs',
+    domain: 'Circadian Wellness Literature · Antonio et al. (2024) & ISSN (2021)',
     finding:
-      'Antonio et al. (2024 JISSN) concluded the viral advice to delay morning caffeine 90–120 minutes after waking lacks scientific support: caffeine raises cortisol ~30% even when delayed, habitual users (≥200 mg/day) habituate, adenosine does not continue declining after waking, and a 2-hour delay pushes afternoon dosing closer to bedtime. Separately, ISSN (Guest et al., 2021) sets ergogenic sport doses at 3–6 mg/kg (min 2 mg/kg) 60 min pre-workout, yet 250 mg at 17:00 leaves 130.1–176.5 mg active at 23:00.',
+      'Antonio et al. (2024 JISSN) found the viral advice to delay morning caffeine 90–120 minutes after waking lacks strong empirical support and can push afternoon servings closer to bedtime. Separately, ISSN (Guest et al., 2021) notes common pre-workout servings of 2–6 mg/kg, yet a 250 mg serving at 17:00 still leaves high estimated caffeine remaining at 23:00.',
     engineering:
-      'Tie Dose 1 timing directly to wearable sleep debt: after a short night (<6.5 h, elevated Process S), deploy an immediate waking microdose; after restorative sleep, apply a gentle 45–60 min ramp so microdose budget stays available for the mid-afternoon dip. For late-day training past cutoff, trigger Performance vs. Sleep Trade-Off Mode (defaulting to caffeine-free carbohydrate/hydration prompts or a strict 2–3 mg/kg floor for key evening competitions).',
+      'In V1 on Android & Wear OS, the deterministic Kotlin estimator tracks your estimated caffeine remaining in real time against your configurable bedtime cutoff (timezone & DST-safe) so you can front-load daytime servings and see the bedtime impact of late workouts before logging.',
   },
   {
     id: 2,
-    shortTitle: '3. General Wellness Scope',
-    title: 'Decouple Consumer Bio-Control from "Rx" & Invasive Microneedle Tracks',
-    domain: 'FDA Jan 6, 2026 Guidance · EU MDR Rule 11',
+    shortTitle: '3. Wellness Scope',
+    status: 'LIVE IN V1',
+    title: 'Strict Offline-First Personal Wellness Scope & Privacy Wall',
+    domain: 'Google Play Health Policy · FDA Jan 2026 General Wellness Guidance',
     finding:
-      'Under the FDA’s updated General Wellness: Policy for Low Risk Devices guidance (January 6, 2026), non-invasive biometric wellness apps qualify for enforcement discretion strictly when limited to healthy-lifestyle claims (daytime energy management, workout readiness, sleep wellness). The 2026 guidance explicitly excludes minimally invasive microneedles (e.g., 0.35 mm transdermal ISF/CGM disks) and disease-treatment claims (insomnia, ADHD, chronic fatigue) from low-risk status.',
+      'Non-invasive personal wellness estimators remain cleanly outside regulated medical-device scope when restricted to healthy-lifestyle awareness (daytime energy awareness, hydration/intake logging, and evening wind-down) without diagnosing, treating, or preventing any medical condition.',
     engineering:
-      'Keep consumer circadian bio-control strictly non-invasive and wellness-scoped—removing clinical "Rx" terminology and disease indications so software remains outside FDA Software as a Medical Device (SaMD), EU MDR Rule 11 Class IIa, and EU AI Act High-Risk classification while enforcing 4 non-overridable Rust pharmacological safety gates.',
+      'GoSwift / Hummingbird Fuel (com.zoewave.probase.goswift) runs offline-first in local Room + DataStore storage with Leave-No-Trace backup exclusion. Our bounded advisory layer (CaffeineAdvisoryAiService) sits behind a strict Privacy Wall—isolated from raw Health Connect records and unable to override deterministic Kotlin ceiling/decay math.',
   },
   {
     id: 3,
-    shortTitle: '4. Sub-10s Logging UX',
-    title: 'Engineer Around the 30-Second Logging Attrition Cliff',
+    shortTitle: '4. Fast Logging UX',
+    status: 'V1 LIVE + ROADMAP',
+    title: 'Eliminate Logging Friction with 1-Tap Capture & Future Triggers',
     domain: 'Human-Factors Telemetry · Nutrola Jan 2026 Cohort (n = 12,400)',
     finding:
-      'Manual intake logging collapses daily adherence: observational cohort data across 12,400 nutrition-app users (Nutrola, Jan 2026) showed each +1 minute of logging time correlated with an ~8 percentage-point drop in 30-day retention, whereas 8-second AI photo capture retained at 2.5× and 14-second voice capture at 2.2× the rate of manual entry.',
+      'Manual intake logging erodes daily consistency: observational cohort data across 12,400 nutrition-app users (Nutrola, Jan 2026) showed each +1 minute of logging time correlated with an ~8 percentage-point drop in 30-day retention, whereas quick capture modalities retained 2.2×–2.5× higher.',
     engineering:
-      'Because microdosing logs multiple daily events, architect a 4-tier sub-10s capture pipeline: Tier A (<2s 1-tap Watch/Live Activity confirm), Tier B (<5s on-device Vision/ML Kit barcode & label OCR with ±20% café brew variance propagation), Tier C (<10s on-device multimodal photo/voice), and Tier D (v2 passive NFC bottle tap or low-power BLE actuation cap).',
+      'LIVE IN V1: Fast 1-tap shot & hydration logging directly on Android phone and Pixel Watch / Wear OS. ROADMAP: Lock Screen triggers, passive NFC bottle taps, on-device barcode scanning, and multimodal photo/voice capture.',
   },
 ];
 
 const RETENTION_BARS = [
   { label: 'Manual Entry (>60s)', value: 1.0, color: '#8d90a5', note: 'Baseline manual search & form input' },
-  { label: '14s Voice AI Log', value: 2.2, color: '#ffb77f', note: 'Hold-to-speak on-device parsing' },
-  { label: '8s Photo AI Log', value: 2.5, color: '#ff5a1f', note: 'Vision / multimodal cup & can capture' },
-  { label: '<2s 1-Tap Watch', value: 2.9, color: '#00f0ff', note: 'Live Activity & complication microdose tap' },
+  { label: '14s Voice Log (Roadmap)', value: 2.2, color: '#ffb77f', note: 'Planned on-device voice parsing' },
+  { label: '8s Photo / Barcode (Roadmap)', value: 2.5, color: '#ff5a1f', note: 'Planned cup, can & barcode capture' },
+  { label: '1-Tap Phone / Wear OS (LIVE V1)', value: 2.9, color: '#34d399', note: 'Available now on Android & Pixel Watch' },
 ];
 
-const CYP1A2_PRIORS = [
+const CLEARANCE_PACE_TABLE = [
   {
-    modifier: 'Healthy Non-Smoking Adult',
-    mechanism: 'Baseline hepatic CYP1A2 (95% clearance; 89% genetic AUC variance)',
-    effect: 'Mean ~5.0 h (range 1.5–9.5 h; EFSA 2–8 h); ~105–107 mL/min',
-    guardrail: 'Prior 5.0 h (SD 1.5 h); adult cap ≤400 mg/day; bedtime ≤50 mg',
-    severity: 'normal',
+    profile: 'Standard Adult Wellness Pace',
+    halfLife: '~5.0 h (default estimate)',
+    bedTarget: '≤50 mg est. remaining at bedtime',
+    ceiling: 'Configurable (default ≤400 mg / 24h)',
+    status: 'LIVE IN V1',
   },
   {
-    modifier: 'Tobacco Smoking',
-    mechanism: 'Polycyclic aromatic hydrocarbons induce hepatic CYP1A2',
-    effect: 'Clearance +56%; half-life drops ~30–60% (~2.5–4.0 h)',
-    guardrail: 'Prior 3.2 h (SD 0.9 h); prompts recalibration upon cessation',
-    severity: 'normal',
+    profile: 'Slower Estimated Clearance',
+    halfLife: '~7.5 h (user-selected preset)',
+    bedTarget: '≤35 mg est. remaining at bedtime',
+    ceiling: 'Earlier afternoon cutoff (~9–10.5 h pre-bed)',
+    status: 'LIVE IN V1',
   },
   {
-    modifier: 'Estrogen Oral Contraceptives',
-    mechanism: 'Ethinyl estradiol inhibits CYP1A2 independently of dose',
-    effect: 'Half-life prolonged +40–94% (~5.0–8.5+ h)',
-    guardrail: 'Prior 7.5 h (SD 1.5 h); bedtime ≤35 mg; cutoff ≥8–10 h',
-    severity: 'caution',
+    profile: 'Faster Estimated Clearance',
+    halfLife: '~3.0 h (user-selected preset)',
+    bedTarget: '≤50 mg est. remaining at bedtime',
+    ceiling: 'Configurable (default ≤400 mg / 24h)',
+    status: 'LIVE IN V1',
   },
   {
-    modifier: 'Pregnancy / Lactation',
-    mechanism: 'Estrogen/progestin CYP1A2 suppression; fetus cannot metabolize caffeine',
-    effect: 'Half-life rises progressively up to 16 h (3–4× by 3rd trimester)',
-    guardrail: 'Hard daily cap locked ≤200 mg/day (EFSA/WHO); slow prior',
-    severity: 'caution',
+    profile: 'Conservative Personal Ceiling',
+    halfLife: 'User-selected pace',
+    bedTarget: '≤35 mg est. remaining at bedtime',
+    ceiling: 'Custom ceiling (e.g., 100–200 mg / 24h)',
+    status: 'LIVE IN V1',
   },
   {
-    modifier: 'CYP1A2 Inhibitor Drugs',
-    mechanism: 'Potent enzyme blockade (fluvoxamine, fluoroquinolones, pipemidic acid, mexiletine)',
-    effect: 'Fluvoxamine cuts clearance 80–91% (9.1–21 mL/min); t½ extends to 31–56 h',
-    guardrail: 'HARD SAFETY STOP: Automated dosing disabled; clinician notice',
-    severity: 'stop',
-  },
-  {
-    modifier: 'Chronic Hepatic Impairment',
-    mechanism: 'Reduced functional hepatocyte clearance (cirrhosis / viral hepatitis)',
-    effect: 'Markedly prolonged elimination (~8.0–14.0 h in Class C cirrhosis)',
-    guardrail: 'HARD SAFETY STOP: Passive manual logging only; medical supervision',
-    severity: 'stop',
+    profile: 'Adaptive Bayesian Clearance',
+    halfLife: 'Learns personalized estimated clearance rate',
+    bedTarget: 'Auto-tuned over 14–28 nights of wearable context',
+    ceiling: 'Never overrides user-configured hard ceiling',
+    status: 'ROADMAP',
   },
 ];
 
-const WEARABLES_MATRIX = [
+interface WearablePlatformRow {
+  name: string;
+  status: 'LIVE IN V1' | 'ROADMAP';
+  path: string;
+  metrics: string;
+  notes: string;
+}
+
+const WEARABLES_MATRIX: WearablePlatformRow[] = [
   {
-    name: 'Apple Watch & iPhone (iOS 27 / watchOS 27)',
-    path: 'Native HealthKit (On-Device)',
+    name: 'Android Health Connect (Android 14+ / minSdk 34)',
+    status: 'LIVE IN V1',
+    path: 'Native On-Device Health Connect SDK',
     metrics:
-      'Sleep stages, SDNN + new iOS 27 heartRateVariabilityRMSSD, 5-sec HR (Series 12/Ultra 4: up to 17,280 samples/day), HRV up to 288 readings/day, Workouts',
-    gotcha:
-      'Request explicit new authorization for heartRateVariabilityRMSSD; older watches on watchOS 27 emit SDNN only. Re-register enableBackgroundDelivery on every launch and ingest deltas via HKAnchoredObjectQuery. Never store HealthKit data in CloudKit.',
+      '30-day foreground read window: Sleep, HRV, Heart Rate, Steps, Hydration, Nutrition · Write support: Hydration & Nutrition',
+    notes:
+      'Available now in V1 (com.zoewave.probase.goswift). Local-only processing in Room + DataStore with explicit user permission controls and Leave-No-Trace backup exclusion. Zero cloud account required.',
   },
   {
-    name: 'Android Ecosystem (Pixel, Galaxy Ring/Watch, Wear OS)',
-    path: 'Native Health Connect (Android 16 / API 36)',
-    metrics: 'SleepSessionRecord stages, RHR, RMSSD HRV (when written by source app), Exercise, SpO2, Respiratory Rate',
-    gotcha:
-      'Target API 36 enforced Aug 31, 2026. Declare separate background-read and history-read permissions plus a dedicated privacy policy activity or Android revokes permissions in the field. Use WorkManager 15-min deferred syncs.',
+    name: 'Wear OS & Pixel Watch Companion',
+    status: 'LIVE IN V1',
+    path: 'Native Wear OS App (minSdk 34)',
+    metrics: 'Fast 1-tap shot & hydration logging, live estimated caffeine remaining & bedtime cutoff glances',
+    notes:
+      'Available now in V1. Syncs locally with the Android phone app so microdose and hydration entries update your timezone- and DST-safe Kotlin decay curve in seconds.',
   },
   {
-    name: 'Fitbit & Google Health Cloud',
-    path: 'Google Health API v4 (OAuth 2.0 + Webhooks)',
-    metrics: 'Sleep stages, HR, RHR, HRV, VO2 max, Respiratory Rate, SpO2, Workouts',
-    gotcha:
-      'Legacy Fitbit Web API & OAuth shut down Nov 2, 2026 (HTTP 410 Gone); Google Fit REST API ends after 2026. Build source-priority deduplication across aggregated Google Health sources; Fitbit does not write sleep/HRV to Apple Health on iOS.',
+    name: 'Apple Watch & iPhone (HealthKit)',
+    status: 'ROADMAP',
+    path: 'Native iOS / watchOS HealthKit (Planned)',
+    metrics: 'Sleep sessions, resting HR, HRV, workouts, and watchOS complication glances',
+    notes:
+      'Planned for V2 cross-platform expansion alongside Live Activities and WidgetKit timelines. Will maintain strict on-device privacy isolation (never storing HealthKit records in CloudKit).',
   },
   {
-    name: 'Oura Ring (Gen 3 / 4 / 5)',
-    path: 'Oura API v2 (OAuth 2.0 PKCE + Webhooks)',
-    metrics: 'Sleep stages, latency, efficiency, overnight RMSSD HRV (CCC 0.99 vs ECG), lowest HR (CCC 0.98), temperature, Readiness',
-    gotcha:
-      'Personal access tokens deprecated Dec 2025; 5,000 req / 5 min limit. 10-user sandbox cap until production review approval. Single-use refresh tokens require atomic DB storage; sleep syncs only after user opens the Oura app.',
+    name: 'Oura Ring (API v2)',
+    status: 'ROADMAP',
+    path: 'Oura API v2 OAuth 2.0 PKCE (Planned)',
+    metrics: 'Sleep duration, sleep efficiency, overnight RMSSD HRV trends, lowest HR, readiness context',
+    notes:
+      'Planned as part of our expansion to 6 wearable platforms—supporting long-horizon 21-day RMSSD trend scoring with user-consented sync.',
   },
   {
-    name: 'WHOOP (4.0 / 5.0 / MG)',
-    path: 'WHOOP API v2 (HMAC-SHA256 Webhooks)',
-    metrics: 'Sleep performance & stages, Recovery score, overnight RMSSD HRV, RHR, Respiratory Rate, Strain, Skin Temp',
-    gotcha:
-      'v1 webhooks removed. Recovery webhook ID is the associated sleep UUID. Acknowledge thin signed webhooks 2xx in <1 s, deduplicate on trace_id, handle rotating refresh tokens atomically, and run daily reconciliation jobs.',
+    name: 'WHOOP (API v2)',
+    status: 'ROADMAP',
+    path: 'WHOOP API v2 Webhooks (Planned)',
+    metrics: 'Sleep performance, recovery context, overnight RMSSD HRV, resting HR, and strain',
+    notes:
+      'Planned as part of our 6-platform wearable expansion with signed webhook verification and within-device HRV normalization.',
   },
   {
-    name: 'Garmin Watches',
-    path: 'Garmin Connect Developer Program (OAuth 2.0 PKCE Push/Ping)',
-    metrics: 'Sleep summaries & stages, overnight RMSSD HRV, Body Battery, Stress, RHR, 100+ sport types',
-    gotcha:
-      'Push-only on base tier without historical backfill; Agreement Section 5.6 bars medical-device positioning. Always ship HealthKit/Health Connect fallback (noting Garmin omits Body Battery and HRV status from Health Connect writes).',
+    name: 'Garmin Connect & Google Health API',
+    status: 'ROADMAP',
+    path: 'Garmin Connect PKCE / Google Health API (Planned)',
+    metrics: 'Sleep summaries, overnight HRV, Body Battery / stress context, and workout sessions',
+    notes:
+      'Planned direct integrations completing the 6-wearable ecosystem alongside native Android Health Connect fallback.',
   },
 ];
 
-const ARCH_STAGES = [
+interface ArchStage {
+  tag: string;
+  status: 'LIVE IN V1' | 'LIVE IN V1 → ROADMAP' | 'ROADMAP';
+  short: string;
+  sub: string;
+  title: string;
+  liveBullets: string[];
+  roadmapBullets: string[];
+}
+
+const ARCH_STAGES: ArchStage[] = [
   {
-    tag: 'STAGE 01 · INGESTION',
-    short: 'Biometric Telemetry Layer',
-    sub: 'HealthKit iOS 27 + Health Connect API 36 + Cloud Webhooks',
-    title: 'Stage 1: Biometric Telemetry Layer (Hybrid Native + Selective Cloud)',
-    summary:
-      'Captures sleep sessions, TST, RHR, RMSSD/SDNN HRV, and workouts directly on-device for Apple Watch and Android Health Connect, paired with cloud webhook ingestion for Oura v2, WHOOP v2, Google Health API v4, and Garmin.',
-    bullets: [
-      'Idempotent event ledger keyed by (user_id, provider, local_sleep_date, record_uuid) with source-priority deduplication handles 12–24h delayed wearable syncs and timezone jumps cleanly.',
-      'Strict HRV metric isolation: SDNN and RMSSD are never merged or converted across brands; every observation is tagged with (source_device, hrv_metric_type) and normalized via rolling 21-day within-device z-scores.',
-      'Backfilled sleep or HRV arrivals automatically trigger deterministic re-evaluation of the user’s Bayesian posterior and updated daily caffeine cutoff.',
+    tag: 'STAGE 01 · MOBILE & STORAGE',
+    status: 'LIVE IN V1 → ROADMAP',
+    short: 'Android + Wear OS Core',
+    sub: 'V1: Kotlin + Room/DataStore · Roadmap: iOS + Rust UniFFI',
+    title: 'Stage 1: Offline-First Mobile Client & Local Storage',
+    liveBullets: [
+      'LIVE IN V1: Native Android & Wear OS apps (minSdk 34) with offline-first Room + DataStore storage and zero cloud account required.',
+      'LIVE IN V1: Fast 1-tap shot & hydration logging on Android phone and Pixel Watch / Wear OS with Leave-No-Trace backup exclusion.',
+    ],
+    roadmapBullets: [
+      'ROADMAP: Native iOS app, Apple Watch companion, Live Activities (8h fuel window), and WidgetKit timelines.',
+      'ROADMAP: Lock Screen, passive NFC bottle tap, and barcode scanning quick-log triggers.',
     ],
   },
   {
-    tag: 'STAGE 02 · RUST ENGINE',
-    short: 'Shared Rust Bio-Engine',
-    sub: 'hbf-core + hbf-ffi via Mozilla UniFFI (iOS, Android NDK, Server)',
-    title: 'Stage 2: Shared Rust Bio-Engine (hbf-core + hbf-ffi via Mozilla UniFFI)',
-    summary:
-      'Single deterministic Rust workspace compiled via Mozilla UniFFI into an iOS/watchOS XCFramework (.a), Android NDK library (.so with mandatory 16 KB page alignment), and cloud API binary alongside PostgreSQL + TimescaleDB.',
-    bullets: [
-      'Zero mathematical drift across offline mobile sessions, Apple Watch/Wear OS companions, and server-side wearable webhook workers.',
-      'Executes 5-minute continuous-time Bateman PK superposition, extended Borbély–UMP alertness/sleep-debt curves, constrained microdose optimization, nightly 2D Student-t (ν = 3) Bayesian updates, and 4 hard safety gates.',
-      'Kept behind thin Swift protocols and Kotlin interfaces so SwiftUI and Jetpack Compose ViewModels remain unit-testable with fakes and CPU-heavy optimizations execute cleanly off MainActor / UI threads.',
+    tag: 'STAGE 02 · ESTIMATION CORE',
+    status: 'LIVE IN V1 → ROADMAP',
+    short: 'Deterministic Decay Engine',
+    sub: 'V1: Kotlin Decay Engine · Roadmap: Shared Rust Core',
+    title: 'Stage 2: Deterministic Caffeine Decay & Guardrail Engine',
+    liveBullets: [
+      'LIVE IN V1: Deterministic on-device Kotlin pharmacokinetic decay engine calculating real-time estimated caffeine remaining and bedtime cutoff (timezone & DST-safe).',
+      'LIVE IN V1: Configurable daily ceiling and bedtime cutoff guardrails stored and enforced locally on-device.',
+    ],
+    roadmapBullets: [
+      'ROADMAP: Shared Rust core (hbf-core / hbf-ffi via Mozilla UniFFI) uniting Android & iOS with multi-dose Bateman absorption and Borbély–UMP alertness modeling.',
+      'ROADMAP: Constrained microdose schedule optimization with zero mathematical drift across devices.',
     ],
   },
   {
-    tag: 'STAGE 03 · HYBRID AI',
-    short: '3-Tier Hybrid AI Layer',
-    sub: 'Apple Foundation Models / Gemini Nano → PCC / Flash-Lite → Reasoning',
-    title: 'Stage 3: Three-Tier Hybrid On-Device / Cloud AI Layer',
-    summary:
-      'Enforces one foundational safety invariant: never delegate pharmacokinetic arithmetic, dosage sizing, or safety limits to an LLM. Deterministic Rust computes the allowable dose envelope while LLMs handle <10s multimodal intake capture and empathetic behavioral coaching.',
-    bullets: [
-      'Tier 1 (On-Device, Offline, Zero Data Egress): Apple Foundation Models (iOS 26/27 @Generable structs, ToolCallingMode, OCRTool, BarcodeReaderTool within 4,096-token session window) & Android ML Kit GenAI / Gemini Nano 3/4 (up to 940 tokens/sec prefix speed).',
-      'Tier 2 (Private Cloud & Lightweight Cloud): Apple Private Cloud Compute & Gemini Flash-Lite / current-gen lightweight equivalents for multimodal café photo logging on ineligible devices and overnight batch insight digests.',
-      'Tier 3 (Reasoning Escalation): Gemini 3 Flash or GPT-5 mini for multi-turn coaching Q&A, jet-lag circadian shift plans, and multi-day HRV/sleep anomaly explanations using strictly anonymized, user-consented summary JSON (e.g., hrv_zscore: -1.4, residual_bed_mg: 92).',
+    tag: 'STAGE 03 · HEALTH TRACKERS',
+    status: 'LIVE IN V1 → ROADMAP',
+    short: 'Wearable Context Sync',
+    sub: 'V1: Health Connect (30d Local) · Roadmap: 6 Platforms',
+    title: 'Stage 3: Health Connect Local Ingestion & Multi-Wearable Expansion',
+    liveBullets: [
+      'LIVE IN V1: Direct Android Health Connect integration with 30-day foreground read window (Sleep, HRV, Heart Rate, Steps, Hydration, Nutrition) and write support for Hydration & Nutrition.',
+      'LIVE IN V1: Local-only processing with granular user permission controls and Leave-No-Trace backup exclusion.',
+    ],
+    roadmapBullets: [
+      'ROADMAP: Apple HealthKit plus direct Oura v2, WHOOP v2, Garmin Connect, and Google Health API integrations (Expanding to 6 Wearable Platforms).',
+      'ROADMAP: Long-horizon 21-day within-device RMSSD/SDNN trend scoring (never merging SDNN and RMSSD across devices) and objective sleep-perception gap analysis.',
     ],
   },
   {
-    tag: 'STAGE 04 · OS LOOP',
-    short: 'Glanceable OS Surfaces & JITAI',
-    sub: '8h Live Activity, 32-Slot Watch Timeline, Contextual Bandit ≤3 Nudges',
-    title: 'Stage 4: Glanceable OS Surfaces, Constrained JITAI & Sub-10s Logging',
-    summary:
-      'Delivers <2-second microdose confirmation and high-relevance circadian nudges engineered strictly within iOS ActivityKit, WidgetKit, and watchOS reload budgets.',
-    bullets: [
-      '8-Hour "Daily Fuel Window" iOS Live Activity starts on Dose 1 and runs through afternoon Last Call (matching ActivityKit’s 8h active ceiling + 4h stale window), using apns-priority: 5 for routine updates and priority: 10 strictly for cutoff warnings.',
-      'WidgetKit & watchOS Complications pre-compute a single 32-entry TimelineProvider batch spaced 15 minutes apart covering 8 hours of deterministic Bateman decay per log event—consuming <6 reloads/day inside the 40–70/day OS budget, tested at 1 Hz Always-On Display.',
-      'Constrained Contextual Bandit JITAI evaluates locally every 30 minutes (alertness slope, focus blocks, workout schedule, minutes to Last Call, current A(t)) while enforcing a hard cap of ≤3 active push prompts/day.',
+    tag: 'STAGE 04 · AI ADVISORY',
+    status: 'LIVE IN V1 → ROADMAP',
+    short: 'Privacy-Walled AI Layer',
+    sub: 'V1: CaffeineAdvisoryAiService · Roadmap: Bayesian + Local LLM',
+    title: 'Stage 4: Privacy-Walled AI Advisory & Future Adaptive Personalization',
+    liveBullets: [
+      'LIVE IN V1: Bounded CaffeineAdvisoryAiService with deterministic fallback translates daily caffeine estimates into concise, readable wellness guidance.',
+      'LIVE IN V1 (Strict Privacy Wall): AI advisory is architecturally isolated from raw Health Connect records and can never override deterministic Kotlin ceiling or decay math.',
+    ],
+    roadmapBullets: [
+      'ROADMAP: Adaptive Bayesian (Student-t) personalization learning individual estimated clearance rates over 14–28 nights.',
+      'ROADMAP: Contextual Bandit timing recommendations and expanded on-device local LLM summaries.',
     ],
   },
 ];
 
 const COMPLIANCE_ITEMS = [
   {
-    category: 'device',
-    regime: 'FDA General Wellness Policy (Updated Jan 6, 2026)',
+    category: 'live',
+    status: 'LIVE IN V1',
+    regime: 'Google Play Health Apps Policy & Android Health Connect (V1)',
     trigger:
-      'Non-invasive biometric wellness trackers qualify for enforcement discretion only when low-risk and limited to healthy-lifestyle claims. Minimally invasive microneedles are explicitly excluded.',
+      'Android release (com.zoewave.probase.goswift, minSdk 34) uses Health Connect foreground reads and must maintain strict permission minimization, Leave-No-Trace privacy, and non-medical wellness framing.',
     control:
-      'Restrict all product copy to "daytime energy management, workout readiness, and sleep wellness." Prohibit disease claims (insomnia, sleep apnea, ADHD, anxiety, chronic fatigue) and isolate any microneedle/CGM R&D under a separate regulated clinical track.',
+      '30-day foreground read window strictly limited to Sleep, HRV, Heart Rate, Steps, Hydration, and Nutrition (write support for Hydration & Nutrition). Local-only Room + DataStore storage, backup exclusion enabled, zero cloud account required, and clear non-medical disclaimer.',
   },
   {
-    category: 'device',
-    regime: 'EU MDR Annex VIII Rule 11 & EU AI Act',
+    category: 'live',
+    status: 'LIVE IN V1',
+    regime: 'AI Privacy Wall & Deterministic Isolation Invariant (V1)',
     trigger:
-      'Software informing diagnostic or therapeutic decisions defaults to MDR Class IIa (Notified Body + ISO 13485 + IEC 62304), automatically triggering EU AI Act Article 6(1) High-Risk AI duties (effective Aug 2, 2028).',
+      'Wellness apps incorporating AI summaries must prevent raw biometric record exfiltration and ensure probabilistic models cannot alter safety-critical ceilings or timing math.',
     control:
-      'Maintain a strict non-medical general wellness intended purpose across EU listings and documentation; include Regulation (EU) No 1169/2011 Annex III caffeine warnings on physical microdose spray labeling.',
+      'CaffeineAdvisoryAiService is architecturally walled off from raw Health Connect records, operates with a guaranteed deterministic fallback, and cannot override local Kotlin daily ceiling or bedtime cutoff math.',
   },
   {
-    category: 'privacy',
-    regime: 'FTC Health Breach Notification Rule (2024 Final Rule)',
+    category: 'live',
+    status: 'LIVE IN V1',
+    regime: 'FDA General Wellness Policy (Jan 2026) — Non-Medical Scope',
     trigger:
-      'Non-HIPAA wellness apps pulling multi-source inputs (wearable + manual logs) qualify as PHRs; disclosing identifiable health data via ad pixels or unvetted analytics SDKs is a reportable breach (60-day notice if ≥500 affected).',
+      'Personal wellness estimators remain outside medical-device classification strictly when limited to healthy-lifestyle awareness and general wellness.',
     control:
-      'Zero third-party ad SDKs, tracking pixels, or unvetted behavioral analytics SDKs on any screen touching sleep, HRV, or caffeine logs.',
+      'All copy and outputs are strictly framed around estimated caffeine remaining, hydration logging, daytime focus awareness, and evening wind-down. The app is not a medical device and does not diagnose, treat, cure, or prevent any condition.',
   },
   {
-    category: 'stores',
-    regime: 'Apple App Store Guideline 5.1.3 & DPLA 3.3.3',
+    category: 'live',
+    status: 'LIVE IN V1',
+    regime: 'Physical Microdose Spray Labeling & DSHEA Payload Cap',
     trigger:
-      'Prohibits storing personal health information in iCloud/CloudKit (5.1.3(ii) / 3.3.3(D)), bans HealthKit for ads, and requires explicit opt-in consent before sending HealthKit-derived summaries to third-party AI (5.1.3(i) / 3.3.3(H)).',
+      'FDA 2018 Highly Concentrated Caffeine Guidance and DSHEA 21 CFR § 101.36 require conservative consumer packaging and clear per-serving labeling.',
     control:
-      'Store raw HealthKit data strictly on-device or in an encrypted zero-retention backend (never CloudKit). Default coaching to on-device Foundation Models / PCC; gate third-party cloud LLM coaching behind an explicit opt-in toggle.',
+      'Sealed, non-refillable 10 mg metered pocket actuator capped at 500 mg maximum total bottle payload (50 sprays), opaque child-resistant packaging, and DSHEA Supplement Facts labeling.',
   },
   {
-    category: 'stores',
-    regime: 'Google Play Health Apps Policy (2026)',
+    category: 'roadmap',
+    status: 'ROADMAP',
+    regime: 'Apple App Store Guideline 5.1.3 & HealthKit Isolation (V2)',
     trigger:
-      'Target Android 16 (API 36) enforced Aug 31, 2026; per-permission Health Connect justification & affirmative Limited Use statement; prominent non-medical disclaimer in paragraph 1; identical non-PDF privacy URL across Console, in-app, web, and Health Connect activity.',
+      'Planned iOS / Apple Watch release will prohibit storing HealthKit data in CloudKit (5.1.3(ii)) and require explicit consent before any external AI processing.',
     control:
-      'Place "This app is not a medical device and does not diagnose, treat, or prevent any condition" in paragraph 1; request minimal Health Connect scopes (Sleep, HR, HRV, Exercise only—exclude clinical labs and medications).',
+      'Planned iOS client will mirror Android’s local-first architecture—keeping raw HealthKit records strictly on-device (never CloudKit) and expanding on-device local LLM summaries.',
   },
   {
-    category: 'privacy',
-    regime: 'GDPR Article 9 & Washington MHMDA',
+    category: 'roadmap',
+    status: 'ROADMAP',
+    regime: 'Multi-Wearable OAuth Consent & Data Deletion Controls (V2/V3)',
     trigger:
-      'Mandates explicit opt-in consent for sensitive health data; Washington MHMDA requires separate, specific affirmative consent for collection and again for sharing plus rapid full deletion.',
+      'Future cloud-synced wearable integrations (Oura v2, WHOOP v2, Garmin) trigger GDPR Article 9, FTC HBNR, and state health privacy requirements.',
     control:
-      'Non-dismissible affirmative consent dialogs prior to biometric sync + 1-click "Delete Account & All Health Data" cascading to TimescaleDB, caches, and Garmin’s DELETE /wellness-api/rest/user/registration endpoint.',
+      'Planned non-dismissible per-provider consent dialogs, zero third-party ad/tracking SDKs, and 1-click full data purge cascading to all connected provider registrations.',
   },
 ];
 
@@ -456,8 +462,8 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
   // Tab 1: Evidence calibration selector
   const [selectedCalibration, setSelectedCalibration] = useState<number>(0);
 
-  // Tab 2: Interactive Bateman PK/PD + Borbely-UMP Bio-Simulator state
-  const [simPhenotype, setSimPhenotype] = useState<PhenotypeKey>('slow');
+  // Tab 2: Interactive Bateman PK/PD + Borbely-UMP Roadmap Preview Simulator state
+  const [simProfile, setSimProfile] = useState<ClearancePaceKey>('slower');
   const [simSleepHours, setSimSleepHours] = useState<number>(6.0);
   const [activePreset, setActivePreset] = useState<'classic' | 'microdose' | 'gum' | 'preworkout' | 'custom'>('microdose');
   const [doses, setDoses] = useState<DoseEvent[]>(() =>
@@ -468,18 +474,19 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
   const [newDoseFormat, setNewDoseFormat] = useState<DoseFormat>('spray');
   const [hoverPkIdx, setHoverPkIdx] = useState<number | null>(null);
 
-  // Tab 3: 2D Bayesian filter phenotype & hover state
+  // Tab 3: Adaptive clearance preview & hover state
   const [bayesTarget, setBayesTarget] = useState<'slow' | 'fast'>('slow');
   const [hoverBayesDay, setHoverBayesDay] = useState<number | null>(null);
 
   // Tab 4: 4-Stage architecture inspector
   const [activeArchStage, setActiveArchStage] = useState<number>(0);
 
-  // Tab 5: Rust Safety Gate Tester & Compliance Filter
-  const [gateAge, setGateAge] = useState<number>(32);
-  const [gateIntake, setGateIntake] = useState<number>(220);
-  const [gateCondition, setGateCondition] = useState<'none' | 'pregnant' | 'fluvoxamine' | 'liver'>('none');
-  const [complianceFilter, setComplianceFilter] = useState<'all' | 'device' | 'stores' | 'privacy'>('all');
+  // Tab 5: Live V1 Configurable Guardrail & Privacy-Wall Tester + Compliance Filter
+  const [dailyCeilingMg, setDailyCeilingMg] = useState<number>(400);
+  const [plannedIntakeMg, setPlannedIntakeMg] = useState<number>(220);
+  const [bedtimeTargetMg, setBedtimeTargetMg] = useState<35 | 50>(50);
+  const [hoursBeforeBed, setHoursBeforeBed] = useState<number>(9);
+  const [complianceFilter, setComplianceFilter] = useState<'all' | 'live' | 'roadmap'>('all');
 
   const applyPreset = (key: 'classic' | 'microdose' | 'gum' | 'preworkout') => {
     setActivePreset(key);
@@ -500,10 +507,10 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
     setDoses((prev) => prev.filter((d) => d.id !== id));
   };
 
-  // Run 20-hour Bateman + Borbely-UMP simulation (06:00 -> 02:00 next day, 15-min steps)
+  // Run 20-hour Bateman + Borbely-UMP Roadmap Preview simulation (06:00 -> 02:00 next day, 15-min steps)
   const simResult = useMemo(() => {
-    const pheno = PHENOTYPES[simPhenotype];
-    const points: { t: number; label: string; mg: number; cp: number; alertness: number }[] = [];
+    const profile = CLEARANCE_PROFILES[simProfile];
+    const points: { t: number; label: string; mg: number; alertness: number }[] = [];
 
     let peakMg = 0;
     let workdaySteps = 0;
@@ -511,13 +518,12 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
     let jitterSteps = 0;
 
     for (let t = 6.0; t <= 26.001; t += 0.25) {
-      const mg = computeBatemanLoad(t, doses, pheno.thalf);
+      const mg = computeBatemanLoad(t, doses, profile.thalf);
       const alertness = computeAlertnessScore(t, mg, simSleepHours);
       points.push({
         t,
         label: formatHour(t),
         mg,
-        cp: mg / 46.9,
         alertness,
       });
 
@@ -529,61 +535,48 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
       }
     }
 
-    const bedMg = computeBatemanLoad(23.0, doses, pheno.thalf);
+    const bedMg = computeBatemanLoad(23.0, doses, profile.thalf);
     const optimalPct = workdaySteps > 0 ? (optimalSteps / workdaySteps) * 100 : 0;
     const jitterPct = workdaySteps > 0 ? (jitterSteps / workdaySteps) * 100 : 0;
     const totalMg = doses.reduce((sum, d) => sum + d.mg, 0);
     const lateBolus = doses.some((d) => d.time >= 20.0 || (d.time >= 17.0 && d.mg >= 150));
 
-    return { pheno, points, peakMg, bedMg, optimalPct, jitterPct, totalMg, lateBolus };
-  }, [simPhenotype, simSleepHours, doses]);
+    return { profile, points, peakMg, bedMg, optimalPct, jitterPct, totalMg, lateBolus };
+  }, [simProfile, simSleepHours, doses]);
 
-  const safetyGateEvaluation = useMemo(() => {
-    if (gateAge < 18) {
+  const guardrailEvaluation = useMemo(() => {
+    const estRemainingAtBed = plannedIntakeMg * Math.pow(0.5, hoursBeforeBed / 5.0);
+    if (plannedIntakeMg > dailyCeilingMg) {
       return {
         tone: 'stop' as const,
-        heading: 'Gate 1 Triggered — Minor Age Lock (<18 Years)',
-        detail:
-          'Automated caffeine recommendations are disabled for users under 18, aligning with AAP/FDA pediatric cautions and England’s planned April 6, 2027 ban on selling high-caffeine (>150 mg/L) drinks to under-16s.',
+        heading: 'Configurable Daily Ceiling Reached (Kotlin Core Guardrail)',
+        detail: `Planned 24h total (${plannedIntakeMg} mg) exceeds your locally configured daily ceiling (${dailyCeilingMg} mg). The deterministic Kotlin engine flags the cap locally; CaffeineAdvisoryAiService cannot override this limit.`,
+        estRemainingAtBed,
       };
     }
-    if (gateCondition === 'fluvoxamine' || gateCondition === 'liver') {
-      return {
-        tone: 'stop' as const,
-        heading: 'Gate 2 Triggered — Clinical Contraindication Hard Stop',
-        detail:
-          'Potent CYP1A2 inhibitors (fluvoxamine extends t½ to 31–56 h; clearance drops 80–91%) and chronic hepatic impairment (cirrhosis t½ 8–14 h) switch the account to passive manual tracking only with a mandatory clinician-consultation notice.',
-      };
-    }
-    if (gateCondition === 'pregnant') {
-      if (gateIntake > 200) {
-        return {
-          tone: 'stop' as const,
-          heading: 'Gate 3 Triggered — Pregnancy / Lactation Ceiling (200 mg/day)',
-          detail: `Planned intake (${gateIntake} mg) exceeds the EFSA/WHO 200 mg/day maternal safety limit. Prior half-life shifts to 12–16 h and automated recommendations are capped at ≤200 mg/24h.`,
-        };
-      }
+    if (hoursBeforeBed < 3) {
       return {
         tone: 'caution' as const,
-        heading: 'Pregnancy / Lactation Mode Active (≤200 mg/day Lock)',
-        detail: `Daily ceiling locked at 200 mg/day (current planned: ${gateIntake} mg) with prolonged 3rd-trimester clearance prior (t½ up to 16 h).`,
+        heading: 'Inside 3-Hour Bedtime Cutoff Window',
+        detail: `Logging caffeine ${hoursBeforeBed}h before bedtime leaves an estimated ${estRemainingAtBed.toFixed(1)} mg remaining at bed and may delay evening wind-down. The deterministic estimator recommends holding further servings until morning.`,
+        estRemainingAtBed,
       };
     }
-    if (gateIntake > 400) {
+    if (estRemainingAtBed > bedtimeTargetMg) {
       return {
-        tone: 'stop' as const,
-        heading: 'Gate 4 Triggered — FDA / EFSA 400 mg Rolling 24h Ceiling',
-        detail: `Planned intake (${gateIntake} mg) exceeds the 400 mg rolling 24-hour adult ceiling (and 200 mg single-dose cap). Optimizer blocks further microdose prompts${
-          gateIntake >= 600 ? ' and raises a high-intake cardiovascular/anxiety warning.' : '.'
-        }`,
+        tone: 'caution' as const,
+        heading: `Estimated Bedtime Level Exceeds Target (>${bedtimeTargetMg} mg)`,
+        detail: `At ${hoursBeforeBed}h before bed, estimated caffeine remaining at bedtime is ~${estRemainingAtBed.toFixed(1)} mg vs. your ≤${bedtimeTargetMg} mg bedtime target. Consider smaller 10 mg servings or an earlier cutoff.`,
+        estRemainingAtBed,
       };
     }
     return {
       tone: 'pass' as const,
-      heading: 'All 4 Non-Overridable Rust Safety Gates Passed',
-      detail: `Adult profile (${gateAge} yrs), no CYP1A2 inhibitor or hepatic contraindications, and ${gateIntake} mg rolling 24h intake within the 400 mg FDA/EFSA benchmark. Sleep-constrained microdose optimizer active.`,
+      heading: 'Within Configurable Daily Ceiling & Bedtime Cutoff',
+      detail: `Planned intake (${plannedIntakeMg} mg / ${dailyCeilingMg} mg ceiling) clears to ~${estRemainingAtBed.toFixed(1)} mg estimated caffeine remaining by bedtime (≤${bedtimeTargetMg} mg target). All calculations run offline-first on-device with Health Connect data strictly isolated from AI advisory.`,
+      estRemainingAtBed,
     };
-  }, [gateAge, gateIntake, gateCondition]);
+  }, [dailyCeilingMg, plannedIntakeMg, bedtimeTargetMg, hoursBeforeBed]);
 
   const filteredCompliance = useMemo(() => {
     if (complianceFilter === 'all') return COMPLIANCE_ITEMS;
@@ -597,19 +590,19 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
           hrv: BAYES_SLOW_HRV,
           trueVal: 7.2,
           takeaway:
-            'Slow Metabolizer Convergence (True t½ = 7.2 h): Fusing overnight HRV, RHR, and the 2-tap daytime persistence ratio shifts a neutral 5.0 h prior to 6.50 h by Day 3 (posterior SD ±0.59 h vs. ±0.96 h HRV-only) despite 20% unlogged alcohol/stress confounder nights.',
+            'Roadmap Preview — Slower Clearance Convergence (Target 7.2 h): Planned heavy-tailed Student-t (ν = 3) personalization learns an individual’s personalized estimated clearance rate over 14–28 nights while resisting noisy outlier nights (travel, stress, late meals).',
         }
       : {
           multi: BAYES_FAST_MULTI,
           hrv: BAYES_FAST_HRV,
           trueVal: 3.2,
           takeaway:
-            'Fast Metabolizer Convergence (True t½ = 3.2 h): The daytime persistence ratio (~1h vs. ~4.5h post-Dose 1) cancels out receptor sensitivity β_sens, identifying rapid clearance by Day 3–4 so the optimizer safely extends afternoon focus windows.',
+            'Roadmap Preview — Faster Clearance Convergence (Target 3.2 h): Over 14–28 nights of wearable sleep and daytime context, the planned Bayesian estimator refines the user’s personalized estimated clearance rate without ever overriding user-configured hard ceilings.',
         };
   }, [bayesTarget]);
 
   const sleepDebtTag =
-    simSleepHours <= 5.5 ? 'Severe Sleep Debt' : simSleepHours <= 6.5 ? 'Moderate Debt' : 'Well-Rested';
+    simSleepHours <= 5.5 ? 'Short Sleep' : simSleepHours <= 6.5 ? 'Moderate Sleep' : 'Well-Rested';
 
   // SVG Geometry Helpers for PK Chart
   const pkW = 720;
@@ -653,14 +646,18 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
       {/* Subpage Header & Clean Tab Bar */}
       <div>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-['JetBrains_Mono'] text-[#ffb59e]">
-              <span>Closed-Loop Circadian Bio-Control</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-[#8d90a5]">Rust Core + Wearable Telemetry + Hybrid AI</span>
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-['JetBrains_Mono']">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold text-[11px]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                LIVE IN V1: Android + Wear OS
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-[#ffb77f] font-bold text-[11px]">
+                ROADMAP: iOS · 6 Wearables · Rust / Adaptive AI
+              </span>
             </div>
             <h1 className="font-['Space_Grotesk'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#e5e1e4] tracking-tight">
-              Scientific &amp; Technical Architecture Explorer
+              3-Pillar Architecture &amp; Technical Explorer
             </h1>
           </div>
 
@@ -678,17 +675,18 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
         </div>
 
         <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 max-w-4xl leading-relaxed mb-6">
-          Hummingbird Fuel operates as a closed-loop circadian bio-control system pairing native iOS 27 and Android 16 clients with a shared Rust pharmacokinetic and 2D Bayesian engine (Mozilla UniFFI), isolating deterministic dosing math from on-device multimodal AI capture.
+          GoSwift / Hummingbird Fuel (<code className="font-['JetBrains_Mono'] text-xs text-[#ffb59e]">com.zoewave.probase.goswift</code>) ships today as an offline-first{' '}
+          <strong className="text-[#e5e1e4]">Android &amp; Wear OS</strong> personal wellness estimator with a deterministic Kotlin decay engine, 30-day local Android Health Connect sync, and a privacy-walled AI advisory layer—with cross-platform iOS, multi-wearable integrations, and adaptive Bayesian modeling clearly labeled below as Roadmap previews.
         </p>
 
         {/* Module Navigation Tabs */}
         <div className="flex items-center gap-1.5 p-1.5 rounded-xl bg-[#121318] border border-[#282a36] overflow-x-auto scrollbar-none">
           {[
-            { id: 'overview', label: '01. Scientific Foundations' },
-            { id: 'algorithm', label: '02. PK/PD Bio-Simulator' },
-            { id: 'ingestion', label: '03. Wearables & Bayesian AI' },
-            { id: 'delivery', label: '04. Stack, Hybrid AI & Spray' },
-            { id: 'regulatory', label: '05. 2026 Compliance & Gates' },
+            { id: 'overview', label: '01. Foundations & V1 Status' },
+            { id: 'algorithm', label: '02. PK/PD Simulator (Preview)' },
+            { id: 'ingestion', label: '03. Wearable Matrix & AI' },
+            { id: 'delivery', label: '04. V1 Stack, AI & Roadmap' },
+            { id: 'regulatory', label: '05. Privacy & Compliance' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -706,48 +704,68 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
         </div>
       </div>
 
-      {/* ==================== TAB 1: SCIENTIFIC FOUNDATIONS & EVIDENCE CALIBRATION ==================== */}
+      {/* ==================== TAB 1: SCIENTIFIC FOUNDATIONS & V1 STATUS ==================== */}
       {activeSubTab === 'overview' && (
         <div className="space-y-6">
           {/* 4-Column Quantitative Engineering Guardrail Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36]">
-              <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Target Bedtime Residual</div>
-              <div className="font-['JetBrains_Mono'] tabular-nums text-2xl font-bold text-[#00f0ff] mt-1.5">
-                &le;50 <span className="text-xs font-normal text-[#8d90a5]">mg (&le;35 slow)</span>
+            <div className="p-5 rounded-xl bg-[#121318] border border-emerald-400/30">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">V1 Mobile &amp; Watch</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-emerald-300">
+                  LIVE IN V1
+                </span>
+              </div>
+              <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-emerald-300 mt-1.5">
+                Android + Wear OS
               </div>
               <p className="font-['Manrope'] text-xs text-[#e4beb3]/75 mt-2 leading-relaxed">
-                Hard nocturnal clearance ceiling protecting slow-wave delta sleep architecture.
+                Offline-first Room + DataStore (minSdk 34), Kotlin decay engine, zero cloud account required.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36]">
-              <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Jitter / Sympathetic Ceiling</div>
-              <div className="font-['JetBrains_Mono'] tabular-nums text-2xl font-bold text-[#ff5a1f] mt-1.5">
-                &le;180 <span className="text-xs font-normal text-[#8d90a5]">mg (~3.8 mg/L)</span>
+            <div className="p-5 rounded-xl bg-[#121318] border border-emerald-400/30">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">V1 Biometric Context</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-emerald-300">
+                  LIVE IN V1
+                </span>
+              </div>
+              <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#00f0ff] mt-1.5">
+                Health Connect
               </div>
               <p className="font-['Manrope'] text-xs text-[#e4beb3]/75 mt-2 leading-relaxed">
-                Stays well below the 7–17 mg/L plasma band linked to tremor and pressor spikes.
+                30-day foreground read window (Sleep, HRV, HR, Steps, Hydration, Nutrition) + local-only privacy.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36]">
-              <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Slow-Metabolizer Microdose Gain</div>
-              <div className="font-['JetBrains_Mono'] tabular-nums text-2xl font-bold text-[#ffb77f] mt-1.5">
-                -56% <span className="text-xs font-normal text-[#8d90a5]">bed load</span>
+            <div className="p-5 rounded-xl bg-[#121318] border border-emerald-400/30">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">V1 AI Advisory</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-emerald-300">
+                  LIVE IN V1
+                </span>
+              </div>
+              <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#ffb77f] mt-1.5">
+                Privacy-Walled AI
               </div>
               <p className="font-['Manrope'] text-xs text-[#e4beb3]/75 mt-2 leading-relaxed">
-                5&times;35 mg (175 mg) cuts 23:00 residue from 127.3 mg to 55.8 mg with 88.2% optimal coverage.
+                CaffeineAdvisoryAiService isolated from raw Health Connect data with deterministic fallback.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36]">
-              <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Target Intake Capture Latency</div>
-              <div className="font-['JetBrains_Mono'] tabular-nums text-2xl font-bold text-[#e5e1e4] mt-1.5">
-                &lt;2s <span className="text-xs font-normal text-[#8d90a5]">/ &lt;10s AI</span>
+            <div className="p-5 rounded-xl bg-[#121318] border border-dashed border-[#383a4a]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">V2 / V3 Expansion</span>
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[9px] font-bold text-[#ffb77f]">
+                  ROADMAP
+                </span>
               </div>
-              <p className="font-['Manrope'] text-xs text-[#e4beb3]/75 mt-2 leading-relaxed">
-                1-tap Watch/Live Activity confirm (&lt;2s) and on-device multimodal photo/voice (&lt;10s).
+              <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#e5e1e4] mt-1.5">
+                iOS · Rust · 6 Apps
+              </div>
+              <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-2 leading-relaxed">
+                Planned Apple Watch/HealthKit, Oura/WHOOP/Garmin, Rust Bateman+UMP core, and Bayesian tuning.
               </p>
             </div>
           </div>
@@ -757,10 +775,10 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
             <div className="lg:col-span-7 p-6 rounded-xl bg-[#121318] border border-[#282a36] flex flex-col justify-between space-y-5">
               <div>
                 <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  Four Peer-Reviewed Scientific &amp; Engineering Calibrations
+                  Four Evidence-Calibrated Engineering Pillars
                 </h2>
                 <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
-                  Select each clinical and human-factors finding to inspect how Hummingbird Fuel aligns physiology, timing, and software design with 2024–2026 evidence.
+                  Inspect how Hummingbird Fuel aligns metered 10 mg microdosing, offline-first privacy, and fast capture with 2024–2026 published evidence.
                 </p>
               </div>
 
@@ -782,14 +800,19 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               </div>
 
               <div className="p-5 rounded-xl bg-[#1c1b1d] border border-[#282a36] space-y-3 flex-1">
-                <div className="text-[11px] font-['JetBrains_Mono'] text-[#ffb59e]">
-                  {EVIDENCE_CALIBRATIONS[selectedCalibration].domain}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[11px] font-['JetBrains_Mono'] text-[#ffb59e]">
+                    {EVIDENCE_CALIBRATIONS[selectedCalibration].domain}
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-['JetBrains_Mono'] text-[10px] font-bold text-emerald-300">
+                    {EVIDENCE_CALIBRATIONS[selectedCalibration].status}
+                  </span>
                 </div>
                 <h3 className="font-['Space_Grotesk'] text-base sm:text-lg font-bold text-[#e5e1e4]">
                   {EVIDENCE_CALIBRATIONS[selectedCalibration].title}
                 </h3>
                 <p className="font-['Manrope'] text-xs sm:text-sm text-[#e4beb3]/80 leading-relaxed">
-                  <strong className="text-[#e5e1e4]">Empirical Evidence: </strong>
+                  <strong className="text-[#e5e1e4]">Published Evidence: </strong>
                   {EVIDENCE_CALIBRATIONS[selectedCalibration].finding}
                 </p>
                 <div className="pt-3 border-t border-[#282a36]">
@@ -805,14 +828,13 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
             <div className="lg:col-span-5 p-6 rounded-xl bg-[#121318] border border-[#282a36] flex flex-col justify-between space-y-4">
               <div>
                 <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  Logging Latency vs. 30-Day Adherence
+                  Logging Speed vs. 30-Day Consistency
                 </h2>
                 <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1 leading-relaxed">
                   Nutrola Jan 2026 observational cohort (n = 12,400): each +1 minute of manual entry correlated with an ~8 percentage-point drop in 30-day retention.
                 </p>
               </div>
 
-              {/* Crisp SVG Bar Chart */}
               <div className="w-full bg-[#0e0e10] rounded-xl border border-[#282a36] p-4 space-y-3">
                 <div className="flex items-center justify-between text-[11px] font-['JetBrains_Mono'] text-[#8d90a5]">
                   <span>Input Modality</span>
@@ -840,20 +862,20 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               </div>
 
               <div className="p-3.5 rounded-lg bg-[#1c1b1d] border border-[#282a36] text-xs font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
-                <strong className="text-[#ffb77f]">Human-Factors Rule:</strong> Because circadian microdosing records multiple daily intake events, sub-2s wrist/Live Activity confirms and sub-10s on-device multimodal AI are core telemetry accuracy infrastructure.
+                <strong className="text-emerald-300">Live in V1:</strong> Fast 1-tap shot &amp; hydration logging on Android phone and Pixel Watch / Wear OS removes logging friction on day one, with NFC, Lock Screen, and barcode triggers on our Roadmap.
               </div>
             </div>
           </div>
 
-          {/* 5 Constrained Microdose Optimization Guardrails */}
+          {/* 5 Personal Wellness Guardrails */}
           <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  Five Hard Optimization Guardrails (Sleep-Constrained UMP Solver)
+                  Five Personal Wellness Estimation Guardrails
                 </h2>
                 <p className="font-['Manrope'] text-xs text-[#8d90a5]">
-                  Extends the U.S. Army Unified Model of Performance (UMP / 2B-Alert, which boosted alertness 36–94% without guarding sleep) with strict circadian and toxicological boundaries.
+                  V1 enforces local daily ceilings and bedtime cutoffs in deterministic Kotlin; planned v2 Rust optimization adds Bateman + Borbély–UMP curves.
                 </p>
               </div>
               <button
@@ -861,39 +883,39 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                 onClick={() => handleSelectTab('algorithm')}
                 className="px-3.5 py-2 rounded-lg bg-[#1c1b1d] border border-[#ff5a1f]/40 hover:bg-[#ff5a1f] text-[#ffb59e] hover:text-[#0e0e10] font-['JetBrains_Mono'] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
               >
-                Launch Bio-Simulator &rarr;
+                Open Simulator Preview &rarr;
               </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
               <div className="p-4 rounded-lg bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
-                <div className="font-['JetBrains_Mono'] text-[#00f0ff] font-bold">01. Bedtime Residual</div>
+                <div className="font-['JetBrains_Mono'] text-[#00f0ff] font-bold">01. Bedtime Cutoff (V1)</div>
                 <p className="font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
-                  &le;50 mg active body load at bedtime (&le;35 mg for slow/sensitive metabolizers), tightened individually via wearable HRV/TST.
+                  Target &le;50 mg estimated caffeine remaining at bedtime (&le;35 mg for slower clearance presets), computed timezone- and DST-safely.
                 </p>
               </div>
               <div className="p-4 rounded-lg bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
-                <div className="font-['JetBrains_Mono'] text-[#ffb77f] font-bold">02. Phase-Delay Guard</div>
+                <div className="font-['JetBrains_Mono'] text-[#ffb77f] font-bold">02. Evening Buffer (V1)</div>
                 <p className="font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
-                  Zero recommended intake within 3h of bed; no boluses &ge;150 mg within 6h (Burke et al., 2015: ~40 min melatonin delay).
+                  Highlights servings within 3h of target bedtime (Burke et al., 2015: late ~200 mg shifted evening melatonin timing ~40 min).
                 </p>
               </div>
               <div className="p-4 rounded-lg bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
-                <div className="font-['JetBrains_Mono'] text-[#ff5a1f] font-bold">03. Jitter Ceiling</div>
+                <div className="font-['JetBrains_Mono'] text-[#ff5a1f] font-bold">03. Comfort Ceiling (V1)</div>
                 <p className="font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
-                  Active body load capped &le;180 mg (~3.8 mg/L in a 70 kg adult) to avoid 7–17 mg/L sympathetic spikes and tremor.
+                  Visualizes when estimated caffeine remaining approaches 180 mg to help avoid jitters from oversized drinks.
                 </p>
               </div>
               <div className="p-4 rounded-lg bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
-                <div className="font-['JetBrains_Mono'] text-[#ffb59e] font-bold">04. Regulatory Caps</div>
+                <div className="font-['JetBrains_Mono'] text-[#ffb59e] font-bold">04. Daily Ceiling (V1)</div>
                 <p className="font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
-                  Single dose &le;200 mg and rolling 24h total &le;400 mg for healthy adults (&le;200 mg/day pregnancy/lactation, FDA/EFSA).
+                  User-configurable rolling daily ceiling (default &le;400 mg/day) stored and evaluated strictly on-device.
                 </p>
               </div>
-              <div className="p-4 rounded-lg bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
-                <div className="font-['JetBrains_Mono'] text-[#e5e1e4] font-bold">05. Practical Cadence</div>
-                <p className="font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
-                  Minimum 60-min spacing, &le;5 microdose events/day (Wyatt et al., 2004 foundation), and &le;3 active push prompts/day.
+              <div className="p-4 rounded-lg bg-[#1c1b1d] border border-dashed border-[#383a4a] space-y-1.5">
+                <div className="font-['JetBrains_Mono'] text-[#8d90a5] font-bold">05. Adaptive Spacing (Roadmap)</div>
+                <p className="font-['Manrope'] text-[#8d90a5] leading-relaxed">
+                  Planned v2/v3 microdose spacing and Contextual Bandit timing nudges grounded in Wyatt et al. (2004).
                 </p>
               </div>
             </div>
@@ -901,32 +923,47 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
         </div>
       )}
 
-      {/* ==================== TAB 2: LIVE BATEMAN PK/PD & BORBELY-UMP BIO-SIMULATOR ==================== */}
+      {/* ==================== TAB 2: PK/PD BIO-SIMULATOR (ROADMAP ARCHITECTURE PREVIEW) ==================== */}
       {activeSubTab === 'algorithm' && (
         <div className="space-y-6">
+          {/* Roadmap Architecture Preview Banner */}
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-[#ffb77f] uppercase tracking-wider">
+                  <span className="material-symbols-outlined text-[12px]">schedule</span>
+                  ROADMAP ARCHITECTURE PREVIEW
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-emerald-300 uppercase tracking-wider">
+                  LIVE IN V1: Deterministic Kotlin Decay Engine
+                </span>
+              </div>
+              <p className="font-['Manrope'] text-xs text-[#e4beb3]/90 leading-relaxed">
+                <strong>V1 on Android &amp; Wear OS</strong> runs an offline-first deterministic <strong>Kotlin</strong> decay engine computing real-time estimated caffeine remaining and bedtime cutoff (timezone &amp; DST-safe). This interactive simulator previews our planned <strong>V2 Shared Rust Core</strong> adding multi-dose Bateman absorption and Borbély–UMP alertness curves.
+              </p>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Parameter Console */}
             <div className="lg:col-span-4 p-5 rounded-xl bg-[#121318] border border-[#282a36] space-y-5">
               <div>
                 <label
-                  htmlFor="sim-phenotype"
+                  htmlFor="sim-profile"
                   className="block font-['JetBrains_Mono'] text-xs font-bold text-[#ffb59e] mb-2"
                 >
-                  1. Metabolic Phenotype &amp; CYP1A2 Modifier
+                  1. Estimated Clearance Pace Preset
                 </label>
                 <select
-                  id="sim-phenotype"
-                  value={simPhenotype}
-                  onChange={(e) => setSimPhenotype(e.target.value as PhenotypeKey)}
+                  id="sim-profile"
+                  value={simProfile}
+                  onChange={(e) => setSimProfile(e.target.value as ClearancePaceKey)}
                   className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2.5 text-xs font-['JetBrains_Mono'] text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] cursor-pointer"
                 >
-                  <option value="avg">Healthy Non-Smoker (t½ = 5.0 h, Cap ≤400 mg)</option>
-                  <option value="slow">Slow CYP1A2 Metabolizer (t½ = 7.5 h, Bed ≤35 mg)</option>
-                  <option value="fast">Fast CYP1A2 Metabolizer (t½ = 3.0 h, Cap ≤400 mg)</option>
-                  <option value="smoker">Tobacco Smoker (+56% CYP1A2, t½ = 3.2 h)</option>
-                  <option value="ocs">Estrogen Oral Contraceptives (t½ = 7.5 h, Cutoff 9h)</option>
-                  <option value="pregnant">Pregnancy / Lactation (t½ = 12.0 h, Hard Cap 200 mg)</option>
-                  <option value="fluvoxamine">Fluvoxamine / Liver Impairment (t½ = 36 h — HARD STOP)</option>
+                  <option value="standard">Standard Clearance Pace (t½ = 5.0 h · Cap ≤400 mg)</option>
+                  <option value="slower">Slower Clearance Pace (t½ = 7.5 h · Bed ≤35 mg)</option>
+                  <option value="faster">Faster Clearance Pace (t½ = 3.0 h · Cap ≤400 mg)</option>
+                  <option value="conservative">Conservative Ceiling (t½ = 7.5 h · Cap ≤200 mg)</option>
                 </select>
               </div>
 
@@ -934,7 +971,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label htmlFor="sim-sleep" className="font-['JetBrains_Mono'] text-xs font-bold text-[#ffb59e]">
-                    2. Prior Night Sleep (Process S)
+                    2. Prior Night Sleep Context (V2 Preview)
                   </label>
                   <span className="font-['JetBrains_Mono'] tabular-nums text-xs font-bold text-[#00f0ff]">
                     {simSleepHours.toFixed(1)} h · {sleepDebtTag}
@@ -953,11 +990,11 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                 <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] text-[11px] font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
                   {simSleepHours < 6.5 ? (
                     <>
-                      <strong className="text-[#ffb77f]">Wearable Sleep-Debt Rule:</strong> Short sleep ({simSleepHours.toFixed(1)} h) elevates waking Process <em>S(t)</em>. Per Antonio et al. (2024 JISSN), skip the viral 90–120 min delay myth—deploy Dose 1 within 15–30 min of waking so afternoon doses stay clear of bedtime.
+                      <strong className="text-[#ffb77f]">Timing Insight:</strong> After shorter sleep ({simSleepHours.toFixed(1)} h), front-loading morning servings (Antonio et al., 2024 JISSN) helps keep afternoon intake clear of your bedtime cutoff.
                     </>
                   ) : (
                     <>
-                      <strong className="text-[#00f0ff]">Wearable Sleep-Debt Rule:</strong> Restorative sleep ({simSleepHours.toFixed(1)} h) keeps waking Process <em>S(t)</em> low. Because UMP pharmacodynamics are multiplicative, a light 45–60 min ramp preserves microdose budget for the mid-afternoon circadian dip.
+                      <strong className="text-[#00f0ff]">Timing Insight:</strong> After a fuller night of rest ({simSleepHours.toFixed(1)} h), spacing smaller 10–35 mg servings preserves headroom for the mid-afternoon focus dip while clearing before bedtime.
                     </>
                   )}
                 </div>
@@ -966,14 +1003,14 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               {/* Strategy Presets */}
               <div className="space-y-2">
                 <span className="block font-['JetBrains_Mono'] text-xs font-bold text-[#ffb59e]">
-                  3. Dosing Strategy Presets
+                  3. Sample Intake Schedules
                 </span>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
                     { key: 'classic', label: 'Classic Workday Coffee (200 mg @ 08:00 + 150 mg @ 15:00)' },
                     { key: 'microdose', label: 'Hummingbird Microdoses (5 × 35 mg, 07:30–12:30)' },
-                    { key: 'gum', label: 'Buccal Gum Rapid-Onset (3 × 40 mg, kₐ = 3.21 /h)' },
-                    { key: 'preworkout', label: 'Late Pre-Workout Risk (100 mg @ 08:00 + 250 mg @ 17:00)' },
+                    { key: 'gum', label: 'Caffeinated Gum Fast-Release (3 × 40 mg, kₐ = 3.21 /h)' },
+                    { key: 'preworkout', label: 'Late Pre-Workout Example (100 mg @ 08:00 + 250 mg @ 17:00)' },
                   ].map((p) => (
                     <button
                       key={p.key}
@@ -995,7 +1032,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               <div className="pt-3 border-t border-[#282a36] space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="font-['JetBrains_Mono'] text-xs font-bold text-[#ffb59e]">
-                    4. Active Dose Schedule (23:00 Bed)
+                    4. Custom Intake Log (23:00 Target Bed)
                   </span>
                   <button
                     type="button"
@@ -1041,7 +1078,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     className="col-span-3 rounded-lg border border-[#282a36] bg-[#1c1b1d] px-2 py-1.5 text-xs font-['Manrope'] text-[#e5e1e4]"
                   >
                     <option value="spray">Spray/Oral</option>
-                    <option value="gum">Buccal Gum</option>
+                    <option value="gum">Gum</option>
                   </select>
                   <button
                     type="button"
@@ -1055,7 +1092,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                 <div className="max-h-36 overflow-y-auto space-y-1.5 pr-1">
                   {doses.length === 0 ? (
                     <div className="text-xs font-['Manrope'] text-[#8d90a5] py-2">
-                      No doses scheduled. Add an intake event above or choose a preset.
+                      No servings scheduled. Add an entry above or choose a preset.
                     </div>
                   ) : (
                     doses.map((d) => (
@@ -1073,7 +1110,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                         <button
                           type="button"
                           onClick={() => handleRemoveDose(d.id)}
-                          aria-label={`Remove ${d.mg} mg dose at ${formatHour(d.time)}`}
+                          aria-label={`Remove ${d.mg} mg serving at ${formatHour(d.time)}`}
                           className="text-rose-400 hover:text-rose-300 font-bold px-1.5 cursor-pointer"
                         >
                           &times;
@@ -1087,44 +1124,33 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
 
             {/* Right Trajectory Viewport & KPIs */}
             <div className="lg:col-span-8 space-y-4">
-              {/* Dynamic Safety Alert Banner */}
-              {simResult.pheno.hardStop && (
+              {/* Dynamic Wellness Guardrail Banner */}
+              {simResult.totalMg > simResult.profile.dailyCap && (
                 <div className="p-4 rounded-xl bg-rose-950/50 border border-rose-500/60 text-rose-200 text-xs sm:text-sm font-['Manrope']">
                   <strong className="font-['JetBrains_Mono'] text-rose-300">
-                    HARD PHARMACOLOGICAL SAFETY STOP ({simResult.pheno.label}):{' '}
+                    CONFIGURABLE DAILY CEILING EXCEEDED ({simResult.totalMg} mg &gt; {simResult.profile.dailyCap} mg):{' '}
                   </strong>
-                  {simResult.pheno.note}
+                  Scheduled total exceeds your selected {simResult.profile.dailyCap} mg/24h wellness ceiling. Reduce serving size or spacing.
                 </div>
               )}
-              {!simResult.pheno.hardStop && simResult.totalMg > simResult.pheno.dailyCap && (
-                <div className="p-4 rounded-xl bg-rose-950/50 border border-rose-500/60 text-rose-200 text-xs sm:text-sm font-['Manrope']">
-                  <strong className="font-['JetBrains_Mono'] text-rose-300">
-                    DAILY REGULATORY CEILING EXCEEDED ({simResult.totalMg} mg &gt; {simResult.pheno.dailyCap} mg):{' '}
+              {simResult.totalMg <= simResult.profile.dailyCap && simResult.lateBolus && (
+                <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/50 text-amber-200 text-xs sm:text-sm font-['Manrope']">
+                  <strong className="font-['JetBrains_Mono'] text-[#ffb77f]">
+                    EVENING CUTOFF REMINDER:{' '}
                   </strong>
-                  Scheduled intake exceeds the {simResult.pheno.dailyCap} mg/24h{' '}
-                  {simPhenotype === 'pregnant' ? 'EFSA/WHO maternal' : 'FDA/EFSA adult'} cap. Reduce dose size or frequency.
+                  Large servings (&ge;150 mg) within 6h of bedtime or intake within 3h of bedtime can elevate estimated caffeine remaining overnight and shift evening wind-down (Burke et al., 2015).
                 </div>
               )}
-              {!simResult.pheno.hardStop &&
-                simResult.totalMg <= simResult.pheno.dailyCap &&
-                simResult.lateBolus && (
-                  <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/50 text-amber-200 text-xs sm:text-sm font-['Manrope']">
-                    <strong className="font-['JetBrains_Mono'] text-[#ffb77f]">
-                      CIRCADIAN PHASE-DELAY &amp; WORKOUT GUARDRAIL:{' '}
-                    </strong>
-                    Boluses &ge;150 mg within 6h of bed or any intake within 3h of bedtime shift endogenous melatonin ~40 min later (Burke et al., 2015). Switch late sessions to caffeine-free carbohydrate/hydration prompts.
-                  </div>
-                )}
 
               {/* 4-Column Tabular KPI Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-4 rounded-xl bg-[#121318] border border-[#282a36]">
-                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">23:00 Bedtime Load</div>
+                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Est. Remaining @ 23:00</div>
                   <div
                     className={`font-['JetBrains_Mono'] tabular-nums text-xl font-bold mt-1 ${
-                      simResult.bedMg <= simResult.pheno.bedCap
+                      simResult.bedMg <= simResult.profile.bedCap
                         ? 'text-[#00f0ff]'
-                        : simResult.bedMg <= simResult.pheno.bedCap + 22
+                        : simResult.bedMg <= simResult.profile.bedCap + 22
                         ? 'text-[#ffb77f]'
                         : 'text-rose-400'
                     }`}
@@ -1132,24 +1158,24 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     {simResult.bedMg.toFixed(1)} mg
                   </div>
                   <div className="text-[11px] font-['JetBrains_Mono'] text-[#8d90a5] mt-0.5">
-                    {simResult.bedMg <= simResult.pheno.bedCap
-                      ? `Pass (≤${simResult.pheno.bedCap} mg)`
-                      : simResult.bedMg <= simResult.pheno.bedCap + 22
-                      ? `Near Ceiling (≤${simResult.pheno.bedCap} mg)`
-                      : `Sleep Risk (>${simResult.pheno.bedCap} mg)`}
+                    {simResult.bedMg <= simResult.profile.bedCap
+                      ? `Within Target (≤${simResult.profile.bedCap} mg)`
+                      : simResult.bedMg <= simResult.profile.bedCap + 22
+                      ? `Near Target (≤${simResult.profile.bedCap} mg)`
+                      : `Above Target (>${simResult.profile.bedCap} mg)`}
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#121318] border border-[#282a36]">
-                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Optimal Zone (08–18h)</div>
+                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Steady Zone (08–18h)</div>
                   <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#e5e1e4] mt-1">
                     {simResult.optimalPct.toFixed(1)}%
                   </div>
-                  <div className="text-[11px] font-['Manrope'] text-[#8d90a5] mt-0.5">Alertness &ge;74% &amp; &le;180 mg</div>
+                  <div className="text-[11px] font-['Manrope'] text-[#8d90a5] mt-0.5">V2 UMP Preview &le;180 mg</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#121318] border border-[#282a36]">
-                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Jitter Zone (&gt;180 mg)</div>
+                  <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Above 180 mg Ceiling</div>
                   <div
                     className={`font-['JetBrains_Mono'] tabular-nums text-xl font-bold mt-1 ${
                       simResult.jitterPct > 0 ? 'text-rose-400' : 'text-[#e5e1e4]'
@@ -1158,7 +1184,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     {simResult.jitterPct.toFixed(1)}%
                   </div>
                   <div className="text-[11px] font-['JetBrains_Mono'] tabular-nums text-[#8d90a5] mt-0.5">
-                    Peak: {Math.round(simResult.peakMg)} mg
+                    Peak Est: {Math.round(simResult.peakMg)} mg
                   </div>
                 </div>
 
@@ -1166,13 +1192,13 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                   <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Rolling 24h Intake</div>
                   <div
                     className={`font-['JetBrains_Mono'] tabular-nums text-xl font-bold mt-1 ${
-                      simResult.totalMg > simResult.pheno.dailyCap ? 'text-rose-400' : 'text-[#e5e1e4]'
+                      simResult.totalMg > simResult.profile.dailyCap ? 'text-rose-400' : 'text-[#e5e1e4]'
                     }`}
                   >
                     {simResult.totalMg} mg
                   </div>
                   <div className="text-[11px] font-['JetBrains_Mono'] text-[#8d90a5] mt-0.5">
-                    Cap: {simResult.pheno.dailyCap} mg/24h
+                    Ceiling: {simResult.profile.dailyCap} mg/24h
                   </div>
                 </div>
               </div>
@@ -1182,19 +1208,19 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h3 className="font-['Space_Grotesk'] text-base font-bold text-[#e5e1e4]">
-                      20-Hour Bateman Active Caffeine Load &amp; Borbély–UMP Alertness
+                      20-Hour Estimated Clearance Curve &amp; Focus Preview
                     </h3>
                     <p className="font-['Manrope'] text-xs text-[#8d90a5]">
-                      Hover across the timeline to inspect circulating body mass A(t), estimated plasma Cp(t) (Vd = 46.9 L), and alertness score.
+                      Hover across the timeline to inspect estimated caffeine remaining A(t) and V2 Borbély–UMP alertness curve preview.
                     </p>
                   </div>
                   {hoverPkIdx !== null && simResult.points[hoverPkIdx] && (
                     <div className="px-3 py-1.5 rounded-lg bg-[#1c1b1d] border border-[#ff5a1f]/40 font-['JetBrains_Mono'] tabular-nums text-[11px] text-[#e5e1e4] whitespace-nowrap">
                       {simResult.points[hoverPkIdx].label} ·{' '}
                       <span className="text-[#ff5a1f] font-bold">
-                        {simResult.points[hoverPkIdx].mg.toFixed(1)} mg
+                        {simResult.points[hoverPkIdx].mg.toFixed(1)} mg est.
                       </span>{' '}
-                      ({simResult.points[hoverPkIdx].cp.toFixed(2)} mg/L) ·{' '}
+                      ·{' '}
                       <span className="text-[#00f0ff] font-bold">
                         {simResult.points[hoverPkIdx].alertness.toFixed(1)}%
                       </span>
@@ -1221,7 +1247,6 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       </linearGradient>
                     </defs>
 
-                    {/* Horizontal Gridlines & Left/Right Axis Labels */}
                     {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
                       const y = pkPad.top + pkPlotH * (1 - frac);
                       const mgVal = Math.round(pkMaxMg * frac);
@@ -1262,7 +1287,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       );
                     })}
 
-                    {/* 180 mg Jitter Ceiling */}
+                    {/* 180 mg Comfort Ceiling */}
                     <line
                       x1={pkPad.left}
                       y1={pkYMg(180)}
@@ -1279,28 +1304,28 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       fontSize="9"
                       fontFamily="JetBrains Mono, monospace"
                     >
-                      180 mg Jitter Ceiling
+                      180 mg Comfort Ceiling
                     </text>
 
-                    {/* Personal Bedtime Residual Ceiling */}
+                    {/* Personal Bedtime Target */}
                     <line
                       x1={pkPad.left}
-                      y1={pkYMg(simResult.pheno.bedCap)}
+                      y1={pkYMg(simResult.profile.bedCap)}
                       x2={pkW - pkPad.right}
-                      y2={pkYMg(simResult.pheno.bedCap)}
+                      y2={pkYMg(simResult.profile.bedCap)}
                       stroke="#ffb77f"
                       strokeWidth="1.25"
                       strokeDasharray="3 3"
                     />
                     <text
                       x={pkW - pkPad.right - 6}
-                      y={pkYMg(simResult.pheno.bedCap) - 4}
+                      y={pkYMg(simResult.profile.bedCap) - 4}
                       textAnchor="end"
                       fill="#ffb77f"
                       fontSize="9"
                       fontFamily="JetBrains Mono, monospace"
                     >
-                      Bedtime Cap ({simResult.pheno.bedCap} mg)
+                      Bedtime Target ({simResult.profile.bedCap} mg)
                     </text>
 
                     {/* 23:00 Bedtime Vertical Marker */}
@@ -1328,11 +1353,11 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       </g>
                     )}
 
-                    {/* Area + Curve for Active Caffeine Load (mg) */}
+                    {/* Area + Curve for Estimated Caffeine Remaining (mg) */}
                     <path d={pkMgArea} fill="url(#pkAreaGrad)" />
                     <path d={pkMgPath} fill="none" stroke="#ff5a1f" strokeWidth="2.5" />
 
-                    {/* Curve for Predicted Alertness (%) */}
+                    {/* Curve for V2 Alertness Preview (%) */}
                     <path d={pkAlertPath} fill="none" stroke="#00f0ff" strokeWidth="2" strokeDasharray="5 4" />
 
                     {/* Hover Crosshair */}
@@ -1390,90 +1415,226 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                   <div className="flex flex-wrap items-center justify-center gap-5 pt-2 border-t border-[#282a36]/60 text-[11px] font-['JetBrains_Mono'] text-[#8d90a5]">
                     <span className="flex items-center gap-2 text-[#ff5a1f]">
                       <span className="w-3.5 h-0.5 bg-[#ff5a1f] inline-block" />
-                      Active Caffeine A(t) [mg]
+                      Estimated Caffeine Remaining [mg]
                     </span>
                     <span className="flex items-center gap-2 text-[#00f0ff]">
                       <span className="w-3.5 h-0.5 border-t-2 border-dashed border-[#00f0ff] inline-block" />
-                      Borbély–UMP Alertness [%]
+                      Borbély–UMP Focus Preview [%] (Roadmap)
                     </span>
                     <span className="flex items-center gap-2 text-rose-400">
                       <span className="w-3.5 h-0.5 border-t border-dashed border-rose-400 inline-block" />
-                      Jitter Ceiling (180 mg)
+                      Comfort Ceiling (180 mg)
                     </span>
                     <span className="flex items-center gap-2 text-[#ffb77f]">
                       <span className="w-3.5 h-0.5 border-t border-dashed border-[#ffb77f] inline-block" />
-                      Bedtime Ceiling ({simResult.pheno.bedCap} mg)
+                      Bedtime Target ({simResult.profile.bedCap} mg)
                     </span>
                   </div>
                 </div>
 
                 <div className="p-3.5 rounded-lg bg-[#1c1b1d] border border-[#282a36] text-xs font-['Manrope'] text-[#e4beb3]/85 leading-relaxed">
                   <strong className="text-[#e5e1e4]">
-                    Active Profile ({simResult.pheno.label}, t½ = {simResult.pheno.thalf.toFixed(1)} h):{' '}
+                    Selected Preset ({simResult.profile.label}, t½ = {simResult.profile.thalf.toFixed(1)} h):{' '}
                   </strong>
-                  {simResult.pheno.note} At 23:00 target bedtime, active caffeine is{' '}
-                  <strong className="font-['JetBrains_Mono'] text-[#ffb77f]">{simResult.bedMg.toFixed(1)} mg</strong>{' '}
-                  (~{(simResult.bedMg / 46.9).toFixed(2)} mg/L plasma concentration in a 70 kg adult).
+                  {simResult.profile.note} At 23:00 target bedtime, estimated caffeine remaining is{' '}
+                  <strong className="font-['JetBrains_Mono'] text-[#ffb77f]">{simResult.bedMg.toFixed(1)} mg</strong>.
+                  All values are personal wellness estimates and not medical advice.
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Biomathematical Formulation Cards */}
+          {/* Mathematical Formulation Cards (V1 vs Roadmap) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36] space-y-2">
-              <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">
-                01. Multi-Dose Bateman PK Superposition
+            <div className="p-5 rounded-xl bg-[#121318] border border-emerald-400/30 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">
+                  01. V1 Kotlin Decay Engine
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-emerald-300">
+                  LIVE IN V1
+                </span>
+              </div>
+              <div className="font-['JetBrains_Mono'] text-[11px] text-emerald-300 bg-[#0e0e10] p-2.5 rounded border border-[#282a36]">
+                A(t) = Σ Dⱼ · 0.5^((t − tⱼ) / t½)
+              </div>
+              <p className="font-['Manrope'] text-xs text-[#8d90a5] leading-relaxed">
+                Runs offline-first on Android &amp; Wear OS in deterministic Kotlin with timezone and DST-safe cutoff calculation and configurable daily ceilings.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-xl bg-[#121318] border border-dashed border-[#383a4a] space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">
+                  02. Bateman Absorption (V2 Rust)
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[9px] font-bold text-[#ffb77f]">
+                  ROADMAP
+                </span>
               </div>
               <div className="font-['JetBrains_Mono'] text-[11px] text-[#ff5a1f] bg-[#0e0e10] p-2.5 rounded border border-[#282a36]">
-                A(t) = Σ FⱼDⱼ · [kₐ,ⱼ/(kₐ,ⱼ − kₑ)] · (e^(−kₑΔt) − e^(−kₐ,ⱼΔt))
+                A(t) = Σ FⱼDⱼ · [kₐ/(kₐ − kₑ)] · (e^(−kₑΔt) − e^(−kₐΔt))
               </div>
               <p className="font-['Manrope'] text-xs text-[#8d90a5] leading-relaxed">
-                5-min resolution central compartment mass with Vd ≈ 0.67 L/kg (~46.9 L), kₑ = ln(2)/t½, oral/spray kₐ = 2.06 /h (F ≈ 0.99), and buccal gum kₐ = 3.21 /h (F ≈ 0.72).
+                Planned V2 shared Rust core differentiating oral/spray absorption (kₐ = 2.06 /h) and buccal chewing gum (kₐ = 3.21 /h).
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36] space-y-2">
-              <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">
-                02. Extended Borbély–UMP Alertness
+            <div className="p-5 rounded-xl bg-[#121318] border border-dashed border-[#383a4a] space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">
+                  03. Borbély–UMP Alertness (V2 Rust)
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[9px] font-bold text-[#ffb77f]">
+                  ROADMAP
+                </span>
               </div>
               <div className="font-['JetBrains_Mono'] text-[11px] text-[#00f0ff] bg-[#0e0e10] p-2.5 rounded border border-[#282a36]">
-                P(t) = [S(t) + κ·C(t)] · g_PD(t), &nbsp; g_PD = 1 / (1 + 0.42·Cp)
+                P(t) = [S(t) + κ·C(t)] · g_PD(t)
               </div>
               <p className="font-['Manrope'] text-xs text-[#8d90a5] leading-relaxed">
-                Integrates 7-day rolling sleep history (τᵢ = 18.2 h wake rise, τ_d = 4.2 h sleep decay) with a ~24h circadian oscillator and multiplicative pharmacodynamic relief.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36] space-y-2">
-              <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">
-                03. Constrained Microdose Solver
-              </div>
-              <div className="font-['JetBrains_Mono'] text-[11px] text-[#ffb77f] bg-[#0e0e10] p-2.5 rounded border border-[#282a36]">
-                min Σ_W w(t)·P(t) &nbsp; s.t. A(t_bed) ≤ 50/35 mg, A(t) ≤ 180 mg
-              </div>
-              <p className="font-['Manrope'] text-xs text-[#8d90a5] leading-relaxed">
-                Grounded in Wyatt et al. (2004; 0.3 mg/kg/h ≈ 21 mg/h) over 10–40 mg metered slots with ≥60 min spacing, ≤5 events/day, and Burke 2015 melatonin phase protection.
+                Planned V2 extension pairing multi-day sleep history with circadian rhythm and Wyatt et al. (2004) microdose spacing.
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* ==================== TAB 3: WEARABLES, PSG BLIND SPOT & 2D BAYESIAN FILTER ==================== */}
+      {/* ==================== TAB 3: WEARABLE MATRIX (V1 LIVE & ROADMAP) & ADAPTIVE AI ==================== */}
       {activeSubTab === 'ingestion' && (
         <div className="space-y-6">
-          {/* Bayesian Convergence + PSG Blind Spot Row */}
+          {/* Wearable Platform Matrix — Prominent LIVE IN V1 vs ROADMAP separation */}
+          <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-emerald-300 uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    LIVE IN V1: Android Health Connect + Wear OS
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[10px] font-bold text-[#ffb77f] uppercase">
+                    ROADMAP: Expanding to 6 Wearable Platforms
+                  </span>
+                </div>
+                <h2 className="font-['Space_Grotesk'] text-lg sm:text-xl font-bold text-[#e5e1e4]">
+                  Wearable Integration Matrix (V1 Live &amp; Roadmap)
+                </h2>
+                <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
+                  V1 ships direct local-only Android Health Connect (30-day foreground read window) and Wear OS logging. Cross-platform HealthKit, Oura v2, WHOOP v2, and Garmin integrations are on our Roadmap.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {WEARABLES_MATRIX.map((w) => {
+                const isLive = w.status === 'LIVE IN V1';
+                return (
+                  <div
+                    key={w.name}
+                    className={`p-4 rounded-xl flex flex-col justify-between space-y-3 border ${
+                      isLive
+                        ? 'bg-[#12171b] border-emerald-400/40'
+                        : 'bg-[#16171d]/75 border-dashed border-[#383a4a]'
+                    }`}
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">{w.name}</div>
+                        <span
+                          className={`px-2 py-0.5 rounded-full border font-['JetBrains_Mono'] text-[9px] font-bold uppercase shrink-0 ${
+                            isLive
+                              ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                              : 'bg-amber-500/10 border-amber-400/30 text-[#ffb77f]'
+                          }`}
+                        >
+                          {w.status}
+                        </span>
+                      </div>
+                      <div
+                        className={`font-['JetBrains_Mono'] text-[11px] ${
+                          isLive ? 'text-[#00f0ff]' : 'text-[#8d90a5]'
+                        }`}
+                      >
+                        {w.path}
+                      </div>
+                      <p className="font-['Manrope'] text-xs text-[#e4beb3]/80 leading-relaxed">
+                        <strong className="text-[#e5e1e4]">Metrics:</strong> {w.metrics}
+                      </p>
+                    </div>
+                    <div className="p-3 rounded-lg bg-[#0e0e10] border border-[#282a36] text-[11px] font-['Manrope'] text-[#8d90a5] leading-relaxed">
+                      <strong className={isLive ? 'text-emerald-300' : 'text-[#ffb77f]'}>
+                        {isLive ? 'V1 Implementation:' : 'Roadmap Architecture:'}
+                      </strong>{' '}
+                      {w.notes}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Configurable Clearance Profiles Table (Live V1 vs Roadmap) */}
+          <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-4">
+            <div>
+              <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
+                Estimated Clearance Pace &amp; Guardrail Presets
+              </h2>
+              <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
+                V1 lets users select a personal clearance pace preset and configurable daily/bedtime ceiling locally on-device. Adaptive 14–28 night personalized estimated clearance rate learning is planned for V3.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-[#282a36] font-['JetBrains_Mono'] text-[#8d90a5] bg-[#0e0e10]">
+                    <th className="py-3 px-3 font-semibold">Profile</th>
+                    <th className="py-3 px-3 font-semibold">Status</th>
+                    <th className="py-3 px-3 font-semibold">Estimated Clearance Pace</th>
+                    <th className="py-3 px-3 font-semibold">Bedtime Target</th>
+                    <th className="py-3 px-3 font-semibold">Guardrail Behavior</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#282a36]/70 font-['Manrope']">
+                  {CLEARANCE_PACE_TABLE.map((row) => (
+                    <tr key={row.profile} className="hover:bg-[#1c1b1d]/60 transition-colors">
+                      <td className="py-3 px-3 font-semibold text-[#e5e1e4] whitespace-nowrap">{row.profile}</td>
+                      <td className="py-3 px-3 whitespace-nowrap">
+                        <span
+                          className={`px-2 py-0.5 rounded-full border font-['JetBrains_Mono'] text-[10px] font-bold ${
+                            row.status === 'LIVE IN V1'
+                              ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                              : 'bg-amber-500/10 border-amber-400/30 text-[#ffb77f]'
+                          }`}
+                        >
+                          {row.status}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 font-['JetBrains_Mono'] text-[11px] text-[#e4beb3]">{row.halfLife}</td>
+                      <td className="py-3 px-3 text-[#00f0ff] font-medium">{row.bedTarget}</td>
+                      <td className="py-3 px-3 text-[#8d90a5]">{row.ceiling}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Roadmap Preview: Adaptive Bayesian Filter & Sleep-Perception Gap Analysis */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* 28-Day 2D Bayesian Grid Filter Chart */}
-            <div className="lg:col-span-7 p-6 rounded-xl bg-[#121318] border border-[#282a36] flex flex-col justify-between space-y-4">
+            {/* 28-Day Adaptive Bayesian Preview Chart */}
+            <div className="lg:col-span-7 p-6 rounded-xl bg-[#121318] border border-dashed border-[#383a4a] flex flex-col justify-between space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[10px] font-bold text-[#ffb77f] uppercase mb-2">
+                    <span className="material-symbols-outlined text-[12px]">schedule</span>
+                    ROADMAP ARCHITECTURE PREVIEW (V3)
+                  </span>
                   <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                    28-Day 2D Bayesian Half-Life Convergence Filter
+                    Adaptive Bayesian (Student-t) Clearance Personalization
                   </h2>
                   <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
-                    Heavy-tailed Student-t (&nu; = 3) likelihood over (t½, &beta;<sub>sens</sub>) resists 20% unlogged confounder nights (alcohol, stress, illness).
+                    Planned V3 filter learning an individual’s personalized estimated clearance rate over 14–28 nights using heavy-tailed Student-t (&nu; = 3) updates that resist outlier nights.
                   </p>
                 </div>
 
@@ -1485,7 +1646,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       bayesTarget === 'slow' ? 'bg-[#ff5a1f] text-[#0e0e10] font-bold' : 'text-[#8d90a5] hover:text-[#e5e1e4]'
                     }`}
                   >
-                    Slow (7.2 h)
+                    Slower (7.2 h)
                   </button>
                   <button
                     type="button"
@@ -1494,21 +1655,21 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       bayesTarget === 'fast' ? 'bg-[#00f0ff] text-[#0e0e10] font-bold' : 'text-[#8d90a5] hover:text-[#e5e1e4]'
                     }`}
                   >
-                    Fast (3.2 h)
+                    Faster (3.2 h)
                   </button>
                 </div>
               </div>
 
               <div className="w-full bg-[#0e0e10] rounded-xl border border-[#282a36] p-3">
                 <div className="flex items-center justify-between mb-1 px-1 text-[11px] font-['JetBrains_Mono']">
-                  <span className="text-[#8d90a5]">Posterior Estimated t½ (Hours)</span>
+                  <span className="text-[#8d90a5]">Personalized Estimated Clearance Rate (Hours)</span>
                   {hoverBayesDay !== null && (
                     <span className="tabular-nums text-[#e5e1e4]">
                       Day {hoverBayesDay}:{' '}
                       <span className="text-[#00f0ff] font-bold">
                         {bayesSeries.multi[hoverBayesDay].toFixed(2)} h
                       </span>{' '}
-                      (Multi-Modal) ·{' '}
+                      (Multi-Signal) ·{' '}
                       <span className="text-[#ffb77f]">
                         {bayesSeries.hrv[hoverBayesDay].toFixed(2)} h
                       </span>{' '}
@@ -1555,7 +1716,6 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     );
                   })}
 
-                  {/* Static 5.0h Prior */}
                   <line
                     x1={bPad.left}
                     y1={bY(5.0)}
@@ -1566,7 +1726,6 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     strokeDasharray="3 4"
                   />
 
-                  {/* True Phenotype Target Line */}
                   <line
                     x1={bPad.left}
                     y1={bY(bayesSeries.trueVal)}
@@ -1578,16 +1737,11 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     opacity="0.7"
                   />
 
-                  {/* HRV-Only Curve */}
                   <path d={bHrvPath} fill="none" stroke="#ffb77f" strokeWidth="2" strokeDasharray="5 4" />
-
-                  {/* Multi-Modal Student-t Curve */}
                   <path d={bMultiPath} fill="none" stroke="#00f0ff" strokeWidth="2.5" />
 
-                  {/* Day 3 Callout Marker */}
-                  <circle cx={bX(3)} cy={bY(bayesSeries.multi[3])} r="4" fill="#00f0ff" stroke="#0e0e10" strokeWidth="1.5" />
+                  <circle cx={bX(14)} cy={bY(bayesSeries.multi[14])} r="4" fill="#00f0ff" stroke="#0e0e10" strokeWidth="1.5" />
 
-                  {/* Hover Crosshair */}
                   {hoverBayesDay !== null && (
                     <g>
                       <line
@@ -1618,7 +1772,6 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     </g>
                   )}
 
-                  {/* X-Axis Day Labels */}
                   {[0, 3, 7, 14, 21, 28].map((day) => (
                     <text
                       key={day}
@@ -1637,7 +1790,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                 <div className="flex flex-wrap items-center justify-center gap-4 pt-2 border-t border-[#282a36]/60 text-[11px] font-['JetBrains_Mono'] text-[#8d90a5]">
                   <span className="flex items-center gap-1.5 text-[#00f0ff]">
                     <span className="w-3 h-0.5 bg-[#00f0ff] inline-block" />
-                    Multi-Modal Student-t (HRV + RHR + Day Ratio)
+                    Multi-Signal Student-t (Roadmap)
                   </span>
                   <span className="flex items-center gap-1.5 text-[#ffb77f]">
                     <span className="w-3 h-0.5 border-t-2 border-dashed border-[#ffb77f] inline-block" />
@@ -1645,7 +1798,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                   </span>
                   <span className="flex items-center gap-1.5 text-[#8d90a5]">
                     <span className="w-3 h-0.5 border-t border-dashed border-[#8d90a5] inline-block" />
-                    Static 5.0 h Prior
+                    Default 5.0 h Starting Estimate
                   </span>
                 </div>
               </div>
@@ -1655,18 +1808,21 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               </div>
             </div>
 
-            {/* Gardiner 2025 PSG Perception Blind Spot & Wearable Accuracy Ceilings */}
-            <div className="lg:col-span-5 p-6 rounded-xl bg-[#121318] border border-[#282a36] flex flex-col justify-between space-y-4">
+            {/* Gardiner 2025 Sleep-Perception Gap Analysis (Roadmap Preview) */}
+            <div className="lg:col-span-5 p-6 rounded-xl bg-[#121318] border border-dashed border-[#383a4a] flex flex-col justify-between space-y-4">
               <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[10px] font-bold text-[#ffb77f] uppercase mb-2">
+                  <span className="material-symbols-outlined text-[12px]">schedule</span>
+                  ROADMAP: 21-DAY TREND &amp; GAP ANALYSIS
+                </span>
                 <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  PSG Perception Blind Spot (Gardiner et al., 2025)
+                  Sleep-Perception Gap Context (Gardiner et al., 2025)
                 </h2>
                 <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1 leading-relaxed">
-                  Randomized double-blind <em>SLEEP</em> RCT (n = 23 males): 100 mg up to 4h pre-bed showed no disruption (p &gt; 0.05), whereas 400 mg cut deep sleep and delayed onset at 12h &amp; 8h pre-bed while subjects perceived almost zero decline until 4h (-34.0%, p = 0.006).
+                  Published double-blind <em>SLEEP</em> research (n = 23) showed late 400 mg caffeine reduced objective sleep depth at 12h &amp; 8h pre-bed even when participants subjectively felt unaffected. Our roadmap pairs 21-day within-device RMSSD/SDNN trend scoring with intake logs to surface these patterns.
                 </p>
               </div>
 
-              {/* Objective vs Subjective Bar Comparison */}
               <div className="p-4 rounded-xl bg-[#0e0e10] border border-[#282a36] space-y-4">
                 {PSG_BLINDSPOT.map((row) => (
                   <div key={row.label} className="space-y-1.5">
@@ -1701,108 +1857,41 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                 ))}
               </div>
 
-              <div className="space-y-2 text-[11px] font-['Manrope'] text-[#e4beb3]/80">
-                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36]">
-                  <strong className="text-[#ffb77f]">Gardiner et al. (2023 Meta-Analysis, 24 studies):</strong> Caffeine cuts TST -45.3 min, sleep efficiency -7.0%, deep sleep N3/N4 -11.4 min, SOL +9.1 min, WASO +11.8 min (population cutoffs: 8.8h for 107 mg coffee; 13.2h for 217.5 mg pre-workout).
-                </div>
-                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36]">
-                  <strong className="text-[#00f0ff]">Wearable PSG Limits (Schyvens 2025 / Robbins 2024):</strong> 91.7–96.3% sleep sensitivity, 29–52% wake specificity, 4-stage &kappa; = 0.65 (Oura Gen 3) / &kappa; = 0.60 (Apple Watch S8, -43 min deep bias; Fitbit Sense 2 -15 min), clinic &kappa; = 0.30–0.42. Weight within-user TST, timing, RHR, and HRV z-scores over single-night stage splits.
-                </div>
+              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] text-[11px] font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
+                <strong className="text-[#00f0ff]">HRV Metric Isolation Rule (Roadmap):</strong> Never mix SDNN and RMSSD across different wearable brands—all future 21-day trend scoring normalizes strictly within-device and within-metric.
               </div>
-            </div>
-          </div>
-
-          {/* CYP1A2 Informed Bayesian Priors Table */}
-          <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-4">
-            <div>
-              <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                Physiological &amp; Pharmacological Modifiers (Informed Bayesian Priors)
-              </h2>
-              <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
-                Hepatic CYP1A2 drives 95% of caffeine clearance across a 5–6&times; inter-individual range (89% genetic AUC variance via CYP1A2 rs762551, ADORA2A rs5751876, ADA rs73598374). Sub-45s onboarding configures these priors and triggers mandatory safety stops.
-              </p>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="border-b border-[#282a36] font-['JetBrains_Mono'] text-[#8d90a5] bg-[#0e0e10]">
-                    <th className="py-3 px-3 font-semibold">Modifier</th>
-                    <th className="py-3 px-3 font-semibold">Mechanism</th>
-                    <th className="py-3 px-3 font-semibold">Quantified PK Effect</th>
-                    <th className="py-3 px-3 font-semibold">Engine Initialization &amp; Guardrail</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#282a36]/70 font-['Manrope']">
-                  {CYP1A2_PRIORS.map((row) => (
-                    <tr key={row.modifier} className="hover:bg-[#1c1b1d]/60 transition-colors">
-                      <td className="py-3 px-3 font-semibold text-[#e5e1e4] whitespace-nowrap">{row.modifier}</td>
-                      <td className="py-3 px-3 text-[#8d90a5]">{row.mechanism}</td>
-                      <td className="py-3 px-3 font-['JetBrains_Mono'] text-[11px] text-[#e4beb3]">{row.effect}</td>
-                      <td
-                        className={`py-3 px-3 font-semibold ${
-                          row.severity === 'stop'
-                            ? 'text-rose-400'
-                            : row.severity === 'caution'
-                            ? 'text-[#ffb77f]'
-                            : 'text-[#00f0ff]'
-                        }`}
-                      >
-                        {row.guardrail}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* December 2026 Wearable Telemetry & HRV Normalization Matrix */}
-          <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-4">
-            <div>
-              <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                December 2026 Wearable Telemetry &amp; HRV Normalization Matrix
-              </h2>
-              <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
-                Mandatory normalization invariant: never merge SDNN and RMSSD across brands. Tag every sample with{' '}
-                <code className="font-['JetBrains_Mono'] text-[#ffb59e]">(source_device, hrv_metric_type)</code> and compute rolling 21-day within-device, within-metric z-scores.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {WEARABLES_MATRIX.map((w) => (
-                <div
-                  key={w.name}
-                  className="p-4 rounded-xl bg-[#1c1b1d] border border-[#282a36] flex flex-col justify-between space-y-3"
-                >
-                  <div className="space-y-1.5">
-                    <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">{w.name}</div>
-                    <div className="font-['JetBrains_Mono'] text-[11px] text-[#00f0ff]">{w.path}</div>
-                    <p className="font-['Manrope'] text-xs text-[#e4beb3]/80 leading-relaxed">
-                      <strong className="text-[#e5e1e4]">Biometrics:</strong> {w.metrics}
-                    </p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-[#121318] border border-[#282a36] text-[11px] font-['Manrope'] text-[#8d90a5] leading-relaxed">
-                    <strong className="text-[#ffb77f]">2026 Engineering Requirement:</strong> {w.gotcha}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
       )}
 
-      {/* ==================== TAB 4: 4-STAGE ARCHITECTURE, HYBRID AI & PHYSICAL DELIVERY ==================== */}
+      {/* ==================== TAB 4: V1 STACK, PRIVACY-WALLED AI & ROADMAP ==================== */}
       {activeSubTab === 'delivery' && (
         <div className="space-y-6">
-          {/* Interactive 4-Stage Closed-Loop Architecture Inspector */}
+          {/* V1 Live + Roadmap Preview Banner */}
+          <div className="p-4 rounded-xl bg-[#121619] border border-emerald-400/35 flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-emerald-300 uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                LIVE IN V1: Kotlin Decay Core + Privacy-Walled CaffeineAdvisoryAiService
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[10px] font-bold text-[#ffb77f] uppercase">
+                ROADMAP ARCHITECTURE PREVIEW: Shared Rust Core + iOS + Expanded Local LLMs
+              </span>
+            </div>
+            <p className="font-['Manrope'] text-xs text-[#e4beb3]/85 leading-relaxed">
+              Every stage below separates what ships today in V1 on Android &amp; Wear OS (<code className="font-['JetBrains_Mono'] text-[#ffb59e]">com.zoewave.probase.goswift</code>) from planned V2/V3 capabilities. Across both V1 and Roadmap, AI advisory never overrides deterministic ceiling or clearance math.
+            </p>
+          </div>
+
+          {/* Interactive 4-Stage Architecture Inspector */}
           <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-5">
             <div>
               <h2 className="font-['Space_Grotesk'] text-lg sm:text-xl font-bold text-[#e5e1e4]">
-                Four-Stage Closed-Loop System &amp; Three-Tier Hybrid AI Stack
+                Four-Stage System Architecture (Live V1 &rarr; Roadmap)
               </h2>
               <p className="font-['Manrope'] text-xs sm:text-sm text-[#8d90a5] mt-1">
-                Native SwiftUI (iOS 27 / watchOS 27) and Kotlin Jetpack Compose (Android 16 API 36) backed by a single shared Rust core via Mozilla UniFFI—strictly isolating deterministic pharmacology from LLM multimodal logging and coaching.
+                Select any architectural layer to compare live V1 Android + Wear OS implementation against planned V2/V3 roadmap upgrades.
               </p>
             </div>
 
@@ -1819,7 +1908,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                   }`}
                 >
                   <div
-                    className={`font-['JetBrains_Mono'] text-[11px] font-bold ${
+                    className={`font-['JetBrains_Mono'] text-[10px] font-bold ${
                       activeArchStage === idx ? 'text-[#ff5a1f]' : 'text-[#ffb59e]'
                     }`}
                   >
@@ -1831,34 +1920,59 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               ))}
             </div>
 
-            <div className="p-5 rounded-xl bg-[#1c1b1d] border border-[#282a36] space-y-3">
+            <div className="p-5 rounded-xl bg-[#1c1b1d] border border-[#282a36] space-y-4">
               <h3 className="font-['Space_Grotesk'] text-base sm:text-lg font-bold text-[#e5e1e4]">
                 {ARCH_STAGES[activeArchStage].title}
               </h3>
-              <p className="font-['Manrope'] text-xs sm:text-sm text-[#e4beb3]/85 leading-relaxed">
-                {ARCH_STAGES[activeArchStage].summary}
-              </p>
-              <ul className="space-y-2 pt-2 border-t border-[#282a36] text-xs sm:text-sm font-['Manrope'] text-[#e4beb3]/85">
-                {ARCH_STAGES[activeArchStage].bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2.5 leading-relaxed">
-                    <span className="font-['JetBrains_Mono'] text-[#00f0ff] font-bold shrink-0">0{i + 1}.</span>
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl bg-[#0e0e10] border border-emerald-400/30 space-y-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-emerald-300 uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    LIVE IN V1 (Available Now)
+                  </span>
+                  <ul className="space-y-2 text-xs font-['Manrope'] text-[#e5e1e4]/90">
+                    {ARCH_STAGES[activeArchStage].liveBullets.map((b, i) => (
+                      <li key={i} className="flex items-start gap-2 leading-relaxed">
+                        <span className="material-symbols-outlined text-[15px] text-emerald-400 mt-0.5 shrink-0">
+                          check_circle
+                        </span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#16171d]/80 border border-dashed border-[#383a4a] space-y-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[10px] font-bold text-[#ffb77f] uppercase">
+                    <span className="material-symbols-outlined text-[12px]">schedule</span>
+                    ROADMAP (Planned / In Dev)
+                  </span>
+                  <ul className="space-y-2 text-xs font-['Manrope'] text-[#8d90a5]">
+                    {ARCH_STAGES[activeArchStage].roadmapBullets.map((b, i) => (
+                      <li key={i} className="flex items-start gap-2 leading-relaxed">
+                        <span className="material-symbols-outlined text-[15px] text-[#ffb77f]/75 mt-0.5 shrink-0">
+                          schedule
+                        </span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* 4-Tier Sub-10s Logging & Physical Microdose Formulation Spec */}
+          {/* Physical Delivery Spec & Logging Tiers (V1 vs Roadmap) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Physical Delivery & Formulation Safety */}
             <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-4">
               <div>
                 <div className="font-['JetBrains_Mono'] text-[11px] text-[#ffb59e]">
-                  Pharmacokinetic &amp; Formulation Engineering
+                  Formulation &amp; Delivery Engineering
                 </div>
                 <h3 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mt-0.5">
-                  Metered Microdose Spray vs. Buccal Gum Kinetics
+                  Metered 10 mg Spray vs. Caffeinated Gum
                 </h3>
               </div>
 
@@ -1869,81 +1983,88 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     <span>kₐ = 2.06 /h · F ≈ 0.99</span>
                   </div>
                   <p className="text-[#8d90a5] leading-relaxed">
-                    Per McCarthy et al. (Feb 2025, n = 14, 60 mg), liquid sprays match swallowed beverages in blood Tmax (~90 min, p = 0.06). Their true engineering edge is exact 10 mg volumetric fractionation (eliminating café coffee’s 8–9&times; caffeine variance), zero liquid bloat, and zero calories.
+                    Per McCarthy et al. (Feb 2025, n = 14, 60 mg), liquid sprays match swallowed beverages in time-to-peak (~90 min). Their real edge is exact 10 mg volumetric fractionation (eliminating café coffee’s 8–9&times; variance), zero sugar, and zero liquid bloat.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
                   <div className="flex items-center justify-between font-['JetBrains_Mono'] text-[#00f0ff] font-bold">
-                    <span>Buccal Chewing Gum (20–40 mg, ≥5m chew)</span>
+                    <span>Caffeinated Chewing Gum (20–40 mg, ≥5m chew)</span>
                     <span>kₐ = 3.21 /h · F ≈ 0.72</span>
                   </div>
                   <p className="text-[#8d90a5] leading-relaxed">
-                    Sustained 5-minute mastication releases ~85% of caffeine (96% by 10 min) across the buccal mucosa, yielding biphasic plasma peaks near ~10 min and ~45 min in 9/14 participants when rapid onset is required.
+                    Sustained 5-minute mastication releases ~85% of caffeine (96% by 10 min), yielding faster initial uptake (~10 min) followed by a secondary peak (~45 min) when rapid onset is desired.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#1c1b1d] border border-[#ff5a1f]/40 space-y-1.5">
                   <div className="font-['JetBrains_Mono'] text-[#ff5a1f] font-bold">
-                    Toxicology &amp; DSHEA Hardware Safety Spec
+                    DSHEA Hardware Safety Payload Spec
                   </div>
                   <p className="text-[#e4beb3]/85 leading-relaxed">
-                    Clinical toxicity begins near 1 g, hospitalization at 2 g, and lethality at 3–5+ g. Aligned with FDA’s 2018 Highly Concentrated Caffeine Guidance (FD&amp;C Act &sect; 342(f)(1)(A)), the pocket spray specifies a sealed, non-refillable 10 mg metered actuator, a hard <strong>500 mg maximum total bottle payload (50 sprays)</strong>, opaque child-resistant packaging, and DSHEA 21 CFR &sect; 101.36 Supplement Facts labeling.
+                    Aligned with FDA’s 2018 Highly Concentrated Caffeine Guidance and DSHEA 21 CFR &sect; 101.36, the pocket spray specifies a sealed, non-refillable 10 mg metered actuator, a hard <strong>500 mg maximum total bottle payload (50 sprays)</strong>, and opaque child-resistant packaging.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* 4-Tier Sub-10s Logging & OS Surface Budgets */}
+            {/* Capture Hierarchy: V1 Live vs Roadmap */}
             <div className="p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-4">
               <div>
                 <div className="font-['JetBrains_Mono'] text-[11px] text-[#00f0ff]">
-                  Glanceable Capture &amp; OS Budget Engineering
+                  Fast Intake Capture Progression
                 </div>
                 <h3 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mt-0.5">
-                  Four-Tier Sub-10s Logging &amp; Watch/Widget Constraints
+                  Logging Triggers: Live in V1 &rarr; Roadmap
                 </h3>
               </div>
 
               <div className="space-y-2.5 text-xs font-['Manrope']">
-                <div className="p-3.5 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="flex justify-between font-['JetBrains_Mono'] font-bold text-[#00f0ff]">
-                    <span>Tier A — 1-Tap Preset &amp; Microdose Confirm</span>
-                    <span>&lt;2 sec</span>
+                <div className="p-3.5 rounded-xl bg-[#0e0e10] border border-emerald-400/35">
+                  <div className="flex items-center justify-between gap-2 font-['JetBrains_Mono'] font-bold text-emerald-300">
+                    <span>Tier A — 1-Tap Phone &amp; Wear OS Logging</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[9px]">
+                      LIVE IN V1
+                    </span>
                   </div>
-                  <p className="text-[#8d90a5] mt-1">
-                    Interactive iOS/Android widgets, Apple Watch / Wear OS complications, and Lock Screen Live Activity buttons (&ldquo;+1 Spray 10 mg&rdquo;, &ldquo;+40 mg Microdose&rdquo;).
+                  <p className="text-[#e4beb3]/85 mt-1">
+                    Fast 1-tap shot &amp; hydration logging directly on Android phone and Pixel Watch / Wear OS, persisted offline-first in local Room + DataStore.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="flex justify-between font-['JetBrains_Mono'] font-bold text-[#ffb77f]">
-                    <span>Tier B — On-Device Barcode &amp; Label Scan</span>
-                    <span>&lt;5 sec</span>
+                <div className="p-3.5 rounded-xl bg-[#16171d]/80 border border-dashed border-[#383a4a]">
+                  <div className="flex items-center justify-between gap-2 font-['JetBrains_Mono'] font-bold text-[#ffb77f]">
+                    <span>Tier B — Lock Screen, Widgets &amp; iOS Live Activities</span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-[9px]">
+                      ROADMAP
+                    </span>
                   </div>
                   <p className="text-[#8d90a5] mt-1">
-                    Apple Vision BarcodeReaderTool / OCRTool or Android ML Kit against Open Food Facts, USDA FoodData Central, and 2,500+ beverages—with a 1-tap café brew selector propagating &plusmn;20% dose variance into the Bayesian filter.
+                    Planned Lock Screen quick-log triggers, iOS Live Activities, Apple Watch complications, and WidgetKit timeline glances.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="flex justify-between font-['JetBrains_Mono'] font-bold text-[#ff5a1f]">
-                    <span>Tier C — Multimodal Photo &amp; Voice Capture</span>
-                    <span>&lt;10 sec</span>
+                <div className="p-3.5 rounded-xl bg-[#16171d]/80 border border-dashed border-[#383a4a]">
+                  <div className="flex items-center justify-between gap-2 font-['JetBrains_Mono'] font-bold text-[#ffb77f]">
+                    <span>Tier C — Barcode Scanning &amp; Multimodal Capture</span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-[9px]">
+                      ROADMAP
+                    </span>
                   </div>
                   <p className="text-[#8d90a5] mt-1">
-                    Hold-to-speak or snap a cup/can photo; Tier-1 on-device AI extracts typed{' '}
-                    <code className="font-['JetBrains_Mono'] text-[#e5e1e4]">{'{source, mg, CI, format}'}</code> for single-tap confirmation.
+                    Planned on-device barcode lookup, label OCR, and local photo/voice intake capture for packaged beverages.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="flex justify-between font-['JetBrains_Mono'] font-bold text-[#e5e1e4]">
-                    <span>Tier D — Passive NFC / Low-Power BLE Cap</span>
-                    <span>Zero-Tap (v2)</span>
+                <div className="p-3.5 rounded-xl bg-[#16171d]/80 border border-dashed border-[#383a4a]">
+                  <div className="flex items-center justify-between gap-2 font-['JetBrains_Mono'] font-bold text-[#8d90a5]">
+                    <span>Tier D — Passive NFC Bottle Tap Trigger</span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-[9px] text-[#ffb77f]">
+                      ROADMAP
+                    </span>
                   </div>
                   <p className="text-[#8d90a5] mt-1">
-                    Passive NFC bottle tap invoking iOS App Intents / Android NFC to log 10–20 mg automatically, or low-power BLE actuation counting.
+                    Planned passive NFC tap on the pocket flask to log a 10 mg actuation with near-zero manual friction.
                   </p>
                 </div>
               </div>
@@ -1952,115 +2073,136 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
         </div>
       )}
 
-      {/* ==================== TAB 5: 2026 COMPLIANCE MATRIX & RUST SAFETY GATE TESTER ==================== */}
+      {/* ==================== TAB 5: PRIVACY WALL, WELLNESS GUARDRAILS & COMPLIANCE ==================== */}
       {activeSubTab === 'regulatory' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Interactive Pharmacological Safety Gate Tester */}
-          <div className="lg:col-span-5 p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-5">
+          {/* Live V1 Configurable Wellness Guardrail & Privacy-Wall Tester */}
+          <div className="lg:col-span-5 p-6 rounded-xl bg-[#121318] border border-emerald-400/30 space-y-5">
             <div>
-              <div className="font-['JetBrains_Mono'] text-[11px] text-[#ff5a1f] font-bold">
-                Non-Overridable hbf-core Guardrails
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="font-['JetBrains_Mono'] text-[11px] text-emerald-300 font-bold">
+                  Deterministic Kotlin Guardrails
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-emerald-300">
+                  LIVE IN V1
+                </span>
               </div>
               <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mt-0.5">
-                Interactive Pharmacological Safety Gate Tester
+                Configurable Ceiling &amp; Bedtime Cutoff Tester
               </h2>
               <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
-                Test how the shared Rust engine evaluates hard clinical and regulatory locks before permitting any automated recommendation.
+                Test how our offline-first Kotlin estimator evaluates your locally configured daily ceiling and bedtime cutoff—independently of our privacy-walled AI advisory layer.
               </p>
             </div>
 
             <div className="space-y-3.5 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="gate-age" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
-                    User Age (Years)
+                  <label htmlFor="daily-ceiling" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                    Daily Ceiling (mg)
                   </label>
                   <input
-                    id="gate-age"
+                    id="daily-ceiling"
                     type="number"
-                    min={12}
-                    max={90}
-                    value={gateAge}
-                    onChange={(e) => setGateAge(parseInt(e.target.value || '18', 10))}
+                    min={100}
+                    max={400}
+                    step={25}
+                    value={dailyCeilingMg}
+                    onChange={(e) => setDailyCeilingMg(parseInt(e.target.value || '400', 10))}
                     className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="gate-intake" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                  <label htmlFor="planned-intake" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
                     Planned 24h Total (mg)
                   </label>
                   <input
-                    id="gate-intake"
+                    id="planned-intake"
                     type="number"
                     min={0}
-                    max={800}
-                    step={25}
-                    value={gateIntake}
-                    onChange={(e) => setGateIntake(parseInt(e.target.value || '0', 10))}
+                    max={600}
+                    step={20}
+                    value={plannedIntakeMg}
+                    onChange={(e) => setPlannedIntakeMg(parseInt(e.target.value || '0', 10))}
                     className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
                   />
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="gate-condition" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
-                  Clinical / Medication Screening
-                </label>
-                <select
-                  id="gate-condition"
-                  value={gateCondition}
-                  onChange={(e) =>
-                    setGateCondition(e.target.value as 'none' | 'pregnant' | 'fluvoxamine' | 'liver')
-                  }
-                  className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2.5 font-['Manrope'] text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] cursor-pointer"
-                >
-                  <option value="none">None — Healthy Adult</option>
-                  <option value="pregnant">Pregnancy or Breastfeeding (EFSA/WHO 200 mg/day cap)</option>
-                  <option value="fluvoxamine">
-                    Taking Fluvoxamine / Fluoroquinolones / Mexiletine (CYP1A2 Inhibitor)
-                  </option>
-                  <option value="liver">Chronic Hepatic Impairment / Cirrhosis</option>
-                </select>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="bedtime-target" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                    Bedtime Target
+                  </label>
+                  <select
+                    id="bedtime-target"
+                    value={bedtimeTargetMg}
+                    onChange={(e) => setBedtimeTargetMg(parseInt(e.target.value, 10) as 35 | 50)}
+                    className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] cursor-pointer"
+                  >
+                    <option value={50}>Standard (≤50 mg)</option>
+                    <option value={35}>Slower Pace (≤35 mg)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="hours-before-bed" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                    Hours Before Bed
+                  </label>
+                  <input
+                    id="hours-before-bed"
+                    type="number"
+                    min={1}
+                    max={16}
+                    step={1}
+                    value={hoursBeforeBed}
+                    onChange={(e) => setHoursBeforeBed(parseInt(e.target.value || '8', 10))}
+                    className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
+                  />
+                </div>
               </div>
             </div>
 
             <div
               className={`p-4 rounded-xl border text-xs leading-relaxed space-y-1.5 ${
-                safetyGateEvaluation.tone === 'stop'
+                guardrailEvaluation.tone === 'stop'
                   ? 'bg-rose-950/40 border-rose-500/50 text-rose-200'
-                  : safetyGateEvaluation.tone === 'caution'
+                  : guardrailEvaluation.tone === 'caution'
                   ? 'bg-amber-950/40 border-amber-500/50 text-amber-200'
-                  : 'bg-[#00f0ff]/10 border-[#00f0ff]/40 text-[#e5e1e4]'
+                  : 'bg-emerald-500/10 border-emerald-400/40 text-[#e5e1e4]'
               }`}
             >
-              <div className="font-['JetBrains_Mono'] font-bold">{safetyGateEvaluation.heading}</div>
-              <p className="font-['Manrope'] opacity-90">{safetyGateEvaluation.detail}</p>
+              <div className="font-['JetBrains_Mono'] font-bold">{guardrailEvaluation.heading}</div>
+              <p className="font-['Manrope'] opacity-90">{guardrailEvaluation.detail}</p>
+            </div>
+
+            <div className="p-3.5 rounded-lg bg-[#0e0e10] border border-[#282a36] text-[11px] font-['Manrope'] text-[#8d90a5] leading-relaxed">
+              <strong className="text-[#00f0ff]">Strict Privacy Wall Verified:</strong> Raw Android Health Connect records stay strictly in local Room + DataStore storage (with Leave-No-Trace backup exclusion) and are never exposed to <code className="font-['JetBrains_Mono'] text-[#ffb59e]">CaffeineAdvisoryAiService</code>.
             </div>
           </div>
 
-          {/* 2026 Regulatory, Privacy & App Store Compliance Matrix */}
+          {/* Privacy & Compliance Matrix */}
           <div className="lg:col-span-7 p-6 rounded-xl bg-[#121318] border border-[#282a36] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  2026 Regulatory, Privacy &amp; Platform Compliance Matrix
+                  Privacy, Platform &amp; Wellness Compliance Matrix
                 </h2>
                 <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-0.5">
-                  Mandatory engineering and disclosure controls across FDA, EU, FTC, Apple App Store, and Google Play.
+                  Active V1 Android &amp; Wear OS engineering controls alongside planned cross-platform governance.
                 </p>
               </div>
 
               <div className="inline-flex rounded-lg bg-[#1c1b1d] p-1 border border-[#282a36] overflow-x-auto shrink-0">
                 {[
                   { id: 'all', label: 'All (6)' },
-                  { id: 'device', label: 'FDA / EU' },
-                  { id: 'stores', label: 'App Stores' },
-                  { id: 'privacy', label: 'Privacy' },
+                  { id: 'live', label: 'Live in V1 (4)' },
+                  { id: 'roadmap', label: 'Roadmap (2)' },
                 ].map((f) => (
                   <button
                     key={f.id}
                     type="button"
-                    onClick={() => setComplianceFilter(f.id as 'all' | 'device' | 'stores' | 'privacy')}
+                    onClick={() => setComplianceFilter(f.id as 'all' | 'live' | 'roadmap')}
                     className={`px-2.5 py-1 rounded font-['JetBrains_Mono'] text-[11px] whitespace-nowrap cursor-pointer transition-colors ${
                       complianceFilter === f.id
                         ? 'bg-[#ff5a1f] text-[#0e0e10] font-bold'
@@ -2075,10 +2217,28 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
 
             <div className="space-y-3">
               {filteredCompliance.map((item) => (
-                <div key={item.regime} className="p-4 rounded-xl bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
-                  <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">{item.regime}</div>
+                <div
+                  key={item.regime}
+                  className={`p-4 rounded-xl border space-y-1.5 ${
+                    item.status === 'LIVE IN V1'
+                      ? 'bg-[#1c1b1d] border-[#282a36]'
+                      : 'bg-[#16171d]/75 border-dashed border-[#383a4a]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">{item.regime}</div>
+                    <span
+                      className={`px-2 py-0.5 rounded-full border font-['JetBrains_Mono'] text-[9px] font-bold uppercase ${
+                        item.status === 'LIVE IN V1'
+                          ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                          : 'bg-amber-500/10 border-amber-400/30 text-[#ffb77f]'
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
                   <p className="font-['Manrope'] text-xs text-[#8d90a5] leading-relaxed">
-                    <strong className="text-[#ffb77f]">2026 Trigger: </strong>
+                    <strong className="text-[#ffb77f]">Requirement: </strong>
                     {item.trigger}
                   </p>
                   <p className="font-['Manrope'] text-xs text-[#e4beb3]/90 leading-relaxed">
@@ -2092,10 +2252,10 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
         </div>
       )}
 
-      {/* Quiet General Wellness Scope Note + Optional Action Bar */}
+      {/* Non-Medical Personal Wellness Disclaimer + Action Bar */}
       <div className="p-5 rounded-xl bg-[#121318] border border-[#282a36] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <p className="font-['Manrope'] text-xs text-[#8d90a5] leading-relaxed max-w-3xl">
-          <strong className="text-[#e5e1e4]">General Wellness Scope:</strong> Hummingbird Fuel is designed strictly for daytime energy management, workout readiness, and sleep wellness. It is not a medical device and does not diagnose, treat, cure, or prevent any disease.
+          <strong className="text-[#e5e1e4]">Personal Wellness Estimator — Non-Medical Disclaimer:</strong> GoSwift / Hummingbird Fuel (<code className="font-['JetBrains_Mono'] text-[#ffb59e]">com.zoewave.probase.goswift</code>) is an offline-first personal wellness tool designed for daytime energy awareness, hydration tracking, and evening wind-down. All estimated caffeine remaining curves and cutoffs are personal wellness estimates—not medical advice—and the app is not a medical device.
         </p>
 
         <div className="flex items-center gap-2.5 shrink-0">

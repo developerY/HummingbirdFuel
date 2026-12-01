@@ -105,7 +105,7 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
             </span>
           </h1>
           <p className="font-['Manrope'] text-base md:text-lg text-[#e4beb3]/80 leading-relaxed">
-            Orally ingested caffeine is already ~99% bioavailable with negligible hepatic first-pass loss—so the real failure of conventional coffee and energy drinks is dose volatility and late-day carryover. Hummingbird Fuel pairs exact 10 mg metered fractionation with sleep-constrained pharmacokinetic modeling to sustain daytime alertness while keeping bedtime load &le;50 mg (&le;35 mg for slow metabolizers).
+            Orally ingested caffeine already has high oral availability—so the real challenge with conventional coffee and energy drinks is dose volatility and late-day carryover. Hummingbird Fuel pairs exact 10 mg metered fractionation with an offline-first personal wellness estimator to help keep estimated caffeine remaining &le;50 mg (&le;35 mg for slower clearance profiles) by target bedtime.
           </p>
         </div>
 
@@ -114,10 +114,10 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <div className="font-['JetBrains_Mono'] text-xs text-[#ffb59e] mb-1">
-                Compartmental Pharmacokinetics (Slow CYP1A2 · t½ = 7.5 h)
+                Estimated Clearance Curve Illustration (Slower Clearance Pace · t½ = 7.5 h)
               </div>
               <h2 className="font-['Space_Grotesk'] text-2xl md:text-3xl font-bold text-[#e5e1e4]">
-                Active Caffeine Body Load vs. Elapsed Time
+                Estimated Caffeine Remaining vs. Elapsed Time
               </h2>
             </div>
 
@@ -159,9 +159,9 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
           {/* Interactive Chart Graphic */}
           <div className="relative w-full h-72 bg-[#0e0e10] rounded-xl border border-[#282a36] p-4 flex flex-col justify-between overflow-hidden">
             <div className="relative z-10 flex flex-wrap justify-between gap-2 text-[11px] font-['JetBrains_Mono'] text-[#8d90a5]">
-              <span>180 mg Jitter Ceiling (~3.8 mg/L)</span>
-              <span>Optimal Alertness Plateau</span>
-              <span>23:00 Bedtime Clearance Target (&le;50 / &le;35 mg)</span>
+              <span>180 mg Comfort Ceiling</span>
+              <span>Steady Focus Plateau</span>
+              <span>23:00 Bedtime Estimate Target (&le;50 / &le;35 mg)</span>
             </div>
 
             {/* Curve Renderings */}
@@ -266,13 +266,13 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
 
               <div className="space-y-3 font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed mb-6">
                 <p>
-                  1. <strong>Honest 2025 Spray Pharmacokinetics (McCarthy et al., Feb 2025):</strong> Crossover serum sampling (n = 14, 60 mg) showed commercial oral sprays match swallowed beverages in blood Tmax (~90 min, kₐ = 2.06 /h, F &approx; 0.99) because liquid mist is swallowed rapidly.
+                  1. <strong>Honest 2025 Spray Kinetics (McCarthy et al., Feb 2025):</strong> A randomized crossover study (n = 14, 60 mg) showed commercial oral caffeine sprays follow a similar time-to-peak (~90 min, kₐ = 2.06 /h, F &approx; 0.99) as swallowed beverages because liquid mist is swallowed rapidly.
                 </p>
                 <p>
                   2. <strong>Exact 10 mg Dose Determinism:</strong> Eliminates retail coffee’s 8–9&times; caffeine variance across shops and brew methods, delivering zero liquid bloat, zero sugar, and precision micro-titration (Wyatt et al., 2004).
                 </p>
                 <p>
-                  3. <strong>Buccal Gum Option for ~10-Min Onset:</strong> When rapid onset is required, caffeinated gum chewed &ge;5 minutes (kₐ = 3.21 /h) releases ~85% of dose in 5 minutes (96% by 10 min) with biphasic peaks near ~10 and ~45 minutes.
+                  3. <strong>Buccal Gum Option for ~10-Min Onset:</strong> When faster onset is desired, caffeinated gum chewed &ge;5 minutes (kₐ = 3.21 /h) releases ~85% of dose in 5 minutes (96% by 10 min) with early and secondary peaks near ~10 and ~45 minutes.
                 </p>
               </div>
 
@@ -300,13 +300,13 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
 
               <div className="space-y-3 font-['Manrope'] text-sm text-[#8d90a5] leading-relaxed mb-6">
                 <p>
-                  1. <strong>8–9&times; Retail Dose Volatility:</strong> Café espresso, drip, and cold brew vary dramatically in actual milligram load, routinely pushing plasma concentration above 180 mg active load into sympathetic tremor and anxiety bands.
+                  1. <strong>8–9&times; Retail Dose Volatility:</strong> Café espresso, drip, and cold brew vary dramatically in actual milligram load, routinely pushing estimated caffeine remaining above 180 mg into uncomfortable jittery territory.
                 </p>
                 <p>
-                  2. <strong>Circadian Melatonin Phase Delay (Burke et al., 2015):</strong> A ~200 mg double-espresso dose 3 hours before bed shifts endogenous melatonin ~40 minutes later—nearly half the shift caused by 3 hours of 3,000 lux bright evening light.
+                  2. <strong>Circadian Timing Shift (Burke et al., 2015):</strong> A ~200 mg double-espresso dose 3 hours before bed shifted evening melatonin timing ~40 minutes later in published circadian research.
                 </p>
                 <p>
-                  3. <strong>Slow-Metabolizer Bedtime Trap:</strong> On 200 mg at 08:00 plus 150 mg at 15:00, a slow CYP1A2 metabolizer (t½ = 7.5 h) carries 127.3 mg into bed at 23:00—more than a fresh cup of coffee still antagonizing adenosine receptors.
+                  3. <strong>Slower-Clearance Bedtime Trap:</strong> On 200 mg at 08:00 plus 150 mg at 15:00, a slower clearance pace (t½ = 7.5 h) leaves an estimated 127.3 mg remaining at 23:00—more than a fresh cup of coffee still active at bedtime.
                 </p>
               </div>
 
@@ -474,15 +474,20 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
               <div className="text-xs font-['JetBrains_Mono'] text-[#8d90a5]">Microdose Bedtime Reduction</div>
               <div className="font-['JetBrains_Mono'] tabular-nums text-3xl font-bold text-[#00f0ff] mt-2">-56%</div>
               <div className="font-['Manrope'] text-xs text-[#e4beb3]/80 mt-1">
-                Slow CYP1A2: 5&times;35 mg cuts 23:00 load from 127.3 mg to 55.8 mg (88.2% optimal)
+                Slower clearance (7.5 h): 5&times;35 mg cuts 23:00 estimate from 127.3 mg to 55.8 mg
               </div>
             </div>
 
             <div className="p-5 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-              <div className="text-xs font-['JetBrains_Mono'] text-[#8d90a5]">2D Bayesian t½ Precision</div>
-              <div className="font-['JetBrains_Mono'] tabular-nums text-3xl font-bold text-[#ffb59e] mt-2">&plusmn;0.59 h</div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-['JetBrains_Mono'] text-[#8d90a5]">Adaptive Clearance (Roadmap)</span>
+                <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[9px] text-[#ffb77f]">
+                  ROADMAP
+                </span>
+              </div>
+              <div className="font-['JetBrains_Mono'] tabular-nums text-3xl font-bold text-[#ffb59e] mt-2">14–28d</div>
               <div className="font-['Manrope'] text-xs text-[#e4beb3]/80 mt-1">
-                Student-t (&nu;=3) filter converges 5.0h &rarr; 6.50h by Day 3 vs &plusmn;0.96h HRV-only
+                Planned Student-t personalization learning individual estimated clearance rates over 14–28 nights
               </div>
             </div>
           </div>
@@ -534,19 +539,19 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
           </ul>
         </div>
 
-        {/* Cross-Link Banner to Cyber-Physical Architecture Page */}
+        {/* Cross-Link Banner to 3-Pillar Architecture Explorer Page */}
         {onNavigateToCyberPhysical && (
-          <div className="mb-14 p-6 sm:p-8 rounded-2xl bg-[#14151c] border border-[#ff5a1f]/30 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mb-10 p-6 sm:p-8 rounded-2xl bg-[#14151c] border border-[#ff5a1f]/30 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-[#ff5a1f]/15 border border-[#ff5a1f]/30 flex items-center justify-center text-[#ff5a1f] shrink-0">
                 <span className="material-symbols-outlined text-[28px]">memory</span>
               </div>
               <div>
                 <h4 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  Run the Live Bateman PK/PD &amp; Borbély–UMP Bio-Simulator
+                  Explore Live V1 Android + Wear OS &amp; Roadmap Architecture
                 </h4>
                 <p className="font-['Manrope'] text-xs text-[#e4beb3]/80">
-                  Test metabolic phenotypes, 2D Bayesian half-life convergence, December 2026 wearable telemetry pipelines, Rust/UniFFI + 3-tier AI architecture, and 2026 safety gates.
+                  Inspect our live offline-first Kotlin engine, Android Health Connect local sync, privacy-walled AI advisory, plus interactive Roadmap previews of our Rust simulator and multi-wearable expansion.
                 </p>
               </div>
             </div>
@@ -555,10 +560,15 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
               onClick={onNavigateToCyberPhysical}
               className="px-5 py-2.5 rounded-lg bg-[#201f21] border border-[#ff5a1f]/40 hover:bg-[#ff5a1f] text-[#ffb59e] hover:text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs transition-all cursor-pointer whitespace-nowrap"
             >
-              Open Bio-Control Explorer &rarr;
+              Open Architecture Explorer &rarr;
             </button>
           </div>
         )}
+
+        {/* Non-Medical Personal Wellness Disclaimer */}
+        <div className="mb-14 p-4 rounded-xl bg-[#121318] border border-[#282a36] text-xs font-['Manrope'] text-[#8d90a5] leading-relaxed">
+          <strong className="text-[#e5e1e4]">Personal Wellness Disclaimer:</strong> Published research citations provide general scientific context for caffeine timing and sleep wellness. GoSwift / Hummingbird Fuel is an offline-first personal wellness estimator—not a medical device—and does not diagnose, treat, cure, or prevent any disease or sleep disorder.
+        </div>
 
         {/* CTA Conversion Box */}
         <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-[#121318] to-[#1a1c24] border border-[#ff5a1f]/30 flex flex-col md:flex-row items-center justify-between gap-6">

@@ -59,25 +59,25 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                 <div className="h-full bg-gradient-to-r from-[#ff5a1f] to-[#00f0ff] w-3/4 rounded-full" />
               </div>
               <div className="text-[11px] font-['Manrope'] text-[#e4beb3]/80">
-                Consistent morning sublingual uptake has maintained steady daytime adenosine clearance without adrenal fatigue.
+                Consistent front-loaded 10 mg microdoses kept estimated caffeine remaining below your bedtime cutoff all week.
               </div>
             </div>
 
             {/* Wearable Biometric Telemetry */}
             <div>
               <div className="text-xs font-['JetBrains_Mono'] text-[#e5e1e4] font-bold uppercase tracking-wider mb-3">
-                Biometric Wearable Telemetry
+                Health Connect Local Summary (V1)
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-lg bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="text-[10px] font-['JetBrains_Mono'] text-[#8d90a5]">Oura Deep Sleep</div>
-                  <div className="font-['Space_Grotesk'] text-lg font-bold text-[#00f0ff] mt-0.5">+38 min</div>
-                  <div className="text-[10px] text-[#8d90a5] mt-1">Delta cycle length</div>
+                  <div className="text-[10px] font-['JetBrains_Mono'] text-[#8d90a5]">Health Connect Sleep</div>
+                  <div className="font-['Space_Grotesk'] text-lg font-bold text-[#00f0ff] mt-0.5">7h 42m</div>
+                  <div className="text-[10px] text-[#8d90a5] mt-1">30-day local sync</div>
                 </div>
                 <div className="p-3.5 rounded-lg bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="text-[10px] font-['JetBrains_Mono'] text-[#8d90a5]">HRV Recovery</div>
-                  <div className="font-['Space_Grotesk'] text-lg font-bold text-[#ffb59e] mt-0.5">+14%</div>
-                  <div className="text-[10px] text-[#8d90a5] mt-1">Parasympathetic tone</div>
+                  <div className="text-[10px] font-['JetBrains_Mono'] text-[#8d90a5]">Est. Bedtime Level</div>
+                  <div className="font-['Space_Grotesk'] text-lg font-bold text-[#ffb59e] mt-0.5">32 mg</div>
+                  <div className="text-[10px] text-[#8d90a5] mt-1">Under 50 mg target</div>
                 </div>
               </div>
             </div>

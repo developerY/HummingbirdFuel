@@ -65,7 +65,7 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-[#ff5a1f] text-[22px]">air</span>
             <span className="font-['Space_Grotesk'] text-base font-bold text-[#e5e1e4]">
-              Sublingual Aerosol Simulator
+              10 mg Metered Mist Simulator
             </span>
           </div>
           <button
@@ -151,7 +151,7 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
         {/* Telemetry Meter */}
         <div className="space-y-3 mb-6">
           <div className="flex justify-between items-center text-xs font-['JetBrains_Mono']">
-            <span className="text-[#8d90a5]">Oral Mucosal Bio-Uptake</span>
+            <span className="text-[#8d90a5]">Metered Dispersion Consistency</span>
             <span className={`font-bold ${activeFormula === 'AM' ? 'text-[#ff5a1f]' : 'text-[#00f0ff]'}`}>
               {absorptionMeter.toFixed(1)}%
             </span>

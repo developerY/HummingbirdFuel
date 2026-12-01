@@ -35,14 +35,12 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
 
     const bedtimeMg = calcLoadAt(23.0);
     const peakMg = Math.max(...[9.0, 10.5, 12.0, 13.25].map(calcLoadAt));
-    const plasmaPeak = peakMg / 46.9;
 
     return {
       mgPerDose,
       totalDailyMg,
       bedtimeMg,
       peakMg,
-      plasmaPeak,
       withinBedCap: bedtimeMg <= bedCeiling,
       withinJitterCap: peakMg <= 180,
       cutoffLabel: phenotype === 'slow' ? '12:30 PM (10.5h Pre-Bed)' : phenotype === 'avg' ? '02:00 PM (9h Pre-Bed)' : '03:30 PM (7.5h Pre-Bed)',
@@ -136,7 +134,7 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
               </h2>
               <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 mt-1">
                 {mode === 'AM'
-                  ? 'Simulate 4 front-loaded microdoses (08:00–12:30) against your CYP1A2 half-life, 180 mg jitter ceiling, and 23:00 bedtime cap.'
+                  ? 'Estimate 4 front-loaded microdoses (08:00–12:30) against your selected clearance pace, 180 mg comfort ceiling, and 23:00 bedtime cutoff.'
                   : 'Configure your evening non-melatonin L-Theanine and chelated magnesium wellness routine.'}
               </p>
             </div>
@@ -145,9 +143,9 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
               {mode === 'AM' && (
                 <div className="inline-flex rounded-lg bg-[#1c1b1d] p-0.5 border border-[#282a36] text-[11px] font-['JetBrains_Mono']">
                   {[
-                    { id: 'fast', label: 'Fast 3.0h' },
-                    { id: 'avg', label: 'Avg 5.0h' },
-                    { id: 'slow', label: 'Slow 7.5h' },
+                    { id: 'fast', label: 'Faster 3.0h' },
+                    { id: 'avg', label: 'Standard 5.0h' },
+                    { id: 'slow', label: 'Slower 7.5h' },
                   ].map((p) => (
                     <button
                       key={p.id}
@@ -238,18 +236,18 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
               {mode === 'AM' ? (
                 <>
                   <div className="flex justify-between items-center text-sm font-['Manrope']">
-                    <span className="text-[#e4beb3]/80">Peak Active Load (Cap &le;180 mg):</span>
+                    <span className="text-[#e4beb3]/80">Peak Estimated Remaining (&le;180 mg):</span>
                     <span
                       className={`font-['JetBrains_Mono'] tabular-nums text-sm font-bold ${
                         amTelemetry.withinJitterCap ? 'text-[#e5e1e4]' : 'text-rose-400'
                       }`}
                     >
-                      {amTelemetry.peakMg.toFixed(1)} mg ({amTelemetry.plasmaPeak.toFixed(2)} mg/L)
+                      {amTelemetry.peakMg.toFixed(1)} mg
                     </span>
                   </div>
 
                   <div className="flex justify-between items-center text-sm font-['Manrope']">
-                    <span className="text-[#e4beb3]/80">23:00 Bedtime Residual (&le;{bedCeiling} mg):</span>
+                    <span className="text-[#e4beb3]/80">Est. Remaining at 23:00 (&le;{bedCeiling} mg):</span>
                     <span
                       className={`font-['JetBrains_Mono'] tabular-nums text-sm font-bold ${
                         amTelemetry.withinBedCap ? 'text-[#00f0ff]' : 'text-[#ffb77f]'
@@ -260,7 +258,7 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
                   </div>
 
                   <div className="flex justify-between items-center text-sm font-['Manrope']">
-                    <span className="text-[#e4beb3]/80">FDA/EFSA Rolling 24h Cap:</span>
+                    <span className="text-[#e4beb3]/80">Configurable Daily Ceiling:</span>
                     <span className="font-['JetBrains_Mono'] tabular-nums text-sm text-[#ffb95a] font-bold">
                       {amTelemetry.totalDailyMg} / 400 mg
                     </span>
@@ -283,7 +281,7 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
                   </div>
 
                   <div className="flex justify-between items-center text-sm font-['Manrope']">
-                    <span className="text-[#e4beb3]/80">Hormonal Profile:</span>
+                    <span className="text-[#e4beb3]/80">Formula Profile:</span>
                     <span className="font-['JetBrains_Mono'] text-sm text-[#ffb95a] font-bold">
                       {pmMetrics.melatonin}
                     </span>
@@ -292,6 +290,10 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
               )}
             </div>
           </div>
+
+          <p className="mt-6 pt-4 border-t border-[#282a36]/70 font-['Manrope'] text-[11px] text-[#8d90a5]">
+            Personal wellness estimate only—values reflect an idealized estimated clearance curve and are not medical advice.
+          </p>
         </div>
       </div>
     </section>

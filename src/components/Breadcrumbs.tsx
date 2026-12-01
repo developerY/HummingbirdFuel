@@ -20,7 +20,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   const screenLabels: Record<string, string> = {
     store: 'Store',
     science: 'Science · Precision Microdosing',
-    cyberphysical: 'Closed-Loop Bio-Control Architecture',
+    cyberphysical: '3-Pillar Architecture (V1 Live & Roadmap)',
     fuel: 'Science · Precision Microdosing',
     contact: 'Contact & Lab Inquiry',
   };
@@ -36,12 +36,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   };
 
   const subtabLabels: Record<string, string> = {
-    overview: '01. Scientific Foundations',
-    algorithm: '02. Bateman PK/PD & UMP Bio-Simulator',
-    ingestion: '03. Wearables, PSG Blind Spot & Bayesian AI',
-    delivery: '04. Rust Stack, Hybrid AI & Spray Spec',
-    clinical: '03. Wearables & Bayesian AI',
-    regulatory: '05. 2026 Compliance & Safety Gates',
+    overview: '01. Foundations & V1 Status',
+    algorithm: '02. PK/PD Simulator (Roadmap Preview)',
+    ingestion: '03. Wearable Matrix & Adaptive AI',
+    delivery: '04. V1 Stack, Privacy-Walled AI & Roadmap',
+    clinical: '03. Wearable Matrix & Adaptive AI',
+    regulatory: '05. Privacy Wall, Guardrails & Compliance',
   };
 
   const handleCopyCurrentLink = () => {

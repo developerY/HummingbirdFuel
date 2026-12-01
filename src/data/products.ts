@@ -212,7 +212,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'test-1',
     rating: 5,
-    quote: '"I replaced my four daily espresso shots with two sprays of AM Fuel. Zero heart palpitations, no sour stomach, and my Oura ring deep sleep increased by 38 minutes within the first week."',
+    quote: '"I replaced my four daily espresso shots with two metered sprays of AM Fuel. Zero jitters, no sour stomach, and my wearable sleep tracking showed noticeably deeper rest within the first week."',
     author: 'Dr. Kieran Vance',
     title: 'Longevity Researcher & Triathlete',
     initials: 'DR',

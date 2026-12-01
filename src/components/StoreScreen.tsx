@@ -1006,7 +1006,7 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
                 KINETIC PHARMACOKINETICS
               </span>
               <span className="font-['JetBrains_Mono'] text-xs text-[#ff5a1f] font-semibold">
-                BLOODSTREAM UPTAKE
+                ESTIMATED CLEARANCE CURVE
               </span>
             </div>
 

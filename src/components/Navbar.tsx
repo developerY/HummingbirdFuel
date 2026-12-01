@@ -338,7 +338,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <div className="p-3 rounded-xl bg-[#1a1b22] border border-[#ff5a1f]/30">
                       <div className="flex items-center justify-between mb-2">
                         <span className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4]">
-                          Subpage 01: Closed-Loop Bio-Control &amp; Technical Stack
+                          Subpage 01: 3-Pillar Architecture (V1 Live &amp; Roadmap)
                         </span>
                         <button
                           onClick={(e) => handleCopyLink(e, { screen: 'cyberphysical', subtab: 'overview' })}
@@ -356,7 +356,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">grid_view</span>
-                          <span className="truncate">Scientific Foundations</span>
+                          <span className="truncate">Foundations &amp; V1 Status</span>
                         </button>
 
                         <button
@@ -364,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">query_stats</span>
-                          <span className="truncate">PK/PD Bio-Simulator</span>
+                          <span className="truncate">PK/PD Simulator (Preview)</span>
                         </button>
 
                         <button
@@ -372,7 +372,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">sensors</span>
-                          <span className="truncate">Wearables &amp; Bayesian AI</span>
+                          <span className="truncate">Wearable Matrix &amp; AI</span>
                         </button>
 
                         <button
@@ -380,7 +380,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           className="p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">memory</span>
-                          <span className="truncate">Rust Stack, AI &amp; Spray</span>
+                          <span className="truncate">V1 Stack, AI &amp; Roadmap</span>
                         </button>
 
                         <button
@@ -388,7 +388,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           className="col-span-2 p-1.5 rounded-lg bg-[#21222b] hover:bg-[#ff5a1f]/20 hover:text-[#ffb59e] text-[#8d90a5] text-left transition-all cursor-pointer flex items-center gap-1.5"
                         >
                           <span className="material-symbols-outlined text-[14px] text-[#ff5a1f]">gavel</span>
-                          <span className="truncate">2026 Compliance Matrix &amp; Rust Safety Gate Tester</span>
+                          <span className="truncate">Privacy Wall, Wellness Guardrails &amp; Compliance</span>
                         </button>
                       </div>
                     </div>
@@ -552,37 +552,37 @@ export const Navbar: React.FC<NavbarProps> = ({
             {mobileScienceExpanded && (
               <div className="mt-3 pl-2 space-y-2 border-l border-[#ff5a1f]/40 font-['Manrope'] text-xs">
                 <div className="text-[10px] font-['JetBrains_Mono'] text-[#ffb59e] uppercase tracking-wider font-bold">
-                  Subpage 01 · Closed-Loop Bio-Control
+                  Subpage 01 · 3-Pillar Architecture (V1 &amp; Roadmap)
                 </div>
                 <button
                   onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'overview' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  · Scientific Foundations &amp; Evidence
+                  · Foundations &amp; V1 Live Status
                 </button>
                 <button
                   onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'algorithm' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  · Bateman PK/PD &amp; UMP Bio-Simulator
+                  · PK/PD Simulator (Roadmap Preview)
                 </button>
                 <button
                   onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'ingestion' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  · Wearables, PSG Blind Spot &amp; Bayesian AI
+                  · Wearable Matrix &amp; Adaptive AI
                 </button>
                 <button
                   onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'delivery' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  · Rust Stack, 3-Tier AI &amp; Spray Engineering
+                  · V1 Stack, Privacy-Walled AI &amp; Roadmap
                 </button>
                 <button
                   onClick={() => handleNavigate({ screen: 'cyberphysical', subtab: 'regulatory' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  · 2026 Compliance Matrix &amp; Safety Gates
+                  · Privacy Wall, Wellness Guardrails &amp; Compliance
                 </button>
 
                 <div className="pt-2 text-[10px] font-['JetBrains_Mono'] text-[#00f0ff] uppercase tracking-wider font-bold">

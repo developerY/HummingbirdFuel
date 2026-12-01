@@ -10,7 +10,7 @@ export interface RouteState {
 export interface NavDestination {
   id: string;
   title: string;
-  category: 'Pages' | 'Cyber-Physical Modules' | 'Store Categories' | 'Interactive Tools';
+  category: 'Pages' | 'Architecture Modules' | 'Store Categories' | 'Interactive Tools';
   description: string;
   icon: string;
   route: RouteState;
@@ -176,12 +176,12 @@ export const NAV_DESTINATIONS: NavDestination[] = [
   },
   {
     id: 'page-cyberphysical',
-    title: 'Closed-Loop Bio-Control & Technical Architecture',
+    title: '3-Pillar Architecture (Live V1 & Roadmap)',
     category: 'Pages',
-    description: 'Live Bateman PK/PD + Borbély–UMP bio-simulator, 2D Bayesian filter, Rust/UniFFI + 3-tier AI stack, and 2026 safety gates',
+    description: 'Live offline-first Android & Wear OS Kotlin engine, Health Connect 30-day local sync, privacy-walled AI, and v2/v3 roadmap previews',
     icon: 'memory',
     route: { screen: 'cyberphysical', subtab: 'overview' },
-    keywords: ['cyber-physical', 'pk/pd', 'bateman', 'ump', 'borbely', 'simulator', 'bayesian', 'rust', 'uniffi', 'fda']
+    keywords: ['architecture', 'android', 'wear os', 'health connect', 'kotlin', 'roadmap', 'simulator', 'ai', 'privacy']
   },
   {
     id: 'page-store',
@@ -205,53 +205,53 @@ export const NAV_DESTINATIONS: NavDestination[] = [
   // Scientific & Technical Sub-Modules
   {
     id: 'cp-overview',
-    title: 'Bio-Control > 01. Scientific Foundations & Evidence Calibration',
-    category: 'Cyber-Physical Modules',
-    description: 'McCarthy 2025 spray PK calibration, Antonio 2024 delay myth debunk, ISSN sport trade-off, and sub-10s logging UX',
+    title: 'Architecture > 01. Foundations & V1 Live Status',
+    category: 'Architecture Modules',
+    description: 'Live V1 Android & Wear OS capabilities, McCarthy 2025 spray calibration, Antonio 2024 timing findings, and non-medical wellness guardrails',
     icon: 'grid_view',
     route: { screen: 'cyberphysical', subtab: 'overview' },
-    keywords: ['foundations', 'mccarthy', 'antonio', 'issn', 'guardrails', 'logging', 'overview'],
-    badge: 'Foundations'
+    keywords: ['foundations', 'v1', 'android', 'wear os', 'mccarthy', 'antonio', 'guardrails', 'overview'],
+    badge: 'Live V1 + Foundations'
   },
   {
     id: 'cp-simulator',
-    title: 'Bio-Control > 02. Live Bateman PK/PD & Borbély–UMP Simulator',
-    category: 'Cyber-Physical Modules',
-    description: 'Interactive 20h active caffeine & alertness simulator across CYP1A2 phenotypes, sleep debt, spray & buccal gum',
+    title: 'Architecture > 02. PK/PD Bio-Simulator (Roadmap Preview)',
+    category: 'Architecture Modules',
+    description: 'Interactive estimated caffeine remaining & clearance curve simulator previewing planned v2 Bateman + Borbély–UMP modeling',
     icon: 'query_stats',
     route: { screen: 'cyberphysical', subtab: 'algorithm' },
-    keywords: ['bateman', 'simulator', 'pk/pd', 'pharmacokinetics', 'cyp1a2', 'alertness', 'borbely', 'ump', 'curve'],
-    badge: 'Live Simulator'
+    keywords: ['bateman', 'simulator', 'pk/pd', 'clearance', 'alertness', 'borbely', 'ump', 'curve', 'roadmap'],
+    badge: 'Roadmap Preview'
   },
   {
     id: 'cp-sensors',
-    title: 'Bio-Control > 03. Wearables, PSG Blind Spot & 2D Bayesian AI',
-    category: 'Cyber-Physical Modules',
-    description: '28-day Student-t (ν=3) half-life filter, Gardiner 2025 PSG blind spot, SDNN/RMSSD isolation, and Dec 2026 wearable matrix',
+    title: 'Architecture > 03. Wearable Matrix (V1 Live & Roadmap) & Adaptive AI',
+    category: 'Architecture Modules',
+    description: 'Live V1 Android Health Connect & Wear OS sync plus Roadmap expansion to HealthKit, Oura, WHOOP, Garmin, and 14–28 night adaptive modeling',
     icon: 'sensors',
     route: { screen: 'cyberphysical', subtab: 'ingestion' },
-    keywords: ['wearables', 'bayesian', 'student-t', 'psg', 'gardiner', 'hrv', 'sdnn', 'rmssd', 'healthkit', 'oura', 'whoop', 'garmin'],
-    badge: 'Bayesian AI'
+    keywords: ['wearables', 'health connect', 'wear os', 'bayesian', 'hrv', 'rmssd', 'healthkit', 'oura', 'whoop', 'garmin'],
+    badge: 'V1 + Roadmap'
   },
   {
     id: 'cp-stack',
-    title: 'Bio-Control > 04. Rust Core, 3-Tier Hybrid AI & Spray Engineering',
-    category: 'Cyber-Physical Modules',
-    description: '4-stage closed-loop stack (Swift/Kotlin + Rust UniFFI), on-device Foundation Models / Gemini Nano, Live Activity, and 500 mg DSHEA spray spec',
+    title: 'Architecture > 04. V1 Mobile/AI Stack, Roadmap & 10 mg Spray Spec',
+    category: 'Architecture Modules',
+    description: 'Live Android/Wear OS Kotlin engine & privacy-walled CaffeineAdvisoryAiService plus Roadmap Rust core, iOS, and 500 mg DSHEA spray spec',
     icon: 'memory',
     route: { screen: 'cyberphysical', subtab: 'delivery' },
-    keywords: ['rust', 'uniffi', 'hybrid ai', 'gemini nano', 'foundation models', 'jitai', 'live activity', 'widgetkit', 'spray', 'dshea'],
+    keywords: ['kotlin', 'android', 'wear os', 'privacy wall', 'rust', 'uniffi', 'hybrid ai', 'spray', 'dshea', 'roadmap'],
     badge: 'Tech Stack'
   },
   {
     id: 'cp-regulatory',
-    title: 'Bio-Control > 05. 2026 Compliance Matrix & Rust Safety Gates',
-    category: 'Cyber-Physical Modules',
-    description: 'Interactive 4-gate pharmacological safety tester plus FDA Jan 2026, EU MDR/AI Act, FTC HBNR, Apple 5.1.3, Play API 36, and GDPR/MHMDA controls',
+    title: 'Architecture > 05. Privacy Wall, Wellness Guardrails & Compliance',
+    category: 'Architecture Modules',
+    description: 'Interactive V1 configurable ceiling & privacy-wall tester plus Google Play Health Connect, Leave-No-Trace, and non-medical wellness compliance',
     icon: 'gavel',
     route: { screen: 'cyberphysical', subtab: 'regulatory' },
-    keywords: ['fda', 'regulatory', 'compliance', 'safety gate', 'fluvoxamine', 'eu mdr', 'ftc', 'cloudkit', 'gdpr', 'mhmda'],
-    badge: 'Safety & 2026 Rules'
+    keywords: ['wellness', 'privacy', 'compliance', 'guardrails', 'health connect', 'google play', 'gdpr', 'mhmda'],
+    badge: 'Compliance & Privacy'
   },
 
   // Store Subpages & Categories

@@ -49,15 +49,15 @@ export const Footer: React.FC<FooterProps> = ({
             </button>
 
             <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 max-w-md leading-relaxed">
-              Artificial Intelligent Microdose Energy Spray — Energy All Day / Sleep All Night. High-performance biohacking, cognitive acceleration, and circadian rhythm optimization delivered at cellular speed.
+              Precision 10 mg Microdose Energy Spray paired with our offline-first Android &amp; Wear OS personal wellness estimator—designed for daytime energy awareness and restorative evening wind-down.
             </p>
 
-            <div className="flex items-center gap-2 pt-1">
-              <div className="px-3 py-1 rounded bg-[#201f21] border border-[#282a36] font-['JetBrains_Mono'] text-xs text-[#ffb59e] font-semibold">
-                99.8% BIOAVAILABILITY
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <div className="px-3 py-1 rounded bg-[#201f21] border border-emerald-400/30 font-['JetBrains_Mono'] text-[11px] text-emerald-300 font-semibold">
+                ANDROID + WEAR OS • OFFLINE-FIRST
               </div>
-              <div className="px-3 py-1 rounded bg-[#201f21] border border-[#282a36] font-['JetBrains_Mono'] text-xs text-[#00f0ff] font-semibold">
-                SUBLINGUAL MIST
+              <div className="px-3 py-1 rounded bg-[#201f21] border border-[#282a36] font-['JetBrains_Mono'] text-[11px] text-[#00f0ff] font-semibold">
+                HEALTH CONNECT • 30-DAY LOCAL SYNC
               </div>
             </div>
           </div>
@@ -81,7 +81,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onNavigate('science')}
                   className="hover:text-[#ff5a1f] transition-colors cursor-pointer text-left"
                 >
-                  Science • Sublingual Delivery
+                  Science • Precision Microdosing
                 </button>
               </li>
               <li>
@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onNavigate('cyberphysical')}
                   className="hover:text-[#ff5a1f] transition-colors cursor-pointer text-left"
                 >
-                  Cyber-Physical Systems &amp; Clinical
+                  3-Pillar Architecture &amp; Roadmap
                 </button>
               </li>
               <li>
@@ -150,10 +150,16 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
+        {/* Non-Medical Personal Wellness Disclaimer */}
+        <div className="mb-8 p-4 rounded-xl bg-[#121318] border border-[#282a36] text-xs font-['Manrope'] text-[#8d90a5] leading-relaxed">
+          <strong className="text-[#e5e1e4]">Non-Medical Wellness Disclaimer:</strong> GoSwift / Hummingbird Fuel (Android package{' '}
+          <code className="font-['JetBrains_Mono'] text-[#ffb59e]">com.zoewave.probase.goswift</code>) is an offline-first personal wellness estimator—not a medical device. All estimated caffeine remaining calculations, bedtime cutoff estimates, and advisory outputs are for personal wellness and informational purposes only and are not medical advice, diagnosis, or treatment.
+        </div>
+
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#282a36]/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-['JetBrains_Mono'] text-[#8d90a5]">
           <div>
-            © 2026 Hummingbird Fuel Inc. All rights reserved. Sublingual Microdose Delivery.
+            © 2026 Hummingbird Fuel / GoSwift. All rights reserved. Metered Microdose Delivery &amp; Offline-First Wellness Software.
           </div>
 
           <div className="flex items-center gap-6">

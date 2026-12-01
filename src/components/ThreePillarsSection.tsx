@@ -12,8 +12,9 @@ interface PillarCard {
   accentBorder: string;
   accentBg: string;
   icon: string;
-  summary: string;
-  specs: string[];
+  liveSummary: string;
+  liveSpecs: string[];
+  roadmapSpecs: string[];
   metricLabel: string;
   metricValue: string;
   ctaLabel: string;
@@ -24,62 +25,104 @@ const PILLARS: PillarCard[] = [
   {
     number: '01',
     title: 'Mobile App',
-    subtitle: 'Deterministic On-Device Bio-Control',
+    subtitle: 'Offline-First Android & Wear OS Estimator',
     accentText: 'text-[#ff5a1f]',
     accentBorder: 'hover:border-[#ff5a1f]/50',
     accentBg: 'bg-[#ff5a1f]/10 border-[#ff5a1f]/25 text-[#ff5a1f]',
     icon: 'smartphone',
-    summary:
-      'Native iOS and Android apps powered by a shared Rust pharmacokinetic core that computes your real-time Bateman caffeine curve, Borbély–UMP alertness, and exact bedtime clearance cutoff locally on your phone.',
-    specs: [
-      'Sub-10s 1-tap logging via Watch, Lock Screen, NFC & barcode',
-      'Live Activity countdowns (8h) & 32-slot WidgetKit timelines',
-      'Hard-coded 4-gate safety guardrails (400 mg cap & drug checks)',
+    liveSummary:
+      'Native Android + Wear OS apps (minSdk 34) with offline-first local Room + DataStore storage and zero cloud account required.',
+    liveSpecs: [
+      'Deterministic on-device Kotlin pharmacokinetic decay engine for real-time estimated caffeine remaining & bedtime cutoff (timezone & DST-safe)',
+      'Fast 1-tap shot & hydration logging on Android phone and Pixel Watch / Wear OS',
+      'Configurable daily ceiling and bedtime guardrails stored locally on-device',
     ],
-    metricLabel: 'LOGGING FRICTION',
-    metricValue: '< 10 SEC · OFFLINE-FIRST',
+    roadmapSpecs: [
+      'Native iOS app, Apple Watch companion, Live Activities & WidgetKit timelines',
+      'Shared Rust PK/PD core (Bateman absorption + Borbély–UMP alertness modeling)',
+      'Lock Screen, NFC tap, and barcode scanning quick-log triggers',
+    ],
+    metricLabel: 'V1 RELEASE STATUS',
+    metricValue: 'ANDROID + WEAR OS • OFFLINE-FIRST',
     ctaLabel: 'Open PK/PD Bio-Simulator',
     targetSubtab: 'algorithm',
   },
   {
     number: '02',
     title: 'Health Trackers',
-    subtitle: 'Automated Biometric Sleep & HRV Sync',
+    subtitle: 'Local-Only Biometric & Sleep Context',
     accentText: 'text-[#00f0ff]',
     accentBorder: 'hover:border-[#00f0ff]/50',
     accentBg: 'bg-[#00f0ff]/10 border-[#00f0ff]/25 text-[#00f0ff]',
     icon: 'watch',
-    summary:
-      'Connects directly to Apple Watch, Oura Ring, WHOOP, Garmin, and Android Health Connect to capture overnight sleep efficiency, sleep onset latency, and 21-day RMSSD/SDNN z-scores—catching hidden caffeine disruption you cannot feel.',
-    specs: [
-      'Apple HealthKit (iOS 27 RMSSD) & Health Connect (API 36)',
-      'Native Oura v2, WHOOP v2, Garmin & Google Health API v4',
-      'Detects Gardiner (2025) sleep perception blind spots objectively',
+    liveSummary:
+      'Direct Android Health Connect integration with local-only processing, explicit user permission controls, and Leave-No-Trace backup exclusion.',
+    liveSpecs: [
+      'Android Health Connect 30-day foreground read window for Sleep, HRV, Heart Rate, Steps, Hydration, and Nutrition',
+      'Write support for logged Hydration and Nutrition records directly on-device',
+      'Local-only processing with strict permission controls and backup exclusion',
     ],
-    metricLabel: 'ECOSYSTEM COVERAGE',
-    metricValue: '6 WEARABLE PLATFORMS',
+    roadmapSpecs: [
+      'Apple HealthKit integration for iPhone & Apple Watch',
+      'Direct Oura v2, WHOOP v2, and Garmin integrations (Expanding to 6 Wearable Platforms)',
+      'Long-horizon 21-day RMSSD/SDNN trend scoring & sleep-perception gap analysis',
+    ],
+    metricLabel: 'V1 RELEASE STATUS',
+    metricValue: 'HEALTH CONNECT • 30-DAY LOCAL SYNC',
     ctaLabel: 'Inspect Wearable Matrix',
     targetSubtab: 'ingestion',
   },
   {
     number: '03',
     title: 'AI',
-    subtitle: 'Bayesian Personalization & Hybrid Coaching',
+    subtitle: 'Privacy-Walled Advisory & Future Adaptive Modeling',
     accentText: 'text-[#ffb77f]',
     accentBorder: 'hover:border-[#ffb77f]/50',
     accentBg: 'bg-[#ffb77f]/10 border-[#ffb77f]/25 text-[#ffb77f]',
     icon: 'neurology',
-    summary:
-      'A 2D Bayesian Student-t filter continuously learns your true CYP1A2 clearance half-life (2–12 h) from wearable sleep data, paired with a 3-tier hybrid AI coach that translates numbers into concise daily guidance without ever overriding safety math.',
-    specs: [
-      'Learns personal caffeine half-life within ~14–28 nights',
-      'On-device private AI summaries + Contextual Bandit timing',
-      'Strictly isolated from deterministic Rust dosing safety gates',
+    liveSummary:
+      'Bounded, privacy-walled AI advisory layer (CaffeineAdvisoryAiService) with deterministic fallback translating daily estimates into concise wellness guidance.',
+    liveSpecs: [
+      'Bounded CaffeineAdvisoryAiService with reliable deterministic fallback',
+      'Strict Privacy Wall: architecturally isolated from raw Health Connect records',
+      'Can never override deterministic Kotlin ceiling or estimated clearance math',
     ],
-    metricLabel: 'ADAPTIVE ENGINE',
-    metricValue: 'BAYESIAN t(ν=3) + HYBRID AI',
+    roadmapSpecs: [
+      'Adaptive Bayesian (Student-t) personalization learning individual estimated clearance rates over 14–28 nights',
+      'Contextual Bandit timing recommendations tailored to daily routines',
+      'Expanded on-device local LLM summaries for offline coaching',
+    ],
+    metricLabel: 'V1 RELEASE STATUS',
+    metricValue: 'DETERMINISTIC CORE + PRIVACY-WALLED AI',
     ctaLabel: 'Explore AI Architecture',
     targetSubtab: 'delivery',
+  },
+];
+
+const ROADMAP_STAGES = [
+  {
+    version: 'V1 · LIVE NOW',
+    badgeClass: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300',
+    borderClass: 'border-emerald-400/35 bg-[#121619]',
+    title: 'Offline-First Android & Wear OS Foundation',
+    items:
+      'Android + Wear OS (minSdk 34) · Kotlin decay engine · 1-tap shot & hydration logging · Android Health Connect (30-day local sync) · Privacy-walled CaffeineAdvisoryAiService',
+  },
+  {
+    version: 'V2 · ROADMAP',
+    badgeClass: 'bg-amber-500/10 border-amber-400/35 text-[#ffb77f]',
+    borderClass: 'border-[#282a36] bg-[#131315]',
+    title: 'Cross-Platform iOS, Rust Core & Multi-Wearable Sync',
+    items:
+      'Native iOS & Apple Watch · HealthKit, Oura v2, WHOOP v2 & Garmin (6 platforms) · Shared Rust PK/PD core (Bateman + Borbély–UMP) · Lock Screen, NFC & barcode logging',
+  },
+  {
+    version: 'V3 · ROADMAP',
+    badgeClass: 'bg-slate-500/15 border-slate-500/35 text-[#8d90a5]',
+    borderClass: 'border-[#282a36] bg-[#131315]',
+    title: 'Adaptive Bayesian Personalization & Local LLMs',
+    items:
+      '14–28 night Student-t personalized estimated clearance rates · 21-day RMSSD/SDNN trend scoring · Contextual Bandit timing & expanded on-device LLM summaries',
   },
 ];
 
@@ -98,9 +141,15 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 md:mb-14">
           <div className="lg:col-span-7">
-            <span className="font-['JetBrains_Mono'] text-xs text-[#ffb59e] uppercase tracking-widest font-semibold block mb-3">
-              Category-First Closed-Loop Architecture
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[11px] font-bold text-emerald-300 uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                Live in V1: Android &amp; Wear OS
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1c1b1d] border border-[#282a36] font-['JetBrains_Mono'] text-[11px] text-[#ffb77f] uppercase tracking-wider">
+                Roadmap Transparent
+              </span>
+            </div>
             <h2 className="font-['Space_Grotesk'] text-3xl sm:text-4xl lg:text-5xl font-bold text-[#e5e1e4] tracking-tight leading-[1.08]">
               The Only System Uniting{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5a1f] via-[#ffb77f] to-[#00f0ff]">
@@ -111,10 +160,11 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({
 
           <div className="lg:col-span-5">
             <p className="font-['Manrope'] text-sm sm:text-base text-[#e4beb3]/80 leading-relaxed">
-              Ordinary caffeine products guess your dose, and standalone wearables only report sleep damage after the fact. Hummingbird Fuel is the only closed-loop system combining a{' '}
+              Built on a live offline-first{' '}
+              <strong className="text-[#e5e1e4] font-semibold">Android &amp; Wear OS</strong> foundation—with cross-platform wearables and adaptive modeling rolling out next. Uniting a{' '}
               <strong className="text-[#e5e1e4] font-semibold">Mobile App</strong>,{' '}
               <strong className="text-[#e5e1e4] font-semibold">Health Trackers</strong>, and{' '}
-              <strong className="text-[#e5e1e4] font-semibold">AI</strong> to calibrate every 10 mg microdose to your biology.
+              <strong className="text-[#e5e1e4] font-semibold">AI</strong> around exact 10 mg microdosing.
             </p>
           </div>
         </div>
@@ -126,9 +176,9 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({
               key={pillar.number}
               className={`group rounded-2xl bg-[#121318] border border-[#282a36] ${pillar.accentBorder} p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1`}
             >
-              <div>
+              <div className="space-y-5">
                 {/* Top Row: Pillar Number + Icon */}
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-12 h-12 rounded-xl border flex items-center justify-center ${pillar.accentBg}`}
@@ -151,34 +201,74 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({
                   </span>
                 </div>
 
-                <p className={`font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold mb-3 ${pillar.accentText}`}>
-                  {pillar.subtitle}
-                </p>
+                <div>
+                  <p className={`font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold mb-2 ${pillar.accentText}`}>
+                    {pillar.subtitle}
+                  </p>
+                  <p className="font-['Manrope'] text-sm text-[#e4beb3]/85 leading-relaxed">
+                    {pillar.liveSummary}
+                  </p>
+                </div>
 
-                <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed mb-5">
-                  {pillar.summary}
-                </p>
+                {/* BLOCK A: AVAILABLE NOW (LIVE IN V1) */}
+                <div className="rounded-xl bg-[#0e0e10] border border-emerald-400/30 p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-emerald-300 uppercase tracking-wider">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      LIVE IN V1
+                    </span>
+                    <span className="font-['JetBrains_Mono'] text-[10px] text-[#8d90a5] uppercase">
+                      Available Now
+                    </span>
+                  </div>
 
-                {/* Key Capabilities */}
-                <ul className="space-y-2.5 mb-6">
-                  {pillar.specs.map((spec, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#e5e1e4]/90 leading-snug"
-                    >
-                      <span className={`material-symbols-outlined text-[16px] mt-0.5 shrink-0 ${pillar.accentText}`}>
-                        check_circle
-                      </span>
-                      <span>{spec}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="space-y-2">
+                    {pillar.liveSpecs.map((spec, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs text-[#e5e1e4]/95 leading-snug"
+                      >
+                        <span className="material-symbols-outlined text-[15px] mt-0.5 shrink-0 text-emerald-400">
+                          check_circle
+                        </span>
+                        <span>{spec}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* BLOCK B: ON THE ROADMAP (PLANNED / IN DEVELOPMENT) */}
+                <div className="rounded-xl bg-[#16171d]/70 border border-dashed border-[#383a4a] p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[10px] font-bold text-[#ffb77f]/90 uppercase tracking-wider">
+                      <span className="material-symbols-outlined text-[12px]">schedule</span>
+                      ROADMAP
+                    </span>
+                    <span className="font-['JetBrains_Mono'] text-[10px] text-[#8d90a5]/80 uppercase">
+                      Planned / In Dev
+                    </span>
+                  </div>
+
+                  <ul className="space-y-2">
+                    {pillar.roadmapSpecs.map((spec, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2 text-xs text-[#8d90a5] leading-snug"
+                      >
+                        <span className="material-symbols-outlined text-[15px] mt-0.5 shrink-0 text-[#ffb77f]/70">
+                          schedule
+                        </span>
+                        <span>{spec}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               {/* Footer Telemetry + Deep Link */}
-              <div className="pt-4 border-t border-[#282a36]/80 space-y-3.5">
-                <div className="flex items-center justify-between gap-2 font-['JetBrains_Mono'] text-[11px]">
-                  <span className="text-[#8d90a5] uppercase">{pillar.metricLabel}</span>
+              <div className="pt-4 mt-5 border-t border-[#282a36]/80 space-y-3.5">
+                <div className="flex flex-col gap-0.5 font-['JetBrains_Mono'] text-[11px]">
+                  <span className="text-[#8d90a5] text-[10px] uppercase">{pillar.metricLabel}</span>
                   <span className={`font-semibold tabular-nums ${pillar.accentText}`}>
                     {pillar.metricValue}
                   </span>
@@ -198,39 +288,46 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({
           ))}
         </div>
 
-        {/* Closed-Loop Synchronization Bar */}
-        <div className="mt-8 rounded-2xl bg-[#131315] border border-[#282a36] p-5 sm:p-6">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5a1f] shadow-[0_0_10px_#ff5a1f]" />
+        {/* V1 -> V2 -> V3 Release Progression Strip */}
+        <div className="mt-8 rounded-2xl bg-[#121318] border border-[#282a36] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
               <span className="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-[#e5e1e4] font-semibold">
-                Continuous 24H Closed-Loop
+                Release Transparency · V1 Live Foundation &rarr; V2 &amp; V3 Roadmap
               </span>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 flex-1 lg:max-w-3xl">
-              <div className="flex items-center gap-2.5 rounded-xl bg-[#1c1b1d] border border-[#282a36] px-3.5 py-2.5">
-                <span className="font-['JetBrains_Mono'] text-xs font-bold text-[#ff5a1f]">01</span>
-                <span className="font-['Manrope'] text-xs text-[#e4beb3]">
-                  <strong className="text-[#e5e1e4]">Mobile App</strong> logs exact 10 mg sprays &amp; tracks live clearance
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2.5 rounded-xl bg-[#1c1b1d] border border-[#282a36] px-3.5 py-2.5">
-                <span className="font-['JetBrains_Mono'] text-xs font-bold text-[#00f0ff]">02</span>
-                <span className="font-['Manrope'] text-xs text-[#e4beb3]">
-                  <strong className="text-[#e5e1e4]">Health Trackers</strong> measure true overnight sleep &amp; HRV impact
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2.5 rounded-xl bg-[#1c1b1d] border border-[#282a36] px-3.5 py-2.5">
-                <span className="font-['JetBrains_Mono'] text-xs font-bold text-[#ffb77f]">03</span>
-                <span className="font-['Manrope'] text-xs text-[#e4beb3]">
-                  <strong className="text-[#e5e1e4]">AI</strong> recalibrates your half-life &amp; tomorrow’s cutoff window
-                </span>
-              </div>
-            </div>
+            <span className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">
+              Android Package: com.zoewave.probase.goswift
+            </span>
           </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+            {ROADMAP_STAGES.map((stage) => (
+              <div key={stage.version} className={`rounded-xl border p-4 space-y-2 ${stage.borderClass}`}>
+                <span
+                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full border font-['JetBrains_Mono'] text-[10px] font-bold uppercase tracking-wider ${stage.badgeClass}`}
+                >
+                  {stage.version}
+                </span>
+                <div className="font-['Space_Grotesk'] text-sm font-bold text-[#e5e1e4]">
+                  {stage.title}
+                </div>
+                <p className="font-['Manrope'] text-xs text-[#8d90a5] leading-relaxed">
+                  {stage.items}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Non-Medical Personal Wellness Disclaimer */}
+        <div className="mt-5 px-4 py-3 rounded-xl bg-[#131315] border border-[#282a36]/80 flex items-start gap-2.5 text-xs font-['Manrope'] text-[#8d90a5]">
+          <span className="material-symbols-outlined text-[16px] text-[#ffb77f] mt-0.5 shrink-0">info</span>
+          <p className="leading-relaxed">
+            <strong className="text-[#e5e1e4]">Personal Wellness Estimator — Not a Medical Device:</strong>{' '}
+            GoSwift / Hummingbird Fuel is an offline-first personal wellness tool. All estimated caffeine remaining curves, clearance cutoffs, and AI summaries are personal wellness estimates for informational use only and do not constitute medical advice, diagnosis, or treatment.
+          </p>
         </div>
       </div>
     </section>

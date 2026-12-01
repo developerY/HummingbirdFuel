@@ -36,7 +36,7 @@ export const CyberPhysicalScreen: React.FC<CyberPhysicalScreenProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#282a36]">
           <div className="flex items-center gap-2 text-xs font-['JetBrains_Mono'] text-[#ffb59e]">
             <span className="font-['Space_Grotesk'] text-sm sm:text-base font-bold text-[#e5e1e4]">
-              Closed-Loop Circadian Bio-Control Architecture
+              3-Pillar Architecture · Live V1 &amp; Roadmap Explorer
             </span>
           </div>
 

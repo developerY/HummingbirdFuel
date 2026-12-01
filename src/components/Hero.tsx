@@ -20,7 +20,10 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="w-full max-w-[1280px] mx-auto px-5 md:px-12 relative z-10">
         {/* Top Telemetry Line */}
         <div className="flex flex-wrap items-center gap-3 mb-6 text-xs font-['JetBrains_Mono'] text-[#ffb59e]">
-          <span>Closed-Loop Circadian Bio-Control</span>
+          <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            Live in V1: Android &amp; Wear OS (Offline-First)
+          </span>
           <span aria-hidden="true" className="text-[#8d90a5]">·</span>
           <span className="text-[#8d90a5]">10 mg Metered Microdose Titration</span>
         </div>
@@ -43,7 +46,7 @@ export const Hero: React.FC<HeroProps> = ({
             </h1>
 
             <p className="font-['Manrope'] text-base md:text-lg text-[#e4beb3]/90 max-w-xl mb-8 leading-relaxed">
-              Precision 10 mg microdose energy spray paired with closed-loop circadian pharmacokinetics. Sustain steady daytime alertness below the 180 mg jitter ceiling while clearing active load to &le;50 mg before bedtime for restorative sleep wellness.
+              Precision 10 mg microdose energy spray paired with our offline-first Android &amp; Wear OS personal wellness estimator. Track real-time estimated caffeine remaining below the 180 mg ceiling and target &le;50 mg estimated caffeine remaining by bedtime for restorative sleep wellness.
             </p>
 
             {/* CTA Pod */}
@@ -137,11 +140,11 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
 
-              {/* Overlapping Floating Circadian Dial Tag */}
-              <div className="absolute -top-3 -right-2 sm:-right-4 p-3.5 rounded-xl bg-[#121318]/95 backdrop-blur-xl border border-[#282a36] shadow-xl flex items-center gap-2.5 transition-transform hover:-translate-y-1">
-                <span className="material-symbols-outlined text-[#ffb95a] text-[20px]">schedule</span>
+              {/* Overlapping Floating Offline-First Badge */}
+              <div className="absolute -top-3 -right-2 sm:-right-4 p-3.5 rounded-xl bg-[#121318]/95 backdrop-blur-xl border border-emerald-400/35 shadow-xl flex items-center gap-2.5 transition-transform hover:-translate-y-1">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                 <span className="font-['JetBrains_Mono'] text-xs font-semibold text-[#e5e1e4] uppercase tracking-wider">
-                  Bateman PK · UMP Sync
+                  Android + Wear OS · V1
                 </span>
               </div>
             </div>

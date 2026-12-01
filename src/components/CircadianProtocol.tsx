@@ -17,7 +17,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
             Energy All Day. Sleep All Night.
           </h2>
           <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 leading-relaxed">
-            Conventional 200+ mg boluses overshoot the 180 mg jitter ceiling and leave disruptive caffeine circulating at bedtime. Hummingbird Fuel couples front-loaded 10 mg metered microdoses with individualized CYP1A2 clearance windows.
+            Conventional 200+ mg boluses overshoot the 180 mg comfort ceiling and leave elevated caffeine remaining at bedtime. Hummingbird Fuel couples front-loaded 10 mg metered microdoses with configurable daily ceilings and bedtime cutoff windows.
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
               </h3>
 
               <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 mb-6 leading-relaxed">
-                Delivers exact 10 mg metered caffeine micro-aliquots alongside Lion’s Mane extract and methylated B-vitamins—timed to wearable sleep debt and Borbély–UMP alertness curves.
+                Delivers exact 10 mg metered caffeine micro-aliquots alongside Lion’s Mane extract and methylated B-vitamins—tracked against your estimated clearance curve and configurable daily ceiling.
               </p>
 
               {/* Metric list */}
@@ -49,7 +49,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Maintains active load below 180 mg (~3.8 mg/L) to eliminate sympathetic jitters</span>
+                  <span>Keeps estimated caffeine remaining below 180 mg to help avoid afternoon jitters</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
@@ -61,7 +61,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Front-loaded slots cut slow-metabolizer bedtime load by 56% with half the caffeine</span>
+                  <span>Front-loaded slots cut slower-clearance bedtime estimates by 56% with half the caffeine</span>
                 </li>
               </ul>
             </div>
@@ -111,7 +111,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Guards slow-wave delta architecture &amp; overnight RMSSD HRV verified by wearables</span>
+                  <span>Pairs with local Android Health Connect sleep &amp; HRV context (30-day window)</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
@@ -126,11 +126,11 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
               <div className="flex items-center gap-2">
                 <span className="font-['JetBrains_Mono'] text-xs text-[#8d90a5]">TARGET:</span>
                 <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] font-semibold">
-                  &le;50 mg (&le;35 mg Slow) at Bed
+                  &le;50 mg (&le;35 mg Slower) at Bed
                 </span>
               </div>
               <span className="font-['JetBrains_Mono'] text-xs text-[#00f0ff] font-bold">
-                NIGHTLY BAYES SYNC
+                BEDTIME CUTOFF GUARDRAIL
               </span>
             </div>
           </div>
