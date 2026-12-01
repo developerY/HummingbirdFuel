@@ -35,12 +35,14 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
 
     const bedtimeMg = calcLoadAt(23.0);
     const peakMg = Math.max(...[9.0, 10.5, 12.0, 13.25].map(calcLoadAt));
+    const plasmaPeak = peakMg / 46.9;
 
     return {
       mgPerDose,
       totalDailyMg,
       bedtimeMg,
       peakMg,
+      plasmaPeak,
       withinBedCap: bedtimeMg <= bedCeiling,
       withinJitterCap: peakMg <= 180,
       cutoffLabel: phenotype === 'slow' ? '12:30 PM (10.5h Pre-Bed)' : phenotype === 'avg' ? '02:00 PM (9h Pre-Bed)' : '03:30 PM (7.5h Pre-Bed)',
@@ -134,7 +136,7 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
               </h2>
               <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 mt-1">
                 {mode === 'AM'
-                  ? 'Estimate 4 front-loaded microdoses (08:00–12:30) against your selected clearance pace, 180 mg comfort ceiling, and 23:00 bedtime cutoff.'
+                  ? 'Estimate 4 front-loaded microdoses (08:00–12:30) against your selected clearance pace (CYP1A2 phenotype mapping: experimental work in progress), 180 mg comfort ceiling, and 23:00 bedtime cutoff.'
                   : 'Configure your evening non-melatonin L-Theanine and chelated magnesium wellness routine.'}
               </p>
             </div>
@@ -235,15 +237,20 @@ export const MicrodoseCalculator: React.FC<MicrodoseCalculatorProps> = ({ onSimu
             <div className="md:col-span-5 p-5 rounded-xl bg-[#1c1b1d] border border-[#282a36] flex flex-col gap-3.5">
               {mode === 'AM' ? (
                 <>
-                  <div className="flex justify-between items-center text-sm font-['Manrope']">
+                  <div className="flex justify-between items-center text-sm font-['Manrope'] gap-2">
                     <span className="text-[#e4beb3]/80">Peak Estimated Remaining (&le;180 mg):</span>
-                    <span
-                      className={`font-['JetBrains_Mono'] tabular-nums text-sm font-bold ${
-                        amTelemetry.withinJitterCap ? 'text-[#e5e1e4]' : 'text-rose-400'
-                      }`}
-                    >
-                      {amTelemetry.peakMg.toFixed(1)} mg
-                    </span>
+                    <div className="text-right">
+                      <span
+                        className={`font-['JetBrains_Mono'] tabular-nums text-sm font-bold block ${
+                          amTelemetry.withinJitterCap ? 'text-[#e5e1e4]' : 'text-rose-400'
+                        }`}
+                      >
+                        {amTelemetry.peakMg.toFixed(1)} mg
+                      </span>
+                      <span className="font-['JetBrains_Mono'] tabular-nums text-[10px] text-fuchsia-300/90 block">
+                        ~{amTelemetry.plasmaPeak.toFixed(2)} mg/L · Experimental WIP
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex justify-between items-center text-sm font-['Manrope']">

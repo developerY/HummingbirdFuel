@@ -8,11 +8,11 @@ export const ContactScreen: React.FC = () => {
   const faqs = [
     {
       q: 'How does the metered microdose spray compare to coffee or caffeinated gum?',
-      a: 'Oral caffeine already has high oral availability (~99%). Per McCarthy et al. (Feb 2025, n = 14), oral sprays match swallowed beverages in time-to-peak (~90 min, kₐ = 2.06 /h) because liquid mist is swallowed rapidly. The spray’s real advantage is exact 10 mg metered dose determinism—eliminating retail coffee’s 8–9× variance, liquid bloat, and sugar. When ~10–15 minute rapid onset is desired, caffeinated chewing gum chewed ≥5 minutes (kₐ = 3.21 /h) provides faster buccal release.'
+      a: 'Oral caffeine already has high oral availability (~99%). Per McCarthy et al. (Feb 2025, n = 14), oral sprays match swallowed beverages in blood Tmax (~90 min, kₐ = 2.06 /h; serum/blood PK integration: experimental work in progress) because liquid mist is swallowed rapidly. The spray’s real advantage is exact 10 mg metered dose determinism—eliminating retail coffee’s 8–9× variance, liquid bloat, and sugar. When ~10–15 minute rapid onset is desired, caffeinated chewing gum chewed ≥5 minutes (kₐ = 3.21 /h) provides faster buccal release.'
     },
     {
       q: 'Will the AM Day Fuel formula cause jitters or impair nighttime sleep?',
-      a: 'Paired with our offline-first Android & Wear OS wellness estimator, front-loaded 10–40 mg microdoses help keep estimated caffeine remaining below 180 mg during the day and below ≤50 mg (≤35 mg for slower clearance profiles) by your target bedtime cutoff, helping avoid the late-day carryover common with 200+ mg drinks.'
+      a: 'Paired with our offline-first Android & Wear OS wellness estimator, front-loaded 10–40 mg microdoses help keep estimated caffeine remaining below 180 mg (~3.8 mg/L plasma estimate: experimental work in progress) during the day and below ≤50 mg (≤35 mg for slower clearance profiles / slow CYP1A2 metabolizers: experimental work in progress) by your target bedtime cutoff, helping avoid the late-day carryover common with 200+ mg drinks.'
     },
     {
       q: 'Does Hummingbird Fuel break intermittent fasting?',
@@ -24,7 +24,7 @@ export const ContactScreen: React.FC = () => {
     },
     {
       q: 'How many sprays are in each safety-capped pocket flask?',
-      a: 'Aligned with FDA’s 2018 Highly Concentrated Caffeine Guidance and DSHEA 21 CFR § 101.36, the sealed, non-refillable child-resistant flask carries a hard maximum payload of 500 mg (50 metered 10 mg actuations)—keeping total bottle caffeine conservatively capped.'
+      a: 'Aligned with FDA’s 2018 Highly Concentrated Caffeine Guidance and DSHEA 21 CFR § 101.36, the sealed, non-refillable child-resistant flask carries a hard maximum payload of 500 mg (50 metered 10 mg actuations)—keeping total bottle caffeine conservatively below the 1 g clinical toxicity threshold (clinical toxicology modeling: experimental work in progress).'
     }
   ];
 

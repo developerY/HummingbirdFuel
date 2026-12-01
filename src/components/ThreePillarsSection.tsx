@@ -319,6 +319,31 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({
               </div>
             ))}
           </div>
+
+          {/* Experimental Work in Progress Research Track */}
+          <div className="rounded-xl border border-dashed border-fuchsia-400/35 bg-fuchsia-950/15 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300 uppercase tracking-wider">
+                  <span className="material-symbols-outlined text-[12px]">science</span>
+                  EXPERIMENTAL WORK IN PROGRESS
+                </span>
+                <span className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4]">
+                  R&amp;D Lab Prototypes (Not Part of Shipping V1 Consumer Wellness App)
+                </span>
+              </div>
+              <p className="font-['Manrope'] text-xs text-[#e4beb3]/80 leading-relaxed">
+                Ongoing exploratory research includes CYP1A2 metabolic phenotype priors, estimated plasma concentration (mg/L) PK curves, 4-gate pharmacological drug-interaction checks (e.g., CYP1A2 inhibitors / hepatic / maternal rules), and laboratory PSG sleep-perception gap validation.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateCyberPhysical('regulatory')}
+              className="px-3.5 py-2 rounded-lg bg-[#1c1b1d] border border-fuchsia-400/35 hover:border-fuchsia-300 text-fuchsia-300 font-['JetBrains_Mono'] text-[11px] uppercase tracking-wider shrink-0 cursor-pointer transition-colors whitespace-nowrap self-start md:self-center"
+            >
+              Inspect R&amp;D Prototypes &rarr;
+            </button>
+          </div>
         </div>
 
         {/* Non-Medical Personal Wellness Disclaimer */}

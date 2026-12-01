@@ -113,8 +113,13 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
         <div id="pk-curve" className="p-6 md:p-10 rounded-2xl bg-[#121318] border border-[#282a36] mb-16 scroll-mt-24">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-              <div className="font-['JetBrains_Mono'] text-xs text-[#ffb59e] mb-1">
-                Estimated Clearance Curve Illustration (Slower Clearance Pace · t½ = 7.5 h)
+              <div className="flex flex-wrap items-center gap-2 mb-1">
+                <span className="font-['JetBrains_Mono'] text-xs text-[#ffb59e]">
+                  Estimated Clearance Curve (Slower Clearance / Slow CYP1A2 · t½ = 7.5 h)
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-fuchsia-300 uppercase">
+                  CYP1A2 Modeling: Experimental Work in Progress
+                </span>
               </div>
               <h2 className="font-['Space_Grotesk'] text-2xl md:text-3xl font-bold text-[#e5e1e4]">
                 Estimated Caffeine Remaining vs. Elapsed Time
@@ -159,7 +164,7 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
           {/* Interactive Chart Graphic */}
           <div className="relative w-full h-72 bg-[#0e0e10] rounded-xl border border-[#282a36] p-4 flex flex-col justify-between overflow-hidden">
             <div className="relative z-10 flex flex-wrap justify-between gap-2 text-[11px] font-['JetBrains_Mono'] text-[#8d90a5]">
-              <span>180 mg Comfort Ceiling</span>
+              <span>180 mg Comfort Ceiling (~3.8 mg/L · Experimental WIP)</span>
               <span>Steady Focus Plateau</span>
               <span>23:00 Bedtime Estimate Target (&le;50 / &le;35 mg)</span>
             </div>
@@ -266,7 +271,8 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
 
               <div className="space-y-3 font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed mb-6">
                 <p>
-                  1. <strong>Honest 2025 Spray Kinetics (McCarthy et al., Feb 2025):</strong> A randomized crossover study (n = 14, 60 mg) showed commercial oral caffeine sprays follow a similar time-to-peak (~90 min, kₐ = 2.06 /h, F &approx; 0.99) as swallowed beverages because liquid mist is swallowed rapidly.
+                  1. <strong>Honest 2025 Spray Kinetics (McCarthy et al., Feb 2025):</strong> Crossover serum sampling (n = 14, 60 mg;{' '}
+                  <span className="text-fuchsia-300 font-['JetBrains_Mono'] text-[11px]">serum/blood PK integration: experimental work in progress</span>) showed commercial oral caffeine sprays match swallowed beverages in blood Tmax (~90 min, kₐ = 2.06 /h, F &approx; 0.99) because liquid mist is swallowed rapidly.
                 </p>
                 <p>
                   2. <strong>Exact 10 mg Dose Determinism:</strong> Eliminates retail coffee’s 8–9&times; caffeine variance across shops and brew methods, delivering zero liquid bloat, zero sugar, and precision micro-titration (Wyatt et al., 2004).
@@ -300,13 +306,15 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
 
               <div className="space-y-3 font-['Manrope'] text-sm text-[#8d90a5] leading-relaxed mb-6">
                 <p>
-                  1. <strong>8–9&times; Retail Dose Volatility:</strong> Café espresso, drip, and cold brew vary dramatically in actual milligram load, routinely pushing estimated caffeine remaining above 180 mg into uncomfortable jittery territory.
+                  1. <strong>8–9&times; Retail Dose Volatility:</strong> Café espresso, drip, and cold brew vary dramatically in actual milligram load, routinely pushing estimated caffeine remaining above 180 mg (plasma concentration modeling for tremor/sympathetic bands:{' '}
+                  <span className="text-fuchsia-300 font-['JetBrains_Mono'] text-[11px]">experimental work in progress</span>).
                 </p>
                 <p>
                   2. <strong>Circadian Timing Shift (Burke et al., 2015):</strong> A ~200 mg double-espresso dose 3 hours before bed shifted evening melatonin timing ~40 minutes later in published circadian research.
                 </p>
                 <p>
-                  3. <strong>Slower-Clearance Bedtime Trap:</strong> On 200 mg at 08:00 plus 150 mg at 15:00, a slower clearance pace (t½ = 7.5 h) leaves an estimated 127.3 mg remaining at 23:00—more than a fresh cup of coffee still active at bedtime.
+                  3. <strong>Slower-Clearance / Slow CYP1A2 Bedtime Trap:</strong> On 200 mg at 08:00 plus 150 mg at 15:00, a slower clearance pace / slow CYP1A2 profile (t½ = 7.5 h;{' '}
+                  <span className="text-fuchsia-300 font-['JetBrains_Mono'] text-[11px]">CYP1A2 profiling: experimental work in progress</span>) leaves an estimated 127.3 mg remaining at 23:00—more than a fresh cup of coffee still active at bedtime.
                 </p>
               </div>
 
@@ -474,20 +482,20 @@ export const ScienceScreen: React.FC<ScienceScreenProps> = ({
               <div className="text-xs font-['JetBrains_Mono'] text-[#8d90a5]">Microdose Bedtime Reduction</div>
               <div className="font-['JetBrains_Mono'] tabular-nums text-3xl font-bold text-[#00f0ff] mt-2">-56%</div>
               <div className="font-['Manrope'] text-xs text-[#e4beb3]/80 mt-1">
-                Slower clearance (7.5 h): 5&times;35 mg cuts 23:00 estimate from 127.3 mg to 55.8 mg
+                Slower clearance / Slow CYP1A2 (7.5 h · Experimental WIP): 5&times;35 mg cuts 23:00 estimate from 127.3 mg to 55.8 mg (88.2% optimal)
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-['JetBrains_Mono'] text-[#8d90a5]">Adaptive Clearance (Roadmap)</span>
-                <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-400/30 font-['JetBrains_Mono'] text-[9px] text-[#ffb77f]">
-                  ROADMAP
+            <div className="p-5 rounded-xl bg-[#1c1b1d] border border-dashed border-fuchsia-400/35">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="text-xs font-['JetBrains_Mono'] text-[#8d90a5]">2D Bayesian t½ Precision</span>
+                <span className="px-1.5 py-0.5 rounded bg-fuchsia-500/15 border border-fuchsia-400/40 font-['JetBrains_Mono'] text-[9px] text-fuchsia-300">
+                  EXPERIMENTAL WIP
                 </span>
               </div>
-              <div className="font-['JetBrains_Mono'] tabular-nums text-3xl font-bold text-[#ffb59e] mt-2">14–28d</div>
+              <div className="font-['JetBrains_Mono'] tabular-nums text-3xl font-bold text-[#ffb59e] mt-2">&plusmn;0.59 h</div>
               <div className="font-['Manrope'] text-xs text-[#e4beb3]/80 mt-1">
-                Planned Student-t personalization learning individual estimated clearance rates over 14–28 nights
+                Roadmap / experimental Student-t (&nu;=3) personalization (5.0h &rarr; 6.50h by Day 3; 14–28d full convergence)
               </div>
             </div>
           </div>

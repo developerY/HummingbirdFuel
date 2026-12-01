@@ -17,7 +17,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
             Energy All Day. Sleep All Night.
           </h2>
           <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 leading-relaxed">
-            Conventional 200+ mg boluses overshoot the 180 mg comfort ceiling and leave elevated caffeine remaining at bedtime. Hummingbird Fuel couples front-loaded 10 mg metered microdoses with configurable daily ceilings and bedtime cutoff windows.
+            Conventional 200+ mg boluses overshoot the 180 mg comfort ceiling and leave elevated caffeine remaining at bedtime. Hummingbird Fuel couples front-loaded 10 mg metered microdoses with configurable daily ceilings and bedtime cutoff windows (individualized CYP1A2 clearance windows: <span className="text-fuchsia-300">experimental work in progress</span>).
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Keeps estimated caffeine remaining below 180 mg to help avoid afternoon jitters</span>
+                  <span>Keeps estimated caffeine remaining below 180 mg (~3.8 mg/L plasma estimate: <span className="text-fuchsia-300">experimental work in progress</span>) to help avoid afternoon jitters</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
@@ -130,7 +130,7 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
                 </span>
               </div>
               <span className="font-['JetBrains_Mono'] text-xs text-[#00f0ff] font-bold">
-                BEDTIME CUTOFF GUARDRAIL
+                BEDTIME CUTOFF (BAYES SYNC: EXPERIMENTAL WIP)
               </span>
             </div>
           </div>

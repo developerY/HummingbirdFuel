@@ -1001,13 +1001,18 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
 
           {/* SVG Absorption Kinetics Comparison Chart */}
           <div className="lg:col-span-5 bg-[#201f21] border border-[#282a36] p-6 rounded-2xl flex flex-col gap-4 shadow-xl">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] uppercase font-bold">
                 KINETIC PHARMACOKINETICS
               </span>
-              <span className="font-['JetBrains_Mono'] text-xs text-[#ff5a1f] font-semibold">
-                ESTIMATED CLEARANCE CURVE
-              </span>
+              <div className="text-right">
+                <span className="font-['JetBrains_Mono'] text-xs text-[#ff5a1f] font-semibold block">
+                  ESTIMATED CLEARANCE CURVE
+                </span>
+                <span className="font-['JetBrains_Mono'] text-[10px] text-fuchsia-300/90">
+                  Bloodstream uptake modeling: experimental work in progress
+                </span>
+              </div>
             </div>
 
             {/* Clean Inline Kinetics Chart */}

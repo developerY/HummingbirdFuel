@@ -80,6 +80,19 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                   <div className="text-[10px] text-[#8d90a5] mt-1">Under 50 mg target</div>
                 </div>
               </div>
+              <div className="mt-3 p-3 rounded-lg bg-fuchsia-950/15 border border-dashed border-fuchsia-400/35 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300 uppercase">
+                    <span className="material-symbols-outlined text-[12px]">science</span>
+                    Experimental Work in Progress
+                  </span>
+                  <span className="font-['JetBrains_Mono'] text-[9px] text-[#8d90a5]">Extended Wearable R&amp;D</span>
+                </div>
+                <div className="flex items-center justify-between text-[11px] font-['JetBrains_Mono'] text-[#e4beb3]/85">
+                  <span>Oura Deep Sleep: <strong className="text-[#00f0ff]">2h 14m</strong></span>
+                  <span>HRV Trend: <strong className="text-fuchsia-300">74 ms</strong></span>
+                </div>
+              </div>
             </div>
 
             {/* Current Daily Protocol */}

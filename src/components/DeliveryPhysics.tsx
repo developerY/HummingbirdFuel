@@ -50,7 +50,7 @@ export const DeliveryPhysics: React.FC = () => {
                 Bateman Zero-Jitter Plateau
               </h3>
               <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed">
-                Front-loaded 20–40 mg microdoses keep estimated caffeine remaining safely under the 180 mg comfort ceiling while cutting slower-clearance bedtime estimates by 56%.
+                Front-loaded 20–40 mg microdoses keep estimated caffeine remaining safely under the 180 mg comfort ceiling (~3.8 mg/L plasma model: <span className="text-fuchsia-300">experimental work in progress</span>) while cutting slower-clearance bedtime estimates by 56%.
               </p>
             </div>
             <div className="mt-6 pt-3 border-t border-[#282a36]/60 font-['JetBrains_Mono'] tabular-nums text-xs text-[#ffb77f] font-semibold">

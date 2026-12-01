@@ -16,7 +16,17 @@ interface CyberPhysicalScienceSubpageProps {
   onCopyDeepLink?: (tab: CyberPhysicalSubTab) => void;
 }
 
-type ClearancePaceKey = 'standard' | 'slower' | 'faster' | 'conservative';
+type ClearancePaceKey =
+  | 'standard'
+  | 'slower'
+  | 'faster'
+  | 'conservative'
+  | 'slow_cyp'
+  | 'fast_cyp'
+  | 'smoker'
+  | 'ocs'
+  | 'pregnant'
+  | 'fluvoxamine';
 type DoseFormat = 'spray' | 'gum';
 
 interface DoseEvent {
@@ -32,6 +42,8 @@ interface ClearanceProfileSpec {
   bedCap: number;
   dailyCap: number;
   note: string;
+  experimental?: boolean;
+  hardStop?: boolean;
 }
 
 const CLEARANCE_PROFILES: Record<ClearancePaceKey, ClearanceProfileSpec> = {
@@ -62,6 +74,55 @@ const CLEARANCE_PROFILES: Record<ClearancePaceKey, ClearanceProfileSpec> = {
     bedCap: 35,
     dailyCap: 200,
     note: 'Lower user-configured daily ceiling (200 mg/day) paired with a 7.5 h clearance estimate and 35 mg bedtime cutoff.',
+  },
+  slow_cyp: {
+    label: 'Slow CYP1A2 Metabolizer (AC/CC · Experimental WIP)',
+    thalf: 7.5,
+    bedCap: 35,
+    dailyCap: 400,
+    note: 'Experimental Work in Progress R&D prior: models slower CYP1A2 rs762551 clearance (~7.5 h half-life) with a ≤35 mg bedtime threshold.',
+    experimental: true,
+  },
+  fast_cyp: {
+    label: 'Fast CYP1A2 Metabolizer (AA · Experimental WIP)',
+    thalf: 3.0,
+    bedCap: 50,
+    dailyCap: 400,
+    note: 'Experimental Work in Progress R&D prior: models rapid CYP1A2 AA clearance (~3.0 h half-life).',
+    experimental: true,
+  },
+  smoker: {
+    label: 'Tobacco Smoker (+56% CYP1A2 · Experimental WIP)',
+    thalf: 3.2,
+    bedCap: 50,
+    dailyCap: 400,
+    note: 'Experimental Work in Progress R&D prior: polycyclic aromatic hydrocarbons induce CYP1A2 clearance (~30–50% shorter t½).',
+    experimental: true,
+  },
+  ocs: {
+    label: 'Estrogen Oral Contraceptives (Experimental WIP)',
+    thalf: 7.5,
+    bedCap: 35,
+    dailyCap: 400,
+    note: 'Experimental Work in Progress R&D prior: estrogen-containing OCs competitively inhibit CYP1A2, roughly doubling t½ (~6–10 h).',
+    experimental: true,
+  },
+  pregnant: {
+    label: 'Pregnancy / Lactation Cap (Experimental WIP)',
+    thalf: 12.0,
+    bedCap: 35,
+    dailyCap: 200,
+    note: 'Experimental Work in Progress R&D prior: models progressive gestational t½ prolongation (10–18 h) and 200 mg/day conservative ceiling.',
+    experimental: true,
+  },
+  fluvoxamine: {
+    label: 'Fluvoxamine / Hepatic Impairment (HARD STOP · Experimental WIP)',
+    thalf: 36.0,
+    bedCap: 25,
+    dailyCap: 50,
+    note: 'Experimental Work in Progress R&D pharmacological safety prototype: strong CYP1A2 inhibition (fluvoxamine) or cirrhosis can extend t½ to 31–160 h.',
+    experimental: true,
+    hardStop: true,
   },
 };
 
@@ -96,7 +157,7 @@ const EVIDENCE_CALIBRATIONS = [
     title: 'Calibrate Metered 10 mg Spray Positioning to 2025 Research',
     domain: 'Published Crossover Research · McCarthy et al. (2025)',
     finding:
-      'Orally ingested caffeine already has high oral availability (~99%). A February 2025 randomized crossover study (McCarthy et al., n = 14, 60 mg) showed commercial oral caffeine sprays exhibit a similar time-to-peak (~90 min, p = 0.06) to coffee and energy drinks because liquid mist is swallowed rapidly (kₐ = 2.06 /h).',
+      'Orally ingested caffeine already has high oral availability (~99%, Vd ≈ 0.67 L/kg or ~46.9 L in a 70 kg adult). A February 2025 randomized crossover study (McCarthy et al., n = 14, 60 mg) using repeated serum sampling showed commercial oral caffeine sprays exhibit a similar blood Tmax (~90 min, p = 0.06) to coffee and energy drinks because liquid mist is swallowed rapidly (kₐ = 2.06 /h). (Serum/plasma mg/L modeling: experimental work in progress.)',
     engineering:
       'Position Hummingbird Fuel honestly around exact 10 mg/actuation dose determinism (eliminating retail coffee’s 8–9× variance), zero sugar or liquid bloat, portability, and a sealed 500 mg max bottle payload. When faster ~10–15 min onset is desired, caffeinated chewing gum chewed ≥5 min (kₐ = 3.21 /h, ~85% release in 5 min) offers quicker buccal release.',
   },
@@ -118,7 +179,7 @@ const EVIDENCE_CALIBRATIONS = [
     title: 'Strict Offline-First Personal Wellness Scope & Privacy Wall',
     domain: 'Google Play Health Policy · FDA Jan 2026 General Wellness Guidance',
     finding:
-      'Non-invasive personal wellness estimators remain cleanly outside regulated medical-device scope when restricted to healthy-lifestyle awareness (daytime energy awareness, hydration/intake logging, and evening wind-down) without diagnosing, treating, or preventing any medical condition.',
+      'FDA’s January 2026 General Wellness guidance keeps non-invasive personal wellness estimators outside medical-device scope when restricted to healthy-lifestyle awareness (daytime energy awareness, hydration/intake logging, and evening wind-down)—explicitly excluding invasive sensors (e.g., microneedles) and clinical disease claims (insomnia, ADHD, chronic fatigue). (Clinical/pharmacological decision-support prototypes are kept strictly separate as Experimental Work in Progress.)',
     engineering:
       'GoSwift / Hummingbird Fuel (com.zoewave.probase.goswift) runs offline-first in local Room + DataStore storage with Leave-No-Trace backup exclusion. Our bounded advisory layer (CaffeineAdvisoryAiService) sits behind a strict Privacy Wall—isolated from raw Health Connect records and unable to override deterministic Kotlin ceiling/decay math.',
   },
@@ -177,6 +238,51 @@ const CLEARANCE_PACE_TABLE = [
     bedTarget: 'Auto-tuned over 14–28 nights of wearable context',
     ceiling: 'Never overrides user-configured hard ceiling',
     status: 'ROADMAP',
+  },
+];
+
+const CYP1A2_MODIFIERS_EXPERIMENTAL = [
+  {
+    factor: 'CYP1A2 rs762551 (Fast AA vs. Slow AC/CC)',
+    impact: 't½ ~3.0–4.5 h (AA) vs. ~6.0–9.5 h (AC/CC)',
+    mechanism: 'Hepatic cytochrome P450 1A2 mediates >95% of caffeine demethylation to paraxanthine.',
+    researchControl: 'Informed Bayesian prior shift; tighter ≤35 mg bedtime estimate cap for slow-clearance priors.',
+  },
+  {
+    factor: 'ADORA2A rs5751876 & ADA rs73598374',
+    impact: 'Heightened anxiety/sleep-disruption sensitivity (TT genotype)',
+    mechanism: 'Altered adenosine A2A receptor binding and adenosine deaminase clearance independent of plasma t½.',
+    researchControl: 'Lowers experimental comfort ceiling and evening sensitivity weighting in R&D prototypes.',
+  },
+  {
+    factor: 'Cigarette / Tobacco Smoking',
+    impact: '−30% to −50% t½ (clearance accelerated ~+56%)',
+    mechanism: 'Polycyclic aromatic hydrocarbons strongly induce hepatic CYP1A2 transcription.',
+    researchControl: 'Shifts experimental prior toward ~3.0–3.5 h; warns of acute clearance slowdown upon cessation.',
+  },
+  {
+    factor: 'Estrogen Oral Contraceptives',
+    impact: '~2× t½ prolongation (typical ~6–10 h)',
+    mechanism: 'Ethinyl estradiol competitively inhibits hepatic CYP1A2 enzymatic activity.',
+    researchControl: 'Shifts experimental prior to ~7.5 h with earlier afternoon cutoff window.',
+  },
+  {
+    factor: 'Pregnancy / Lactation',
+    impact: 't½ extends to 10–18 h (3rd trimester)',
+    mechanism: 'Progressive gestational CYP1A2 suppression + placental transfer with absent fetal CYP1A2.',
+    researchControl: 'Hard experimental ceiling ≤200 mg/day (ACOG/EFSA reference) with conservative cutoff.',
+  },
+  {
+    factor: 'CYP1A2 Inhibitors (Fluvoxamine, Fluoroquinolones, Mexiletine)',
+    impact: '5×–10× clearance collapse (t½ up to 31–56+ h)',
+    mechanism: 'Potent mechanism-based or competitive blockade of hepatic CYP1A2.',
+    researchControl: 'Experimental 4-Gate HARD STOP prototype blocking automated dosing guidance.',
+  },
+  {
+    factor: 'Chronic Hepatic Impairment / Cirrhosis',
+    impact: 't½ prolonged up to 50–160+ h',
+    mechanism: 'Severely reduced functional hepatocyte clearance capacity.',
+    researchControl: 'Experimental 4-Gate HARD STOP prototype; excludes automated kinetic projection.',
   },
 ];
 
@@ -364,9 +470,36 @@ const COMPLIANCE_ITEMS = [
     status: 'ROADMAP',
     regime: 'Multi-Wearable OAuth Consent & Data Deletion Controls (V2/V3)',
     trigger:
-      'Future cloud-synced wearable integrations (Oura v2, WHOOP v2, Garmin) trigger GDPR Article 9, FTC HBNR, and state health privacy requirements.',
+      'Future cloud-synced wearable integrations (Oura v2, WHOOP v2, Garmin) trigger strict consent and cross-provider deletion workflows.',
     control:
       'Planned non-dismissible per-provider consent dialogs, zero third-party ad/tracking SDKs, and 1-click full data purge cascading to all connected provider registrations.',
+  },
+  {
+    category: 'experimental',
+    status: 'EXPERIMENTAL WORK IN PROGRESS',
+    regime: 'EU MDR Annex VIII Rule 11 & EU AI Act (International R&D Scope)',
+    trigger:
+      'Any future software feature providing diagnostic or clinical risk/treatment recommendations in the EU risks Class IIa SaMD classification under MDR Rule 11 and EU AI Act obligations.',
+    control:
+      'Tracked as Experimental Work in Progress R&D governance: V1 remains strictly non-medical personal wellness with zero diagnostic or therapeutic claims; any future clinical/pharmacological module would undergo formal conformity assessment.',
+  },
+  {
+    category: 'experimental',
+    status: 'EXPERIMENTAL WORK IN PROGRESS',
+    regime: 'FTC Health Breach Notification Rule (2024 Final Rule)',
+    trigger:
+      'Expanded FTC HBNR covers non-HIPAA wellness apps that share identifiable health telemetry with unauthorized third parties or advertising SDKs.',
+    control:
+      'Tracked alongside V1 Leave-No-Trace design (zero ad/analytics SDKs, local-only Room storage); future cloud-synced wearable R&D architecture enforces zero third-party telemetry sharing and breach-response logging.',
+  },
+  {
+    category: 'experimental',
+    status: 'EXPERIMENTAL WORK IN PROGRESS',
+    regime: 'GDPR Article 9 & Washington MHMDA (Biometric Privacy R&D)',
+    trigger:
+      'Processing special-category biometric/sleep data or future physiological/CYP1A2 research priors requires explicit opt-in consent, data minimization, and verifiable right-to-erasure.',
+    control:
+      'Experimental Work in Progress privacy blueprint: strict opt-in consent gates, on-device storage isolation, and automated full-account cryptographic purge for any future cloud-connected research tier.',
   },
 ];
 
@@ -481,12 +614,15 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
   // Tab 4: 4-Stage architecture inspector
   const [activeArchStage, setActiveArchStage] = useState<number>(0);
 
-  // Tab 5: Live V1 Configurable Guardrail & Privacy-Wall Tester + Compliance Filter
+  // Tab 5: Live V1 Configurable Guardrail & Privacy-Wall Tester + Experimental 4-Gate R&D Tester + Compliance Filter
   const [dailyCeilingMg, setDailyCeilingMg] = useState<number>(400);
   const [plannedIntakeMg, setPlannedIntakeMg] = useState<number>(220);
   const [bedtimeTargetMg, setBedtimeTargetMg] = useState<35 | 50>(50);
   const [hoursBeforeBed, setHoursBeforeBed] = useState<number>(9);
-  const [complianceFilter, setComplianceFilter] = useState<'all' | 'live' | 'roadmap'>('all');
+  const [expAge, setExpAge] = useState<number>(32);
+  const [expPlannedMg, setExpPlannedMg] = useState<number>(220);
+  const [expCondition, setExpCondition] = useState<'none' | 'pregnant' | 'inhibitor' | 'hepatic'>('none');
+  const [complianceFilter, setComplianceFilter] = useState<'all' | 'live' | 'roadmap' | 'experimental'>('all');
 
   const applyPreset = (key: 'classic' | 'microdose' | 'gum' | 'preworkout') => {
     setActivePreset(key);
@@ -510,7 +646,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
   // Run 20-hour Bateman + Borbely-UMP Roadmap Preview simulation (06:00 -> 02:00 next day, 15-min steps)
   const simResult = useMemo(() => {
     const profile = CLEARANCE_PROFILES[simProfile];
-    const points: { t: number; label: string; mg: number; alertness: number }[] = [];
+    const points: { t: number; label: string; mg: number; cp: number; alertness: number }[] = [];
 
     let peakMg = 0;
     let workdaySteps = 0;
@@ -524,6 +660,7 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
         t,
         label: formatHour(t),
         mg,
+        cp: mg / 46.9,
         alertness,
       });
 
@@ -536,12 +673,14 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
     }
 
     const bedMg = computeBatemanLoad(23.0, doses, profile.thalf);
+    const peakCp = peakMg / 46.9;
+    const bedCp = bedMg / 46.9;
     const optimalPct = workdaySteps > 0 ? (optimalSteps / workdaySteps) * 100 : 0;
     const jitterPct = workdaySteps > 0 ? (jitterSteps / workdaySteps) * 100 : 0;
     const totalMg = doses.reduce((sum, d) => sum + d.mg, 0);
     const lateBolus = doses.some((d) => d.time >= 20.0 || (d.time >= 17.0 && d.mg >= 150));
 
-    return { profile, points, peakMg, bedMg, optimalPct, jitterPct, totalMg, lateBolus };
+    return { profile, points, peakMg, peakCp, bedMg, bedCp, optimalPct, jitterPct, totalMg, lateBolus };
   }, [simProfile, simSleepHours, doses]);
 
   const guardrailEvaluation = useMemo(() => {
@@ -577,6 +716,59 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
       estRemainingAtBed,
     };
   }, [dailyCeilingMg, plannedIntakeMg, bedtimeTargetMg, hoursBeforeBed]);
+
+  const experimentalGateEvaluation = useMemo(() => {
+    if (expAge < 18) {
+      return {
+        tone: 'stop' as const,
+        heading: 'Gate 1 Triggered — Age < 18 Hard Exclusion (Experimental WIP)',
+        detail:
+          'Experimental pediatric/adolescent safety prototype blocks automated caffeine dosing protocols for users under 18.',
+      };
+    }
+    if (expCondition === 'inhibitor') {
+      return {
+        tone: 'stop' as const,
+        heading: 'Gate 3 Triggered — Strong CYP1A2 Inhibitor Hard Stop (Experimental WIP)',
+        detail:
+          'Fluvoxamine, fluoroquinolones (e.g., ciprofloxacin), and mexiletine can suppress hepatic CYP1A2 clearance 5×–10× (t½ up to 31–56+ h). Experimental prototype suspends automated dosing and advises clinician review.',
+      };
+    }
+    if (expCondition === 'hepatic') {
+      return {
+        tone: 'stop' as const,
+        heading: 'Gate 4 Triggered — Chronic Hepatic Impairment Hard Stop (Experimental WIP)',
+        detail:
+          'Moderate-to-severe liver impairment/cirrhosis can extend caffeine half-life to 50–160+ h. Experimental prototype disables kinetic projections and prompts medical supervision.',
+      };
+    }
+    if (expCondition === 'pregnant') {
+      if (expPlannedMg > 200) {
+        return {
+          tone: 'stop' as const,
+          heading: 'Gate 2 Triggered — Pregnancy / Lactation 200 mg Cap Exceeded (Experimental WIP)',
+          detail: `Planned 24h intake (${expPlannedMg} mg) exceeds the experimental 200 mg/day gestational ceiling (ACOG/EFSA reference, t½ prolonged to 10–18 h).`,
+        };
+      }
+      return {
+        tone: 'caution' as const,
+        heading: 'Gate 2 Active — Pregnancy / Lactation 200 mg Ceiling Enforced (Experimental WIP)',
+        detail: `Planned 24h intake (${expPlannedMg} mg) stays within the experimental 200 mg/day gestational ceiling with extended half-life prior (12.0 h). Not active in V1 consumer release.`,
+      };
+    }
+    if (expPlannedMg > 400) {
+      return {
+        tone: 'stop' as const,
+        heading: 'Adult 400 mg Reference Ceiling Exceeded (Experimental WIP)',
+        detail: `Planned 24h intake (${expPlannedMg} mg) exceeds the 400 mg/day healthy adult reference limit used in our experimental safety engine.`,
+      };
+    }
+    return {
+      tone: 'pass' as const,
+      heading: 'All 4 Experimental Pharmacological Gates Cleared (R&D Prototype)',
+      detail: `Age (${expAge}), planned total (${expPlannedMg} mg ≤ 400 mg), and modifier screen (none selected) pass the experimental 4-gate prototype. This module is Experimental Work in Progress and not part of V1.`,
+    };
+  }, [expAge, expPlannedMg, expCondition]);
 
   const filteredCompliance = useMemo(() => {
     if (complianceFilter === 'all') return COMPLIANCE_ITEMS;
@@ -654,6 +846,10 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-[#ffb77f] font-bold text-[11px]">
                 ROADMAP: iOS · 6 Wearables · Rust / Adaptive AI
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 text-fuchsia-300 font-bold text-[11px]">
+                <span className="material-symbols-outlined text-[12px]">science</span>
+                EXPERIMENTAL WORK IN PROGRESS: CYP1A2 · Plasma PK · 4-Gate R&amp;D
               </span>
             </div>
             <h1 className="font-['Space_Grotesk'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#e5e1e4] tracking-tight">
@@ -903,7 +1099,10 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               <div className="p-4 rounded-lg bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
                 <div className="font-['JetBrains_Mono'] text-[#ff5a1f] font-bold">03. Comfort Ceiling (V1)</div>
                 <p className="font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
-                  Visualizes when estimated caffeine remaining approaches 180 mg to help avoid jitters from oversized drinks.
+                  Visualizes when estimated caffeine remaining approaches 180 mg to help avoid jitters from oversized drinks.{' '}
+                  <span className="text-fuchsia-300/90">
+                    (~3.8 mg/L plasma estimate; 7–17 mg/L tremor/sympathetic band: experimental work in progress.)
+                  </span>
                 </p>
               </div>
               <div className="p-4 rounded-lg bg-[#1c1b1d] border border-[#282a36] space-y-1.5">
@@ -960,10 +1159,20 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                   onChange={(e) => setSimProfile(e.target.value as ClearancePaceKey)}
                   className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2.5 text-xs font-['JetBrains_Mono'] text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] cursor-pointer"
                 >
-                  <option value="standard">Standard Clearance Pace (t½ = 5.0 h · Cap ≤400 mg)</option>
-                  <option value="slower">Slower Clearance Pace (t½ = 7.5 h · Bed ≤35 mg)</option>
-                  <option value="faster">Faster Clearance Pace (t½ = 3.0 h · Cap ≤400 mg)</option>
-                  <option value="conservative">Conservative Ceiling (t½ = 7.5 h · Cap ≤200 mg)</option>
+                  <optgroup label="Personal Wellness Clearance Presets (V1 / Roadmap)">
+                    <option value="standard">Standard Clearance Pace (t½ = 5.0 h · Cap ≤400 mg)</option>
+                    <option value="slower">Slower Clearance Pace (t½ = 7.5 h · Bed ≤35 mg)</option>
+                    <option value="faster">Faster Clearance Pace (t½ = 3.0 h · Cap ≤400 mg)</option>
+                    <option value="conservative">Conservative Ceiling (t½ = 7.5 h · Cap ≤200 mg)</option>
+                  </optgroup>
+                  <optgroup label="Experimental Work in Progress — CYP1A2 &amp; Clinical Modifiers">
+                    <option value="slow_cyp">Slow CYP1A2 (AC/CC · t½ = 7.5 h · Experimental WIP)</option>
+                    <option value="fast_cyp">Fast CYP1A2 (AA · t½ = 3.0 h · Experimental WIP)</option>
+                    <option value="smoker">Tobacco Smoker (+56% CYP1A2 · t½ = 3.2 h · Experimental WIP)</option>
+                    <option value="ocs">Estrogen Oral Contraceptives (t½ = 7.5 h · Experimental WIP)</option>
+                    <option value="pregnant">Pregnancy / Lactation (t½ = 12.0 h · Cap ≤200 mg · Experimental WIP)</option>
+                    <option value="fluvoxamine">Fluvoxamine / Hepatic Impairment (t½ = 36 h · HARD STOP · Experimental WIP)</option>
+                  </optgroup>
                 </select>
               </div>
 
@@ -1124,7 +1333,34 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
 
             {/* Right Trajectory Viewport & KPIs */}
             <div className="lg:col-span-8 space-y-4">
-              {/* Dynamic Wellness Guardrail Banner */}
+              {/* Dynamic Wellness Guardrail & Experimental R&D Banners */}
+              {simResult.profile.hardStop && (
+                <div className="p-4 rounded-xl bg-fuchsia-950/40 border border-dashed border-fuchsia-400/60 text-fuchsia-100 text-xs sm:text-sm font-['Manrope'] space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/50 font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300 uppercase">
+                      <span className="material-symbols-outlined text-[12px]">science</span>
+                      EXPERIMENTAL WORK IN PROGRESS
+                    </span>
+                    <strong className="font-['JetBrains_Mono'] text-rose-300">
+                      HARD PHARMACOLOGICAL SAFETY STOP (R&amp;D PROTOTYPE)
+                    </strong>
+                  </div>
+                  <p>
+                    Strong CYP1A2 inhibition (e.g., fluvoxamine, fluoroquinolones) or chronic hepatic impairment can prolong caffeine half-life 5&times;–10&times; (31–160+ h). This experimental safety gate prototype suspends automated dosing guidance and is not shipped in V1.
+                  </p>
+                </div>
+              )}
+              {simResult.profile.experimental && !simResult.profile.hardStop && (
+                <div className="p-3.5 rounded-xl bg-fuchsia-950/20 border border-dashed border-fuchsia-400/40 text-fuchsia-200/90 text-xs font-['Manrope'] flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300 uppercase">
+                    <span className="material-symbols-outlined text-[12px]">science</span>
+                    EXPERIMENTAL WORK IN PROGRESS
+                  </span>
+                  <span>
+                    You are previewing an experimental CYP1A2 / physiological prior R&amp;D preset ({simResult.profile.label}). Not active in the shipping V1 consumer wellness app.
+                  </span>
+                </div>
+              )}
               {simResult.totalMg > simResult.profile.dailyCap && (
                 <div className="p-4 rounded-xl bg-rose-950/50 border border-rose-500/60 text-rose-200 text-xs sm:text-sm font-['Manrope']">
                   <strong className="font-['JetBrains_Mono'] text-rose-300">
@@ -1184,7 +1420,10 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     {simResult.jitterPct.toFixed(1)}%
                   </div>
                   <div className="text-[11px] font-['JetBrains_Mono'] tabular-nums text-[#8d90a5] mt-0.5">
-                    Peak Est: {Math.round(simResult.peakMg)} mg
+                    Peak: {Math.round(simResult.peakMg)} mg{' '}
+                    <span className="text-fuchsia-300/90">
+                      (~{simResult.peakCp.toFixed(2)} mg/L · Exp. WIP)
+                    </span>
                   </div>
                 </div>
 
@@ -1219,6 +1458,9 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       {simResult.points[hoverPkIdx].label} ·{' '}
                       <span className="text-[#ff5a1f] font-bold">
                         {simResult.points[hoverPkIdx].mg.toFixed(1)} mg est.
+                      </span>{' '}
+                      <span className="text-fuchsia-300/90">
+                        ({simResult.points[hoverPkIdx].cp.toFixed(2)} mg/L · Exp. WIP)
                       </span>{' '}
                       ·{' '}
                       <span className="text-[#00f0ff] font-bold">
@@ -1437,8 +1679,11 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     Selected Preset ({simResult.profile.label}, t½ = {simResult.profile.thalf.toFixed(1)} h):{' '}
                   </strong>
                   {simResult.profile.note} At 23:00 target bedtime, estimated caffeine remaining is{' '}
-                  <strong className="font-['JetBrains_Mono'] text-[#ffb77f]">{simResult.bedMg.toFixed(1)} mg</strong>.
-                  All values are personal wellness estimates and not medical advice.
+                  <strong className="font-['JetBrains_Mono'] text-[#ffb77f]">{simResult.bedMg.toFixed(1)} mg</strong>{' '}
+                  <span className="font-['JetBrains_Mono'] text-fuchsia-300/90">
+                    (est. Cp ≈ {simResult.bedCp.toFixed(2)} mg/L @ Vd 46.9 L · Experimental Work in Progress)
+                  </span>
+                  . All values are personal wellness estimates and not medical advice.
                 </div>
               </div>
             </div>
@@ -1613,6 +1858,47 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       <td className="py-3 px-3 font-['JetBrains_Mono'] text-[11px] text-[#e4beb3]">{row.halfLife}</td>
                       <td className="py-3 px-3 text-[#00f0ff] font-medium">{row.bedTarget}</td>
                       <td className="py-3 px-3 text-[#8d90a5]">{row.ceiling}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Experimental Work in Progress: CYP1A2 Physiological & Pharmacological Modifiers (Informed Bayesian Priors) */}
+          <div className="p-6 rounded-xl bg-fuchsia-950/15 border border-dashed border-fuchsia-400/35 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300 uppercase mb-1.5">
+                  <span className="material-symbols-outlined text-[12px]">science</span>
+                  EXPERIMENTAL WORK IN PROGRESS · R&amp;D LAB PROTOTYPE
+                </span>
+                <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
+                  CYP1A2 Physiological &amp; Pharmacological Modifiers (Informed Bayesian Priors)
+                </h2>
+                <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
+                  Research reference table mapping hepatic CYP1A2 phenotypes, receptor genetics, and drug/hepatic modifiers explored in our experimental R&amp;D modeling (not active in V1 consumer wellness app).
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-fuchsia-400/25 font-['JetBrains_Mono'] text-fuchsia-300/90 bg-[#0e0e10]">
+                    <th className="py-3 px-3 font-semibold">Biological / Pharmacological Factor</th>
+                    <th className="py-3 px-3 font-semibold">Reported PK Impact</th>
+                    <th className="py-3 px-3 font-semibold">Mechanism</th>
+                    <th className="py-3 px-3 font-semibold">Experimental R&amp;D Prior / Gate</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#282a36]/70 font-['Manrope']">
+                  {CYP1A2_MODIFIERS_EXPERIMENTAL.map((row) => (
+                    <tr key={row.factor} className="hover:bg-fuchsia-950/20 transition-colors">
+                      <td className="py-3 px-3 font-semibold text-[#e5e1e4]">{row.factor}</td>
+                      <td className="py-3 px-3 font-['JetBrains_Mono'] text-[11px] text-fuchsia-300">{row.impact}</td>
+                      <td className="py-3 px-3 text-[#8d90a5]">{row.mechanism}</td>
+                      <td className="py-3 px-3 text-[#e4beb3]/85">{row.researchControl}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1860,6 +2146,32 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
               <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] text-[11px] font-['Manrope'] text-[#e4beb3]/80 leading-relaxed">
                 <strong className="text-[#00f0ff]">HRV Metric Isolation Rule (Roadmap):</strong> Never mix SDNN and RMSSD across different wearable brands—all future 21-day trend scoring normalizes strictly within-device and within-metric.
               </div>
+
+              {/* Restored Experimental WIP: Gardiner 2023 Meta-Analysis & Wearable PSG Accuracy Ceilings */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="p-3 rounded-lg bg-fuchsia-950/15 border border-dashed border-fuchsia-400/35 space-y-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300">
+                      Gardiner 2023 Meta-Analysis
+                    </span>
+                    <span className="font-['JetBrains_Mono'] text-[9px] text-fuchsia-300/80 uppercase">Exp. WIP</span>
+                  </div>
+                  <p className="font-['Manrope'] text-[11px] text-[#e4beb3]/80 leading-relaxed">
+                    Pooled PSG impact: <strong className="text-[#e5e1e4]">−45.3 min TST</strong>, −7.0% efficiency, −11.4 min deep sleep, SOL +9.1 min, WASO +11.8 min.
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-fuchsia-950/15 border border-dashed border-fuchsia-400/35 space-y-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300">
+                      Wearable PSG Accuracy Ceilings
+                    </span>
+                    <span className="font-['JetBrains_Mono'] text-[9px] text-fuchsia-300/80 uppercase">Exp. WIP</span>
+                  </div>
+                  <p className="font-['Manrope'] text-[11px] text-[#e4beb3]/80 leading-relaxed">
+                    Schyvens 2025 / Robbins 2024: <strong className="text-[#e5e1e4]">91.7–96.3%</strong> sleep sensitivity, 29–52% wake specificity (κ = 0.65 Oura, 0.60 Apple Watch, 0.30–0.42 clinic).
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1993,7 +2305,8 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     <span>kₐ = 3.21 /h · F ≈ 0.72</span>
                   </div>
                   <p className="text-[#8d90a5] leading-relaxed">
-                    Sustained 5-minute mastication releases ~85% of caffeine (96% by 10 min), yielding faster initial uptake (~10 min) followed by a secondary peak (~45 min) when rapid onset is desired.
+                    Sustained 5-minute mastication releases ~85% of caffeine (96% by 10 min), yielding a biphasic plasma profile (~10 min early buccal peak &amp; ~45 min secondary GI peak in 9/14 subjects ·{' '}
+                    <span className="text-fuchsia-300/90">plasma sampling model: experimental work in progress</span>) when rapid onset is desired.
                   </p>
                 </div>
 
@@ -2002,7 +2315,10 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                     DSHEA Hardware Safety Payload Spec
                   </div>
                   <p className="text-[#e4beb3]/85 leading-relaxed">
-                    Aligned with FDA’s 2018 Highly Concentrated Caffeine Guidance and DSHEA 21 CFR &sect; 101.36, the pocket spray specifies a sealed, non-refillable 10 mg metered actuator, a hard <strong>500 mg maximum total bottle payload (50 sprays)</strong>, and opaque child-resistant packaging.
+                    Aligned with FDA’s 2018 Highly Concentrated Caffeine Guidance and DSHEA 21 CFR &sect; 101.36, the pocket spray specifies a sealed, non-refillable 10 mg metered actuator, a hard <strong>500 mg maximum total bottle payload (50 sprays)</strong>, and opaque child-resistant packaging.{' '}
+                    <span className="text-fuchsia-300/90">
+                      (Clinical toxicology rationale—1 g acute toxicity threshold, 2 g hospitalization, 3–5+ g lethality—is retained for hardware safety engineering as experimental work in progress.)
+                    </span>
                   </p>
                 </div>
               </div>
@@ -2076,108 +2392,194 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
       {/* ==================== TAB 5: PRIVACY WALL, WELLNESS GUARDRAILS & COMPLIANCE ==================== */}
       {activeSubTab === 'regulatory' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Live V1 Configurable Wellness Guardrail & Privacy-Wall Tester */}
-          <div className="lg:col-span-5 p-6 rounded-xl bg-[#121318] border border-emerald-400/30 space-y-5">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-['JetBrains_Mono'] text-[11px] text-emerald-300 font-bold">
-                  Deterministic Kotlin Guardrails
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-emerald-300">
-                  LIVE IN V1
-                </span>
+          {/* Left Column: Live V1 Guardrail Tester + Experimental 4-Gate Safety Prototype */}
+          <div className="lg:col-span-5 space-y-6">
+            {/* Live V1 Configurable Wellness Guardrail & Privacy-Wall Tester */}
+            <div className="p-6 rounded-xl bg-[#121318] border border-emerald-400/30 space-y-5">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-['JetBrains_Mono'] text-[11px] text-emerald-300 font-bold">
+                    Deterministic Kotlin Guardrails
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-['JetBrains_Mono'] text-[9px] font-bold text-emerald-300">
+                    LIVE IN V1
+                  </span>
+                </div>
+                <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mt-0.5">
+                  Configurable Ceiling &amp; Bedtime Cutoff Tester
+                </h2>
+                <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
+                  Test how our offline-first Kotlin estimator evaluates your locally configured daily ceiling and bedtime cutoff—independently of our privacy-walled AI advisory layer.
+                </p>
               </div>
-              <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mt-0.5">
-                Configurable Ceiling &amp; Bedtime Cutoff Tester
-              </h2>
-              <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
-                Test how our offline-first Kotlin estimator evaluates your locally configured daily ceiling and bedtime cutoff—independently of our privacy-walled AI advisory layer.
-              </p>
+
+              <div className="space-y-3.5 text-xs">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="daily-ceiling" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                      Daily Ceiling (mg)
+                    </label>
+                    <input
+                      id="daily-ceiling"
+                      type="number"
+                      min={100}
+                      max={400}
+                      step={25}
+                      value={dailyCeilingMg}
+                      onChange={(e) => setDailyCeilingMg(parseInt(e.target.value || '400', 10))}
+                      className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="planned-intake" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                      Planned 24h Total (mg)
+                    </label>
+                    <input
+                      id="planned-intake"
+                      type="number"
+                      min={0}
+                      max={600}
+                      step={20}
+                      value={plannedIntakeMg}
+                      onChange={(e) => setPlannedIntakeMg(parseInt(e.target.value || '0', 10))}
+                      className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="bedtime-target" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                      Bedtime Target
+                    </label>
+                    <select
+                      id="bedtime-target"
+                      value={bedtimeTargetMg}
+                      onChange={(e) => setBedtimeTargetMg(parseInt(e.target.value, 10) as 35 | 50)}
+                      className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] cursor-pointer"
+                    >
+                      <option value={50}>Standard (≤50 mg)</option>
+                      <option value={35}>Slower Pace (≤35 mg)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="hours-before-bed" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
+                      Hours Before Bed
+                    </label>
+                    <input
+                      id="hours-before-bed"
+                      type="number"
+                      min={1}
+                      max={16}
+                      step={1}
+                      value={hoursBeforeBed}
+                      onChange={(e) => setHoursBeforeBed(parseInt(e.target.value || '8', 10))}
+                      className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className={`p-4 rounded-xl border text-xs leading-relaxed space-y-1.5 ${
+                  guardrailEvaluation.tone === 'stop'
+                    ? 'bg-rose-950/40 border-rose-500/50 text-rose-200'
+                    : guardrailEvaluation.tone === 'caution'
+                    ? 'bg-amber-950/40 border-amber-500/50 text-amber-200'
+                    : 'bg-emerald-500/10 border-emerald-400/40 text-[#e5e1e4]'
+                }`}
+              >
+                <div className="font-['JetBrains_Mono'] font-bold">{guardrailEvaluation.heading}</div>
+                <p className="font-['Manrope'] opacity-90">{guardrailEvaluation.detail}</p>
+              </div>
+
+              <div className="p-3.5 rounded-lg bg-[#0e0e10] border border-[#282a36] text-[11px] font-['Manrope'] text-[#8d90a5] leading-relaxed">
+                <strong className="text-[#00f0ff]">Strict Privacy Wall Verified:</strong> Raw Android Health Connect records stay strictly in local Room + DataStore storage (with Leave-No-Trace backup exclusion) and are never exposed to <code className="font-['JetBrains_Mono'] text-[#ffb59e]">CaffeineAdvisoryAiService</code>.
+              </div>
             </div>
 
-            <div className="space-y-3.5 text-xs">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="daily-ceiling" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
-                    Daily Ceiling (mg)
-                  </label>
-                  <input
-                    id="daily-ceiling"
-                    type="number"
-                    min={100}
-                    max={400}
-                    step={25}
-                    value={dailyCeilingMg}
-                    onChange={(e) => setDailyCeilingMg(parseInt(e.target.value || '400', 10))}
-                    className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
-                  />
+            {/* Restored Experimental Work in Progress: 4-Gate Pharmacological Safety Gate Tester */}
+            <div className="p-6 rounded-xl bg-fuchsia-950/15 border border-dashed border-fuchsia-400/35 space-y-4">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 font-['JetBrains_Mono'] text-[10px] font-bold text-fuchsia-300 uppercase">
+                    <span className="material-symbols-outlined text-[12px]">science</span>
+                    EXPERIMENTAL WORK IN PROGRESS
+                  </span>
+                  <span className="font-['JetBrains_Mono'] text-[10px] text-[#8d90a5]">R&amp;D Lab Prototype</span>
                 </div>
-                <div>
-                  <label htmlFor="planned-intake" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
-                    Planned 24h Total (mg)
-                  </label>
-                  <input
-                    id="planned-intake"
-                    type="number"
-                    min={0}
-                    max={600}
-                    step={20}
-                    value={plannedIntakeMg}
-                    onChange={(e) => setPlannedIntakeMg(parseInt(e.target.value || '0', 10))}
-                    className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
-                  />
-                </div>
+                <h2 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mt-1">
+                  4-Gate Pharmacological Safety Tester
+                </h2>
+                <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-1">
+                  Experimental R&amp;D screening logic exploring age (&lt;18), pregnancy/lactation (200 mg cap), CYP1A2 drug-interaction inhibitors, and hepatic impairment hard stops. Not active in V1 consumer wellness app.
+                </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-3 text-xs">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="exp-age" className="block font-['JetBrains_Mono'] text-fuchsia-300 mb-1.5">
+                      Age (Years)
+                    </label>
+                    <input
+                      id="exp-age"
+                      type="number"
+                      min={12}
+                      max={90}
+                      value={expAge}
+                      onChange={(e) => setExpAge(parseInt(e.target.value || '18', 10))}
+                      className="w-full rounded-lg border border-fuchsia-400/30 bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-fuchsia-400"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="exp-planned-mg" className="block font-['JetBrains_Mono'] text-fuchsia-300 mb-1.5">
+                      Planned 24h (mg)
+                    </label>
+                    <input
+                      id="exp-planned-mg"
+                      type="number"
+                      min={0}
+                      max={600}
+                      step={20}
+                      value={expPlannedMg}
+                      onChange={(e) => setExpPlannedMg(parseInt(e.target.value || '0', 10))}
+                      className="w-full rounded-lg border border-fuchsia-400/30 bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-fuchsia-400"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label htmlFor="bedtime-target" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
-                    Bedtime Target
+                  <label htmlFor="exp-condition" className="block font-['JetBrains_Mono'] text-fuchsia-300 mb-1.5">
+                    Physiological / CYP1A2 Modifier (Experimental WIP)
                   </label>
                   <select
-                    id="bedtime-target"
-                    value={bedtimeTargetMg}
-                    onChange={(e) => setBedtimeTargetMg(parseInt(e.target.value, 10) as 35 | 50)}
-                    className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] cursor-pointer"
+                    id="exp-condition"
+                    value={expCondition}
+                    onChange={(e) => setExpCondition(e.target.value as 'none' | 'pregnant' | 'inhibitor' | 'hepatic')}
+                    className="w-full rounded-lg border border-fuchsia-400/30 bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] text-[#e5e1e4] focus:outline-none focus:border-fuchsia-400 cursor-pointer"
                   >
-                    <option value={50}>Standard (≤50 mg)</option>
-                    <option value={35}>Slower Pace (≤35 mg)</option>
+                    <option value="none">None (Baseline Adult Reference)</option>
+                    <option value="pregnant">Pregnancy / Lactation (200 mg Ceiling)</option>
+                    <option value="inhibitor">CYP1A2 Inhibitor (Fluvoxamine / Fluoroquinolones / Mexiletine)</option>
+                    <option value="hepatic">Chronic Hepatic Impairment / Cirrhosis</option>
                   </select>
                 </div>
-
-                <div>
-                  <label htmlFor="hours-before-bed" className="block font-['JetBrains_Mono'] text-[#ffb59e] mb-1.5">
-                    Hours Before Bed
-                  </label>
-                  <input
-                    id="hours-before-bed"
-                    type="number"
-                    min={1}
-                    max={16}
-                    step={1}
-                    value={hoursBeforeBed}
-                    onChange={(e) => setHoursBeforeBed(parseInt(e.target.value || '8', 10))}
-                    className="w-full rounded-lg border border-[#282a36] bg-[#1c1b1d] px-3 py-2 font-['JetBrains_Mono'] tabular-nums text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f]"
-                  />
-                </div>
               </div>
-            </div>
 
-            <div
-              className={`p-4 rounded-xl border text-xs leading-relaxed space-y-1.5 ${
-                guardrailEvaluation.tone === 'stop'
-                  ? 'bg-rose-950/40 border-rose-500/50 text-rose-200'
-                  : guardrailEvaluation.tone === 'caution'
-                  ? 'bg-amber-950/40 border-amber-500/50 text-amber-200'
-                  : 'bg-emerald-500/10 border-emerald-400/40 text-[#e5e1e4]'
-              }`}
-            >
-              <div className="font-['JetBrains_Mono'] font-bold">{guardrailEvaluation.heading}</div>
-              <p className="font-['Manrope'] opacity-90">{guardrailEvaluation.detail}</p>
-            </div>
-
-            <div className="p-3.5 rounded-lg bg-[#0e0e10] border border-[#282a36] text-[11px] font-['Manrope'] text-[#8d90a5] leading-relaxed">
-              <strong className="text-[#00f0ff]">Strict Privacy Wall Verified:</strong> Raw Android Health Connect records stay strictly in local Room + DataStore storage (with Leave-No-Trace backup exclusion) and are never exposed to <code className="font-['JetBrains_Mono'] text-[#ffb59e]">CaffeineAdvisoryAiService</code>.
+              <div
+                className={`p-4 rounded-xl border text-xs leading-relaxed space-y-1.5 ${
+                  experimentalGateEvaluation.tone === 'stop'
+                    ? 'bg-rose-950/40 border-rose-500/50 text-rose-200'
+                    : experimentalGateEvaluation.tone === 'caution'
+                    ? 'bg-amber-950/40 border-amber-500/50 text-amber-200'
+                    : 'bg-fuchsia-500/10 border-fuchsia-400/40 text-fuchsia-100'
+                }`}
+              >
+                <div className="font-['JetBrains_Mono'] font-bold">{experimentalGateEvaluation.heading}</div>
+                <p className="font-['Manrope'] opacity-90">{experimentalGateEvaluation.detail}</p>
+              </div>
             </div>
           </div>
 
@@ -2189,20 +2591,21 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                   Privacy, Platform &amp; Wellness Compliance Matrix
                 </h2>
                 <p className="font-['Manrope'] text-xs text-[#8d90a5] mt-0.5">
-                  Active V1 Android &amp; Wear OS engineering controls alongside planned cross-platform governance.
+                  Active V1 Android &amp; Wear OS controls, planned cross-platform governance, and experimental international R&amp;D compliance tracking.
                 </p>
               </div>
 
               <div className="inline-flex rounded-lg bg-[#1c1b1d] p-1 border border-[#282a36] overflow-x-auto shrink-0">
                 {[
-                  { id: 'all', label: 'All (6)' },
-                  { id: 'live', label: 'Live in V1 (4)' },
+                  { id: 'all', label: 'All (9)' },
+                  { id: 'live', label: 'Live V1 (4)' },
                   { id: 'roadmap', label: 'Roadmap (2)' },
+                  { id: 'experimental', label: 'Exp. WIP (3)' },
                 ].map((f) => (
                   <button
                     key={f.id}
                     type="button"
-                    onClick={() => setComplianceFilter(f.id as 'all' | 'live' | 'roadmap')}
+                    onClick={() => setComplianceFilter(f.id as 'all' | 'live' | 'roadmap' | 'experimental')}
                     className={`px-2.5 py-1 rounded font-['JetBrains_Mono'] text-[11px] whitespace-nowrap cursor-pointer transition-colors ${
                       complianceFilter === f.id
                         ? 'bg-[#ff5a1f] text-[#0e0e10] font-bold'
@@ -2222,7 +2625,9 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                   className={`p-4 rounded-xl border space-y-1.5 ${
                     item.status === 'LIVE IN V1'
                       ? 'bg-[#1c1b1d] border-[#282a36]'
-                      : 'bg-[#16171d]/75 border-dashed border-[#383a4a]'
+                      : item.status === 'ROADMAP'
+                      ? 'bg-[#16171d]/75 border-dashed border-[#383a4a]'
+                      : 'bg-fuchsia-950/15 border-dashed border-fuchsia-400/35'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2231,7 +2636,9 @@ export const CyberPhysicalScienceSubpage: React.FC<CyberPhysicalScienceSubpagePr
                       className={`px-2 py-0.5 rounded-full border font-['JetBrains_Mono'] text-[9px] font-bold uppercase ${
                         item.status === 'LIVE IN V1'
                           ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
-                          : 'bg-amber-500/10 border-amber-400/30 text-[#ffb77f]'
+                          : item.status === 'ROADMAP'
+                          ? 'bg-amber-500/10 border-amber-400/30 text-[#ffb77f]'
+                          : 'bg-fuchsia-500/15 border-fuchsia-400/40 text-fuchsia-300'
                       }`}
                     >
                       {item.status}
