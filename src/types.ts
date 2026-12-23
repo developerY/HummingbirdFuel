@@ -31,13 +31,14 @@ export interface CartItem {
   subscriptionIntervalWeeks?: number;
 }
 
-export interface Testimonial {
+export interface UseCaseScenario {
   id: string;
-  rating: number;
-  quote: string;
-  author: string;
+  tag: string;
   title: string;
-  initials: string;
+  summary: string;
+  workflowLabel: string;
+  workflowDetail: string;
+  icon: string;
   colorClass: string;
 }
 

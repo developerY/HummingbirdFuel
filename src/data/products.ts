@@ -1,4 +1,4 @@
-import { Product, Testimonial } from '../types';
+import { Product, UseCaseScenario } from '../types';
 
 export const PRODUCTS: Product[] = [
   {
@@ -208,32 +208,38 @@ export const PRODUCTS: Product[] = [
   }
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
+export const USE_CASE_SCENARIOS: UseCaseScenario[] = [
   {
-    id: 'test-1',
-    rating: 5,
-    quote: '"I replaced my four daily espresso shots with two metered sprays of AM Fuel. Zero jitters, no sour stomach, and my wearable sleep tracking showed noticeably deeper rest within the first week."',
-    author: 'Dr. Kieran Vance',
-    title: 'Longevity Researcher & Triathlete',
-    initials: 'DR',
-    colorClass: 'text-[#ffb59e]'
+    id: 'usecase-workday',
+    tag: 'Use Case 01 · Knowledge Work',
+    title: 'Steady Morning Focus Without Café Variance',
+    summary:
+      'For professionals looking to replace unpredictable espresso shots or sugary energy drinks with repeatable 10 mg metered servings. Front-loading smaller morning doses and logging with 1 tap on Android or Wear OS helps keep estimated caffeine remaining visible against an afternoon cutoff.',
+    workflowLabel: 'Example Workflow',
+    workflowDetail: 'Front-loaded 10–30 mg servings · Configurable daily ceiling',
+    icon: 'laptop_mac',
+    colorClass: 'text-[#ffb59e]',
   },
   {
-    id: 'test-2',
-    rating: 5,
-    quote: '"Metered 10 mg sprays let me dial in exact alertness without coffee jitters or afternoon crashes. Stopping at my PK cutoff and using the PM spray completely transformed my evening wind-down."',
-    author: 'Elena Rostova',
-    title: 'Tech Founder & High-Output Executive',
-    initials: 'EL',
-    colorClass: 'text-[#ffb77f]'
+    id: 'usecase-training',
+    tag: 'Use Case 02 · Athletic & Active Schedules',
+    title: 'Portable Pre-Session Fuel With Bedtime Visibility',
+    summary:
+      'For runners, cyclists, and gym-goers who prefer pocket-sized, zero-sugar, zero-bloat caffeine delivery—and want to check how a late-afternoon serving impacts estimated bedtime remaining before deciding whether to take another dose.',
+    workflowLabel: 'Example Workflow',
+    workflowDetail: '10 mg incremental steps · Pre-bedtime cutoff check',
+    icon: 'directions_run',
+    colorClass: 'text-[#ffb77f]',
   },
   {
-    id: 'test-3',
-    rating: 5,
-    quote: '"As a flight engineer working across multiple time zones, my circadian rhythm was wrecked. Hummingbird Fuel gave me complete operational control over my wake and sleep windows."',
-    author: 'Marcus Kane',
-    title: 'Commercial Flight Specialist',
-    initials: 'MK',
-    colorClass: 'text-[#00f0ff]'
-  }
+    id: 'usecase-travel',
+    tag: 'Use Case 03 · Travel & Shifting Schedules',
+    title: 'Offline-First Tracking Across Time Zones',
+    summary:
+      'For travelers and rotating-shift schedules crossing time zones or Daylight Saving changes where normal routines slip. A sealed pocket flask paired with offline-first, timezone- and DST-safe Kotlin decay tracking works on flights without needing cloud connectivity.',
+    workflowLabel: 'Example Workflow',
+    workflowDetail: 'Offline Android + Wear OS · Timezone & DST-safe math',
+    icon: 'flight_takeoff',
+    colorClass: 'text-[#00f0ff]',
+  },
 ];
