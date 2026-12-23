@@ -3,7 +3,51 @@ import React, { useState } from 'react';
 export const ContactScreen: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedCoa, setSelectedCoa] = useState<string | null>(null);
-  const [submitRef, setSubmitRef] = useState<string | null>(null);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [category, setCategory] = useState('Personalized Microdose Protocol Advice');
+  const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isSending) return;
+
+    setSubmitError(null);
+    setSentSuccess(false);
+    setIsSending(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, category, message, website }),
+      });
+
+      const data = await response.json().catch(() => ({ ok: false }));
+      if (!response.ok || !data.ok) {
+        setSubmitError(
+          typeof data.error === 'string'
+            ? data.error
+            : 'Unable to send your message right now. Please try again shortly.'
+        );
+        return;
+      }
+
+      setSentSuccess(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+      setWebsite('');
+    } catch {
+      setSubmitError('Network error while sending your message. Please try again.');
+    } finally {
+      setIsSending(false);
+    }
+  };
 
   const faqs = [
     {
@@ -73,8 +117,8 @@ export const ContactScreen: React.FC = () => {
 
                 <div className="flex items-center gap-2 pt-2 text-[#8d90a5]">
                   <span className="material-symbols-outlined text-[#ff5a1f] text-[18px]">mail</span>
-                  <a href="mailto:lab@hummingbirdfuel.com" className="text-[#e5e1e4] hover:text-[#ff5a1f]">
-                    lab@hummingbirdfuel.com
+                  <a href="mailto:contact@hummingbirdfuel.com" className="text-[#e5e1e4] hover:text-[#ff5a1f]">
+                    contact@hummingbirdfuel.com
                   </a>
                 </div>
               </div>
@@ -106,26 +150,52 @@ export const ContactScreen: React.FC = () => {
 
           {/* Right: Submission Form */}
           <div className="lg:col-span-7">
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSubmitRef('HF-' + Math.floor(100000 + Math.random() * 900000));
-              }}
-              className="flex flex-col gap-4"
-            >
-              {submitRef && (
-                <div className="p-3.5 rounded-lg bg-[#00f0ff]/10 border border-[#00f0ff]/40 text-xs font-['JetBrains_Mono'] text-[#00f0ff]">
-                  Inquiry logged by our bio-optimization team. Reference #{submitRef}.
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              {sentSuccess && (
+                <div
+                  role="status"
+                  className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-400/40 text-xs font-['JetBrains_Mono'] text-emerald-300 flex items-center gap-2"
+                >
+                  <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                  <span>Your message has been sent.</span>
                 </div>
               )}
+
+              {submitError && (
+                <div
+                  role="alert"
+                  className="p-3.5 rounded-lg bg-rose-950/40 border border-rose-500/50 text-xs font-['JetBrains_Mono'] text-rose-200 flex items-center gap-2"
+                >
+                  <span className="material-symbols-outlined text-[18px]">error</span>
+                  <span>{submitError}</span>
+                </div>
+              )}
+
+              {/* Hidden honeypot field */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-screen-website">Website</label>
+                <input
+                  id="contact-screen-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-['JetBrains_Mono'] text-[#8d90a5] block mb-1">Your Full Name</label>
                   <input
                     type="text"
                     required
+                    maxLength={120}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    disabled={isSending}
                     placeholder="e.g. Dr. Jordan Cole"
-                    className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none"
+                    className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none disabled:opacity-60"
                   />
                 </div>
                 <div>
@@ -133,19 +203,34 @@ export const ContactScreen: React.FC = () => {
                   <input
                     type="email"
                     required
+                    maxLength={254}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    disabled={isSending}
                     placeholder="jordan@apex.bio"
-                    className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none"
+                    className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none disabled:opacity-60"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="text-xs font-['JetBrains_Mono'] text-[#8d90a5] block mb-1">Inquiry Category</label>
-                <select className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none cursor-pointer">
-                  <option>Personalized Microdose Protocol Advice</option>
-                  <option>Athletic Team &amp; High-Output Executive Wholesale</option>
-                  <option>Clinical Research &amp; Pharmacokinetic Press</option>
-                  <option>Order Inquiries &amp; International Priority Shipping</option>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  disabled={isSending}
+                  className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none cursor-pointer disabled:opacity-60"
+                >
+                  <option value="Personalized Microdose Protocol Advice">Personalized Microdose Protocol Advice</option>
+                  <option value="Athletic Team & High-Output Executive Wholesale">
+                    Athletic Team &amp; High-Output Executive Wholesale
+                  </option>
+                  <option value="Clinical Research & Pharmacokinetic Press">
+                    Clinical Research &amp; Pharmacokinetic Press
+                  </option>
+                  <option value="Order Inquiries & International Priority Shipping">
+                    Order Inquiries &amp; International Priority Shipping
+                  </option>
                 </select>
               </div>
 
@@ -154,17 +239,25 @@ export const ContactScreen: React.FC = () => {
                 <textarea
                   rows={5}
                   required
+                  minLength={5}
+                  maxLength={4000}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  disabled={isSending}
                   placeholder="Specify your circadian schedule, caffeine sensitivity, or research scope..."
-                  className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none placeholder:text-[#8d90a5]/50"
+                  className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none placeholder:text-[#8d90a5]/50 disabled:opacity-60"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-lg cursor-pointer flex items-center justify-center gap-2"
+                disabled={isSending}
+                className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-lg cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
-                <span className="material-symbols-outlined text-[18px]">send</span>
-                <span>Transmit Secure Inquiry</span>
+                <span className={`material-symbols-outlined text-[18px] ${isSending ? 'animate-spin' : ''}`}>
+                  {isSending ? 'progress_activity' : 'send'}
+                </span>
+                <span>{isSending ? 'Sending Message...' : 'Transmit Secure Inquiry'}</span>
               </button>
             </form>
           </div>

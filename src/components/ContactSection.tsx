@@ -1,26 +1,66 @@
 import React, { useState } from 'react';
 
+const INQUIRY_LABELS: Record<string, string> = {
+  protocol: 'Dosage & Protocol Advice',
+  store: 'Order & Shipping Support',
+  wholesale: 'Athletic Team / Wholesale',
+  press: 'Research & Clinical Press',
+};
+
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [inquiryType, setInquiryType] = useState('protocol');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [ticketId, setTicketId] = useState('');
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !message) return;
+    if (!name || !email || !message || isSending) return;
 
-    const randomId = 'HF-REQ-' + Math.floor(100000 + Math.random() * 900000);
-    setTicketId(randomId);
-    setSubmitted(true);
+    setSubmitError(null);
+    setIsSending(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          category: INQUIRY_LABELS[inquiryType] || 'General Inquiry',
+          message,
+          website,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({ ok: false }));
+      if (!response.ok || !data.ok) {
+        setSubmitError(
+          typeof data.error === 'string'
+            ? data.error
+            : 'Unable to send your message right now. Please try again shortly.'
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError('Network error while sending your message. Please try again.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleReset = () => {
     setName('');
     setEmail('');
     setMessage('');
+    setWebsite('');
+    setSubmitError(null);
     setSubmitted(false);
   };
 
@@ -46,8 +86,8 @@ export const ContactSection: React.FC = () => {
               <div className="flex flex-col gap-4 font-['JetBrains_Mono'] text-sm text-[#e5e1e4] mb-10">
                 <div className="flex items-center gap-3">
                   <span className="material-symbols-outlined text-[#ffb59e] text-[20px] shrink-0">mail</span>
-                  <a href="mailto:lab@hummingbirdfuel.com" className="hover:text-[#ff5a1f] transition-colors">
-                    lab@hummingbirdfuel.com
+                  <a href="mailto:contact@hummingbirdfuel.com" className="hover:text-[#ff5a1f] transition-colors">
+                    contact@hummingbirdfuel.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
@@ -72,28 +112,51 @@ export const ContactSection: React.FC = () => {
           {/* Right Column: Interactive Form */}
           <div className="lg:col-span-6">
             {submitted ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-8 rounded-2xl bg-[#1c1b1d] border border-[#ff5a1f]/30 animate-fadeIn">
-                <div className="w-16 h-16 rounded-full bg-[#ff5a1f]/20 border border-[#ff5a1f] flex items-center justify-center text-[#ff5a1f] mb-4">
+              <div
+                role="status"
+                className="h-full flex flex-col items-center justify-center text-center p-8 rounded-2xl bg-[#1c1b1d] border border-emerald-400/35 animate-fadeIn"
+              >
+                <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-400 flex items-center justify-center text-emerald-300 mb-4">
                   <span className="material-symbols-outlined text-[32px]">check</span>
                 </div>
                 <h3 className="font-['Space_Grotesk'] text-2xl font-bold text-[#e5e1e4] mb-2">
-                  Message Transmitted
+                  Message Sent
                 </h3>
-                <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 max-w-sm mb-4">
-                  Your inquiry has been encrypted and routed directly to our chief neuro-formulation team.
+                <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 max-w-sm mb-6">
+                  Your message has been sent. We will follow up with you shortly.
                 </p>
-                <div className="p-3 rounded-lg bg-[#121318] border border-[#282a36] font-['JetBrains_Mono'] text-xs text-[#ffb77f] mb-6">
-                  DISPATCH REF: {ticketId}
-                </div>
                 <button
                   onClick={handleReset}
                   className="px-6 py-2.5 rounded-lg bg-[#2a2a2c] text-[#e5e1e4] hover:bg-[#353437] font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold cursor-pointer"
                 >
-                  Send Another Transmission
+                  Send Another Message
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-lg bg-rose-950/40 border border-rose-500/50 text-xs font-['JetBrains_Mono'] text-rose-200 flex items-center gap-2"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">error</span>
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
+                {/* Hidden honeypot field */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-section-website">Website</label>
+                  <input
+                    id="contact-section-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 <div>
                   <label className="font-['JetBrains_Mono'] text-xs text-[#e4beb3]/80 uppercase tracking-wider block mb-1.5 font-medium">
                     Your Name
@@ -101,7 +164,9 @@ export const ContactSection: React.FC = () => {
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all"
+                    disabled={isSending}
+                    maxLength={120}
+                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all disabled:opacity-60"
                     placeholder="e.g. Dr. Alex Mercer"
                     required
                     type="text"
@@ -115,7 +180,9 @@ export const ContactSection: React.FC = () => {
                   <input
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all"
+                    disabled={isSending}
+                    maxLength={254}
+                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all disabled:opacity-60"
                     placeholder="alex@performance.bio"
                     required
                     type="email"
@@ -129,7 +196,8 @@ export const ContactSection: React.FC = () => {
                   <select
                     value={inquiryType}
                     onChange={(e) => setInquiryType(e.target.value)}
-                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] cursor-pointer"
+                    disabled={isSending}
+                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] cursor-pointer disabled:opacity-60"
                   >
                     <option value="protocol">Dosage &amp; Protocol Advice</option>
                     <option value="store">Order &amp; Shipping Support</option>
@@ -145,7 +213,10 @@ export const ContactSection: React.FC = () => {
                   <textarea
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all"
+                    disabled={isSending}
+                    minLength={5}
+                    maxLength={4000}
+                    className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all disabled:opacity-60"
                     placeholder="Describe your circadian schedule or partnership proposal..."
                     required
                     rows={4}
@@ -153,11 +224,14 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <button
-                  className="w-full py-4 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-sm uppercase tracking-wide hover:brightness-110 shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                  disabled={isSending}
+                  className="w-full py-4 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-sm uppercase tracking-wide hover:brightness-110 shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   type="submit"
                 >
-                  <span className="material-symbols-outlined text-[20px]">send</span>
-                  <span>Transmit Message</span>
+                  <span className={`material-symbols-outlined text-[20px] ${isSending ? 'animate-spin' : ''}`}>
+                    {isSending ? 'progress_activity' : 'send'}
+                  </span>
+                  <span>{isSending ? 'Sending Message...' : 'Transmit Message'}</span>
                 </button>
               </form>
             )}
