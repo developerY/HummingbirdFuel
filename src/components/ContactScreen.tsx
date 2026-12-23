@@ -130,26 +130,26 @@ export const ContactScreen: React.FC = () => {
               </div>
             </div>
 
-            {/* CoA trigger button */}
+            {/* Planned QA Target Benchmarks Card */}
             <div className="p-4 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] font-bold">
-                  3rd-Party Lab Certificates (CoA)
+                  Planned 3rd-Party Lab QA Targets
                 </span>
-                <span className="text-[10px] font-['JetBrains_Mono'] text-[#ffb59e] uppercase">
-                  Batch #HF-2025-04
+                <span className="text-[10px] font-['JetBrains_Mono'] text-[#ffb77f] uppercase">
+                  Pre-Release
                 </span>
               </div>
               <p className="font-['Manrope'] text-xs text-[#8d90a5] mb-3">
-                All batches verified for zero heavy metals, microbiological purity, and verified active peptide concentrations.
+                Products are currently formulating in closed alpha/beta. Independent third-party HPLC, heavy-metal, and microbial Certificates of Analysis are planned for every commercial batch prior to public release.
               </p>
               <button
                 type="button"
-                onClick={() => setSelectedCoa('HF-2025-04')}
+                onClick={() => setSelectedCoa('PRE-RELEASE-TARGETS')}
                 className="w-full py-2 rounded-lg bg-[#2a2a2c] hover:bg-[#353437] text-xs font-['JetBrains_Mono'] uppercase tracking-wider text-[#ffb77f] flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px]">verified</span>
-                <span>View Certificate of Analysis</span>
+                <span className="material-symbols-outlined text-[16px]">science</span>
+                <span>View Target Lab QA Benchmarks</span>
               </button>
             </div>
           </div>
@@ -200,7 +200,7 @@ export const ContactScreen: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     disabled={isSending}
-                    placeholder="e.g. Dr. Jordan Cole"
+                    placeholder="Your name"
                     className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none disabled:opacity-60"
                   />
                 </div>
@@ -213,7 +213,7 @@ export const ContactScreen: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={isSending}
-                    placeholder="jordan@apex.bio"
+                    placeholder="you@example.com"
                     className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none disabled:opacity-60"
                   />
                 </div>
@@ -228,14 +228,14 @@ export const ContactScreen: React.FC = () => {
                   className="w-full bg-[#1c1b1d] border border-[#282a36] rounded-lg px-4 py-2.5 text-sm text-[#e5e1e4] focus:border-[#ff5a1f] focus:outline-none cursor-pointer disabled:opacity-60"
                 >
                   <option value="Personalized Microdose Protocol Advice">Personalized Microdose Protocol Advice</option>
-                  <option value="Athletic Team & High-Output Executive Wholesale">
-                    Athletic Team &amp; High-Output Executive Wholesale
+                  <option value="Closed Alpha / Beta Testing & Waitlist Inquiries">
+                    Closed Alpha / Beta Testing &amp; Waitlist Inquiries
                   </option>
                   <option value="Clinical Research & Pharmacokinetic Press">
-                    Clinical Research &amp; Pharmacokinetic Press
+                    Research &amp; Pharmacokinetic Collaboration
                   </option>
-                  <option value="Order Inquiries & International Priority Shipping">
-                    Order Inquiries &amp; International Priority Shipping
+                  <option value="Android & Wear OS App Support">
+                    Android &amp; Wear OS App Support
                   </option>
                 </select>
               </div>
@@ -311,14 +311,14 @@ export const ContactScreen: React.FC = () => {
           </div>
         </div>
 
-        {/* Certificate of Analysis Modal */}
+        {/* Target Lab Quality Benchmarks Modal (Pre-Release) */}
         {selectedCoa && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div onClick={() => setSelectedCoa(null)} className="absolute inset-0 bg-black/80 backdrop-blur-md" />
             <div className="relative w-full max-w-lg bg-[#121318] border border-[#282a36] rounded-2xl shadow-2xl p-6 z-10">
               <div className="flex justify-between items-center pb-3 border-b border-[#282a36] mb-4">
                 <div className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  Certificate of Analysis: {selectedCoa}
+                  Target 3rd-Party Lab QA Benchmarks
                 </div>
                 <button
                   onClick={() => setSelectedCoa(null)}
@@ -328,22 +328,26 @@ export const ContactScreen: React.FC = () => {
                 </button>
               </div>
 
+              <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-400/30 text-xs font-['Manrope'] text-[#e4beb3]/90 mb-4 leading-relaxed">
+                <strong className="text-[#ffb77f]">Pre-Release Notice:</strong> Products are currently formulating in closed alpha/beta. These specifications are our target release benchmarks—not certified results from a commercial batch.
+              </div>
+
               <div className="space-y-3 text-xs font-['JetBrains_Mono'] mb-6">
-                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                  <span className="text-[#8d90a5]">Heavy Metals (Lead, Cadmium, Arsenic):</span>
-                  <span className="text-[#ffb59e] font-bold">&lt;0.001 PPM (PASSED)</span>
+                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                  <span className="text-[#8d90a5]">Heavy Metals Target (Pb, Cd, As, Hg):</span>
+                  <span className="text-[#ffb59e] font-bold text-right">Target: Below USP Limits</span>
                 </div>
-                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                  <span className="text-[#8d90a5]">HPLC Active Potency Calibration:</span>
-                  <span className="text-[#ffb77f] font-bold">100.2% Target (PASSED)</span>
+                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                  <span className="text-[#8d90a5]">HPLC Active Dose Uniformity:</span>
+                  <span className="text-[#ffb77f] font-bold text-right">Target: 10 mg ±2% / spray</span>
                 </div>
-                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                  <span className="text-[#8d90a5]">Microbial Aerobic Colony Count:</span>
-                  <span className="text-[#00f0ff] font-bold">0 CFU/g (STERILE)</span>
+                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                  <span className="text-[#8d90a5]">Microbial Purity Standard:</span>
+                  <span className="text-[#00f0ff] font-bold text-right">Target: USP &lt;61&gt;/&lt;62&gt; Pass</span>
                 </div>
-                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                  <span className="text-[#8d90a5]">Aerosol Droplet Mean Diameter:</span>
-                  <span className="text-[#e5e1e4] font-bold">5.12 μm ±0.15 μm</span>
+                <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                  <span className="text-[#8d90a5]">Sealed AM Flask Safety Cap:</span>
+                  <span className="text-[#e5e1e4] font-bold text-right">Target: ≤500 mg Max</span>
                 </div>
               </div>
 
@@ -351,7 +355,7 @@ export const ContactScreen: React.FC = () => {
                 onClick={() => setSelectedCoa(null)}
                 className="w-full py-2.5 rounded-lg bg-[#ff5a1f] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs uppercase tracking-wider hover:bg-[#ff8a00] cursor-pointer"
               >
-                Close Certificate
+                Close Target Benchmarks
               </button>
             </div>
           </div>

@@ -252,10 +252,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="material-symbols-outlined text-[18px] text-[#00f0ff] mt-0.5">nights_stay</span>
                       <div>
                         <div className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4] group-hover:text-[#00f0ff]">
-                          PM Delta Night Reset
+                          PM Evening Night Reset
                         </div>
                         <div className="font-['Manrope'] text-[11px] text-[#8d90a5]">
-                          L-Theanine + Chelated Magnesium Bisglycinate
+                          L-Theanine + Magnesium Bisglycinate target
                         </div>
                       </div>
                     </button>
@@ -267,10 +267,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="material-symbols-outlined text-[18px] text-[#a0e8af] mt-0.5">recycling</span>
                       <div>
                         <div className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4] group-hover:text-[#a0e8af]">
-                          Refill Duos &amp; 3-Packs
+                          Hardware &amp; Multi-Pack Concepts
                         </div>
                         <div className="font-['Manrope'] text-[11px] text-[#8d90a5]">
-                          Continuous delivery cartridge replenishments
+                          Titanium shell &amp; sealed multi-unit R&amp;D
                         </div>
                       </div>
                     </button>
@@ -282,10 +282,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="material-symbols-outlined text-[18px] text-[#ffb59e] mt-0.5">verified_user</span>
                       <div>
                         <div className="font-['Space_Grotesk'] text-xs font-bold text-[#e5e1e4] group-hover:text-[#ffb59e]">
-                          COA Lab Verification
+                          Planned Lab QA Targets
                         </div>
                         <div className="font-['Manrope'] text-[11px] text-[#8d90a5]">
-                          HPLC purity assays &amp; batch certificates
+                          Pre-release HPLC &amp; purity benchmarks
                         </div>
                       </div>
                     </button>
@@ -458,17 +458,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             </kbd>
           </button>
 
-          {/* Shop Direct CTA */}
+          {/* Lab Store CTA */}
           <button
             onClick={() => handleNavigate({ screen: 'store', subpage: 'all' })}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#2a2a2c] text-[#e5e1e4] hover:bg-[#39393b] font-['JetBrains_Mono'] text-xs font-semibold uppercase tracking-wider transition-all border border-[#5b4038]/40 hover:border-[#ff5a1f]/50 cursor-pointer"
           >
-            Shop Direct
+            Lab Store
           </button>
 
-          {/* Cart Trigger */}
+          {/* Draft Queue / Cart Trigger */}
           <button
-            aria-label="View Cart"
+            aria-label="View Draft Queue"
+            title="Draft Formulation Queue (Closed Alpha/Beta)"
             onClick={onOpenCart}
             className="relative p-2.5 rounded-lg bg-[#201f21] hover:bg-[#2a2a2c] text-[#e4beb3] hover:text-[#e5e1e4] transition-colors cursor-pointer border border-transparent hover:border-[#282a36]"
             type="button"
@@ -481,11 +482,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
 
-          {/* User Biohacker Profile Trigger */}
+          {/* Sample Wellness UI Preview Trigger */}
           <button
             onClick={onOpenProfile}
-            aria-label="Biohacker Telemetry"
-            title="Bio-Optimization Telemetry"
+            aria-label="Sample App UI Preview"
+            title="Sample Wellness Profile Preview (Illustrative Demo)"
             className="w-9 h-9 rounded-full bg-[#ffb59e] hover:bg-[#ffdcc4] transition-colors flex items-center justify-center cursor-pointer shadow-sm"
           >
             <span className="material-symbols-outlined text-[#5e1700] text-[20px]">person</span>
@@ -637,19 +638,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleNavigate({ screen: 'store', subpage: 'night' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • PM Delta Night Reset
+                  • PM Evening Night Reset
                 </button>
                 <button
                   onClick={() => handleNavigate({ screen: 'store', subpage: 'refills' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • Cartridge Refills (3-Packs)
+                  • Hardware &amp; Multi-Pack Concepts
                 </button>
                 <button
                   onClick={() => handleNavigate({ screen: 'store', subpage: 'coa' })}
                   className="block w-full text-left py-1 text-[#8d90a5] hover:text-[#ff5a1f]"
                 >
-                  • COA HPLC Purity Verification
+                  • Planned Lab QA Benchmarks
                 </button>
               </div>
             )}
@@ -671,7 +672,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavigate({ screen: 'store', subpage: 'all' })}
               className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold uppercase tracking-wider text-sm text-center cursor-pointer"
             >
-              Shop Direct Catalog
+              Explore Lab Store
             </button>
           </div>
         </div>

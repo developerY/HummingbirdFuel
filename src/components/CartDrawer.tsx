@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { CartItem } from '../types';
 
 interface CartDrawerProps {
@@ -16,41 +16,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   cartItems,
   onUpdateQuantity,
   onRemoveItem,
-  onCheckout
 }) => {
-  const [promoCode, setPromoCode] = useState('');
-  const [promoDiscount, setPromoDiscount] = useState<number>(0);
-  const [promoError, setPromoError] = useState('');
-  const [promoApplied, setPromoApplied] = useState(false);
-
   if (!isOpen) return null;
 
-  const rawSubtotal = cartItems.reduce((acc, item) => {
+  const subtotal = cartItems.reduce((acc, item) => {
     const itemPrice = item.isSubscription ? item.product.price * 0.85 : item.product.price;
     return acc + itemPrice * item.quantity;
   }, 0);
-
-  const discountAmount = rawSubtotal * promoDiscount;
-  const subtotal = rawSubtotal - discountAmount;
-  const freeShippingThreshold = 50;
-  const freeShipping = subtotal >= freeShippingThreshold || cartItems.length === 0;
-  const shippingCost = freeShipping ? 0 : 5.95;
-  const total = subtotal + shippingCost;
-  const freeShippingProgress = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
-
-  const handleApplyPromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPromoError('');
-    if (promoCode.trim().toUpperCase() === 'BIOHACK10') {
-      setPromoDiscount(0.1);
-      setPromoApplied(true);
-    } else if (promoCode.trim().toUpperCase() === 'FOUNDER20') {
-      setPromoDiscount(0.2);
-      setPromoApplied(true);
-    } else {
-      setPromoError('Invalid code. Try "BIOHACK10" for 10% off.');
-    }
-  };
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -67,7 +39,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-[#ff5a1f] text-[24px]">shopping_bag</span>
               <h2 className="font-['Space_Grotesk'] text-xl font-bold text-[#e5e1e4]">
-                Bio-Dispenser Cart ({cartItems.reduce((s, i) => s + i.quantity, 0)})
+                Draft Queue ({cartItems.reduce((s, i) => s + i.quantity, 0)})
               </h2>
             </div>
             <button
@@ -78,22 +50,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </button>
           </div>
 
-          {/* Free Shipping Progress Indicator */}
-          <div className="px-6 py-3 bg-[#1c1b1d] border-b border-[#282a36]">
-            <div className="flex justify-between items-center text-xs font-['JetBrains_Mono'] mb-1.5">
-              <span className="text-[#e4beb3]/80">
-                {freeShipping
-                  ? '✓ Unlocked Carbon-Neutral Free Shipping'
-                  : `Add $${(freeShippingThreshold - subtotal).toFixed(2)} for Free Shipping`}
-              </span>
-              <span className="text-[#ffb77f] font-bold">{freeShippingProgress}%</span>
-            </div>
-            <div className="w-full h-1.5 bg-[#201f21] rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] transition-all duration-300 rounded-full"
-                style={{ width: `${freeShippingProgress}%` }}
-              />
-            </div>
+          {/* Closed Alpha / Beta Lab Status Bar */}
+          <div className="px-6 py-3 bg-[#1c1b1d] border-b border-[#282a36] flex items-center gap-2.5 text-xs font-['JetBrains_Mono']">
+            <span className="material-symbols-outlined text-[#ffb77f] text-[16px] shrink-0">science</span>
+            <span className="text-[#e4beb3]/85">
+              Closed Alpha / Beta Preview • Public ordering &amp; shipping not yet active
+            </span>
           </div>
 
           {/* Cart Item List */}
@@ -101,19 +63,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             {cartItems.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <div className="w-16 h-16 rounded-full bg-[#201f21] flex items-center justify-center text-[#8d90a5] mb-4">
-                  <span className="material-symbols-outlined text-[32px]">remove_shopping_cart</span>
+                  <span className="material-symbols-outlined text-[32px]">science</span>
                 </div>
                 <h3 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mb-1">
-                  Your dispenser queue is empty
+                  Your draft queue is empty
                 </h3>
-                <p className="font-['Manrope'] text-xs text-[#8d90a5] max-w-xs mb-6">
-                  Select your targeted circadian mist or complete starter kit to initiate sublingual bio-uptake.
+                <p className="font-['Manrope'] text-xs text-[#8d90a5] max-w-xs mb-6 leading-relaxed">
+                  Browse the Lab Store to preview our formulations and hardware concepts currently in closed alpha/beta development.
                 </p>
                 <button
                   onClick={onClose}
                   className="px-6 py-2.5 rounded-lg bg-[#ff5a1f] text-[#0e0e10] font-['Space_Grotesk'] text-xs uppercase font-bold tracking-wider hover:bg-[#ff8a00] cursor-pointer"
                 >
-                  Browse Store Catalog
+                  Browse Lab Store
                 </button>
               </div>
             ) : (
@@ -147,7 +109,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </div>
 
                     <div className="text-[11px] font-['JetBrains_Mono'] text-[#ffb77f] mb-1">
-                      {item.isSubscription ? 'Autoship (-15% Refill)' : 'Single Order'}
+                      {item.isSubscription ? 'Planned Autoship Target (-15%)' : 'Target Single Spec'}
                     </div>
 
                     <div className="flex items-center justify-between mt-2">
@@ -179,57 +141,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             )}
           </div>
 
-          {/* Footer & Checkout Area */}
+          {/* Footer & Disabled Checkout Area */}
           {cartItems.length > 0 && (
             <div className="p-6 border-t border-[#282a36] bg-[#121318] flex flex-col gap-4">
-              {/* Promo code form */}
-              <form onSubmit={handleApplyPromo} className="flex gap-2">
-                <input
-                  type="text"
-                  placeholder="Code (Try BIOHACK10)"
-                  value={promoCode}
-                  onChange={(e) => setPromoCode(e.target.value)}
-                  className="flex-1 bg-[#1c1b1d] border border-[#282a36] rounded-lg px-3 py-1.5 text-xs font-['JetBrains_Mono'] text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] uppercase"
-                />
-                <button
-                  type="submit"
-                  className="px-3 py-1.5 rounded-lg bg-[#2a2a2c] text-xs font-['JetBrains_Mono'] text-[#e5e1e4] hover:bg-[#353437] cursor-pointer"
-                >
-                  Apply
-                </button>
-              </form>
-              {promoApplied && (
-                <span className="text-[11px] font-['JetBrains_Mono'] text-[#ffb59e]">
-                  ✓ Promo applied: {promoDiscount * 100}% discount!
-                </span>
-              )}
-              {promoError && (
-                <span className="text-[11px] font-['JetBrains_Mono'] text-[#ffb4ab]">
-                  {promoError}
-                </span>
-              )}
-
-              {/* Price Breakdown */}
+              {/* Target Price Breakdown */}
               <div className="flex flex-col gap-1.5 text-xs font-['Manrope']">
                 <div className="flex justify-between text-[#8d90a5]">
-                  <span>Subtotal</span>
-                  <span className="font-mono text-[#e5e1e4]">${rawSubtotal.toFixed(2)}</span>
+                  <span>Target MSRP Subtotal</span>
+                  <span className="font-mono text-[#e5e1e4]">${subtotal.toFixed(2)}</span>
                 </div>
-                {promoDiscount > 0 && (
-                  <div className="flex justify-between text-[#ffb77f]">
-                    <span>Discount</span>
-                    <span className="font-mono">-${discountAmount.toFixed(2)}</span>
-                  </div>
-                )}
                 <div className="flex justify-between text-[#8d90a5]">
-                  <span>Carbon-Neutral Shipping</span>
-                  <span className="font-mono text-[#e5e1e4]">
-                    {freeShipping ? 'FREE' : `$${shippingCost.toFixed(2)}`}
-                  </span>
+                  <span>Status</span>
+                  <span className="font-mono text-[#ffb77f]">Closed Alpha / Beta</span>
                 </div>
                 <div className="flex justify-between font-['Space_Grotesk'] text-base font-bold text-[#e5e1e4] pt-2 border-t border-[#282a36]">
-                  <span>Total</span>
-                  <span className="text-[#ff5a1f]">${total.toFixed(2)}</span>
+                  <span>Estimated Total</span>
+                  <span className="text-[#ff5a1f]">${subtotal.toFixed(2)}</span>
                 </div>
               </div>
 

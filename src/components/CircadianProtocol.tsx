@@ -40,28 +40,28 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
               </h3>
 
               <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 mb-6 leading-relaxed">
-                Delivers exact 10 mg metered caffeine micro-aliquots alongside Lion’s Mane extract and methylated B-vitamins—tracked against your estimated clearance curve and configurable daily ceiling.
+                Being formulated to deliver repeatable 10 mg metered caffeine micro-aliquots alongside Lion’s Mane extract and methylated B-vitamins—tracked against your estimated clearance curve and configurable daily ceiling.
               </p>
 
               {/* Metric list */}
               <ul className="flex flex-col gap-3.5 mb-8">
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
-                    check_circle
+                    track_changes
                   </span>
-                  <span>Keeps estimated caffeine remaining below 180 mg (~3.8 mg/L plasma estimate: <span className="text-fuchsia-300">experimental work in progress</span>) to help avoid afternoon jitters</span>
+                  <span>Targeted to keep estimated caffeine remaining below 180 mg (~3.8 mg/L plasma estimate: <span className="text-fuchsia-300">experimental work in progress</span>) to help avoid afternoon jitters</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
-                    check_circle
+                    track_changes
                   </span>
-                  <span>Zero sugar, zero liquid bloat, and zero retail café 8–9&times; dose volatility</span>
+                  <span>Formulation goal: zero sugar, zero liquid bloat, and eliminating retail café 8–9&times; dose volatility</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0 mt-0.5">
-                    check_circle
+                    track_changes
                   </span>
-                  <span>Front-loaded slots cut slower-clearance bedtime estimates by 56% with half the caffeine</span>
+                  <span>Modeling target: front-loaded slots projected to reduce slower-clearance bedtime estimates by up to 56% with half the caffeine</span>
                 </li>
               </ul>
             </div>
@@ -96,28 +96,28 @@ export const CircadianProtocol: React.FC<CircadianProtocolProps> = ({ onLearnMor
               </h3>
 
               <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 mb-6 leading-relaxed">
-                Enforces an individualized afternoon cutoff (&le;50 mg standard, &le;35 mg slow metabolizer at bedtime) paired with L-Theanine, Chelated Magnesium Bisglycinate, and apigenin for evening decompression.
+                Designed around a configurable afternoon cutoff (&le;50 mg standard, &le;35 mg slower-clearance target at bedtime) paired with an evening L-Theanine, Chelated Magnesium Bisglycinate, and apigenin mist target.
               </p>
 
               {/* Metric list */}
               <ul className="flex flex-col gap-3.5 mb-8">
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
-                    check_circle
+                    track_changes
                   </span>
-                  <span>Protects endogenous melatonin phase (zero intake within 3h of bed; Burke et al., 2015)</span>
+                  <span>Aimed at protecting evening wind-down timing (avoiding caffeine within 3h of bed; Burke et al., 2015)</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
                     check_circle
                   </span>
-                  <span>Pairs with local Android Health Connect sleep &amp; HRV context (30-day window)</span>
+                  <span>Pairs with live local Android Health Connect sleep &amp; HRV context (30-day window)</span>
                 </li>
                 <li className="flex items-start gap-3 font-['Manrope'] text-sm text-[#e5e1e4]">
                   <span className="material-symbols-outlined text-[#00f0ff] text-[20px] shrink-0 mt-0.5">
-                    check_circle
+                    track_changes
                   </span>
-                  <span>Zero synthetic melatonin and zero morning grogginess</span>
+                  <span>Formulation target: zero synthetic melatonin to help avoid next-morning grogginess</span>
                 </li>
               </ul>
             </div>

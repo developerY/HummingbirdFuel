@@ -29,14 +29,14 @@ export const DeliveryPhysics: React.FC = () => {
                 <span className="material-symbols-outlined text-[26px]">tune</span>
               </div>
               <h3 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mb-2">
-                10 mg Exact Determinism
+                10 mg Target Determinism
               </h3>
               <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed">
-                Every actuation dispenses an exact 10 mg micro-aliquot, eliminating retail coffee’s 8–9&times; caffeine variance across shops and brew methods.
+                Designed to dispense a repeatable 10 mg micro-aliquot per actuation—targeting the elimination of retail coffee’s 8–9&times; caffeine variance across shops and brews.
               </p>
             </div>
             <div className="mt-6 pt-3 border-t border-[#282a36]/60 font-['JetBrains_Mono'] tabular-nums text-xs text-[#ffb77f] font-semibold">
-              INCREMENT: 10 mg / ACTUATION
+              TARGET: 10 mg / ACTUATION
             </div>
           </div>
 
@@ -47,14 +47,14 @@ export const DeliveryPhysics: React.FC = () => {
                 <span className="material-symbols-outlined text-[26px]">query_stats</span>
               </div>
               <h3 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mb-2">
-                Bateman Zero-Jitter Plateau
+                Smooth Curve Target
               </h3>
               <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed">
-                Front-loaded 20–40 mg microdoses keep estimated caffeine remaining safely under the 180 mg comfort ceiling (~3.8 mg/L plasma model: <span className="text-fuchsia-300">experimental work in progress</span>) while cutting slower-clearance bedtime estimates by 56%.
+                Front-loaded 20–40 mg microdoses aim to keep estimated caffeine remaining under a 180 mg comfort ceiling (~3.8 mg/L plasma model: <span className="text-fuchsia-300">experimental work in progress</span>) while targeting up to 56% lower slower-clearance bedtime residuals in our PK simulations.
               </p>
             </div>
             <div className="mt-6 pt-3 border-t border-[#282a36]/60 font-['JetBrains_Mono'] tabular-nums text-xs text-[#ffb77f] font-semibold">
-              OPTIMAL COVERAGE: 88.2% WORKDAY
+              MODEL TARGET: ~88% WORKDAY WINDOW
             </div>
           </div>
 
@@ -65,14 +65,14 @@ export const DeliveryPhysics: React.FC = () => {
                 <span className="material-symbols-outlined text-[26px]">bolt</span>
               </div>
               <h3 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mb-2">
-                Zero Sugar &amp; Buccal Option
+                Zero-Sugar Carrier Goal
               </h3>
               <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed">
-                Zero liquid bloat or glycemic spikes (kₐ = 2.06 /h oral spray). When rapid ~10-minute onset is needed, pair with buccal chewing gum (kₐ = 3.21 /h, &ge;5 min chew).
+                Formulated toward zero liquid bloat and zero glycemic spike (oral spray kₐ ≈ 2.06 /h per literature). When faster ~10-minute onset is desired, published studies point to buccal chewing gum (kₐ = 3.21 /h, &ge;5 min chew).
               </p>
             </div>
             <div className="mt-6 pt-3 border-t border-[#282a36]/60 font-['JetBrains_Mono'] tabular-nums text-xs text-[#ffb95a] font-semibold">
-              GLYCEMIC INDEX: 0.0 · F ≈ 0.99
+              SUGAR TARGET: 0.0 g · ORAL F ≈ 0.99
             </div>
           </div>
 
@@ -83,14 +83,14 @@ export const DeliveryPhysics: React.FC = () => {
                 <span className="material-symbols-outlined text-[26px]">verified_user</span>
               </div>
               <h3 className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4] mb-2">
-                500 mg Safety-Capped Flask
+                500 mg Safety-Cap Design
               </h3>
               <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 leading-relaxed">
-                Sealed, non-refillable opaque child-resistant actuator capped at 500 mg total payload (50 sprays)—well below 1 g toxicity and aligned with FDA DSHEA guidance.
+                Target hardware spec: sealed, non-refillable opaque child-resistant actuator capped at 500 mg total AM payload (50 sprays)—engineered to align with FDA DSHEA concentrated caffeine guidance.
               </p>
             </div>
             <div className="mt-6 pt-3 border-t border-[#282a36]/60 font-['JetBrains_Mono'] tabular-nums text-xs text-[#00f0ff] font-semibold">
-              PAYLOAD: 500 mg MAX (50 SPRAYS)
+              DESIGN CAP: 500 mg MAX (50 SPRAYS)
             </div>
           </div>
         </div>

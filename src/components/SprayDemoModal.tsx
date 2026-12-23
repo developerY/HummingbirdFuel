@@ -9,7 +9,7 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
   const [activeFormula, setActiveFormula] = useState<'AM' | 'PM'>('AM');
   const [isSpraying, setIsSpraying] = useState(false);
   const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; size: number; opacity: number }>>([]);
-  const [absorptionMeter, setAbsorptionMeter] = useState(0);
+  const [targetMeter, setTargetMeter] = useState(0);
 
   useEffect(() => {
     if (isOpen) {
@@ -19,9 +19,8 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
 
   const triggerSpray = () => {
     setIsSpraying(true);
-    setAbsorptionMeter(0);
+    setTargetMeter(0);
 
-    // Generate random particle cloud
     const newParticles = Array.from({ length: 32 }, (_, i) => ({
       id: i,
       x: Math.random() * 240 - 120,
@@ -31,18 +30,17 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
     }));
     setParticles(newParticles);
 
-    // Animate absorption meter up to 99.8%
     let current = 0;
     const interval = setInterval(() => {
-      current += 6;
-      if (current >= 99.8) {
-        setAbsorptionMeter(99.8);
+      current += 10;
+      if (current >= 100) {
+        setTargetMeter(100);
         clearInterval(interval);
         setIsSpraying(false);
       } else {
-        setAbsorptionMeter(current);
+        setTargetMeter(current);
       }
-    }, 40);
+    }, 45);
   };
 
   if (!isOpen) return null;
@@ -61,11 +59,11 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
         />
 
         {/* Top Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-[#ff5a1f] text-[22px]">air</span>
             <span className="font-['Space_Grotesk'] text-base font-bold text-[#e5e1e4]">
-              10 mg Metered Mist Simulator
+              Metered Actuation Concept Visualizer
             </span>
           </div>
           <button
@@ -74,6 +72,11 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
+        </div>
+
+        {/* Concept Disclaimer */}
+        <div className="mb-5 px-3 py-2 rounded-lg bg-[#1c1b1d] border border-[#282a36] font-['JetBrains_Mono'] text-[10px] text-[#ffb77f] uppercase tracking-wider text-center">
+          Illustrative Animation Only • Engineering Target Spec (Closed Alpha / Beta)
         </div>
 
         {/* Formula Switcher */}
@@ -87,7 +90,7 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
                   : 'text-[#8d90a5] hover:text-white'
               }`}
             >
-              AM Fuel (Cognitive)
+              AM Fuel (10 mg Target)
             </button>
             <button
               onClick={() => setActiveFormula('PM')}
@@ -97,12 +100,12 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
                   : 'text-[#8d90a5] hover:text-white'
               }`}
             >
-              PM Reset (Delta REM)
+              PM Reset (Evening Target)
             </button>
           </div>
         </div>
 
-        {/* Kinetic Spray Chamber Simulation */}
+        {/* Kinetic Spray Chamber Visualization */}
         <div className="relative w-full h-56 rounded-xl bg-[#0e0e10] border border-[#282a36] flex flex-col items-center justify-end pb-4 overflow-hidden mb-6">
           {/* Grid lines */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#282a36_1px,transparent_1px),linear-gradient(to_bottom,#282a36_1px,transparent_1px)] bg-[size:24px_24px] opacity-25" />
@@ -128,32 +131,29 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
 
           {/* Spray Canister Head Graphic */}
           <div className="relative z-10 flex flex-col items-center">
-            {/* Spray Nozzle */}
             <div className={`w-3 h-3 rounded-full mb-1 transition-colors ${
               activeFormula === 'AM' ? 'bg-[#ff5a1f]' : 'bg-[#00f0ff]'
             } ${isSpraying ? 'animate-ping' : ''}`} />
-            {/* Actuator Button */}
             <div className="w-12 h-6 bg-[#2a2a2c] rounded-t-md border-t border-x border-[#ff5a1f]/40 flex items-center justify-center">
               <span className="w-4 h-1 bg-[#ffb59e] rounded-full"></span>
             </div>
-            {/* Collar & Canister Neck */}
             <div className="w-16 h-8 bg-[#1c1b1d] border-t border-x border-[#282a36] rounded-t-sm" />
           </div>
 
           <div className="absolute top-3 left-3 text-[11px] font-['JetBrains_Mono'] text-[#8d90a5]">
-            CHAMBER VELOCITY: <span className="text-[#ffb77f]">14.2 m/s</span>
+            TARGET DOSE: <span className="text-[#ffb77f]">{activeFormula === 'AM' ? '10 mg / spray' : '0 mg caffeine'}</span>
           </div>
           <div className="absolute top-3 right-3 text-[11px] font-['JetBrains_Mono'] text-[#8d90a5]">
-            DROPLET: <span className="text-[#00f0ff]">~5.2 μm NANO-MIST</span>
+            CAP SPEC: <span className="text-[#00f0ff]">{activeFormula === 'AM' ? '500 mg max flask' : 'Non-melatonin'}</span>
           </div>
         </div>
 
-        {/* Telemetry Meter */}
+        {/* Target Meter */}
         <div className="space-y-3 mb-6">
           <div className="flex justify-between items-center text-xs font-['JetBrains_Mono']">
-            <span className="text-[#8d90a5]">Metered Dispersion Consistency</span>
+            <span className="text-[#8d90a5]">Target Metered Actuation Cycle</span>
             <span className={`font-bold ${activeFormula === 'AM' ? 'text-[#ff5a1f]' : 'text-[#00f0ff]'}`}>
-              {absorptionMeter.toFixed(1)}%
+              {targetMeter}% (Target ±2% Tolerance)
             </span>
           </div>
           <div className="w-full h-2 bg-[#1c1b1d] rounded-full overflow-hidden border border-[#282a36]">
@@ -163,7 +163,7 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
                   ? 'bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00]'
                   : 'bg-gradient-to-r from-[#00f0ff] to-[#3982f7]'
               }`}
-              style={{ width: `${absorptionMeter}%` }}
+              style={{ width: `${targetMeter}%` }}
             />
           </div>
         </div>
@@ -176,7 +176,7 @@ export const SprayDemoModal: React.FC<SprayDemoModalProps> = ({ isOpen, onClose 
             className="flex-1 py-3 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-lg cursor-pointer flex items-center justify-center gap-2"
           >
             <span className="material-symbols-outlined text-[18px]">water_drop</span>
-            <span>{isSpraying ? 'Dispensing Aerosol...' : 'Dispense Calibrated 0.12ml Dose'}</span>
+            <span>{isSpraying ? 'Animating Concept Spray...' : 'Replay Target Actuation Preview'}</span>
           </button>
         </div>
       </div>

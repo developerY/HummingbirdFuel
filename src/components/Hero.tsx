@@ -46,7 +46,7 @@ export const Hero: React.FC<HeroProps> = ({
             </h1>
 
             <p className="font-['Manrope'] text-base md:text-lg text-[#e4beb3]/90 max-w-xl mb-8 leading-relaxed">
-              Precision 10 mg microdose energy spray paired with our offline-first Android &amp; Wear OS personal wellness estimator. Track real-time estimated caffeine remaining below the 180 mg ceiling and target &le;50 mg estimated caffeine remaining by bedtime for restorative sleep wellness.
+              Our offline-first Android &amp; Wear OS personal wellness estimator is live in V1—paired with a 10 mg metered oral spray currently formulating in our labs (closed alpha/beta). Track estimated caffeine remaining below a 180 mg comfort target and aim for &le;50 mg estimated remaining by bedtime.
             </p>
 
             {/* CTA Pod */}
@@ -55,7 +55,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={onOrderClick}
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-base hover:brightness-110 shadow-[0_0_24px_rgba(255,90,31,0.35)] transition-all group cursor-pointer"
               >
-                <span>Order Microdose Spray</span>
+                <span>Explore Lab Formulations</span>
                 <span className="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">
                   arrow_forward
                 </span>
@@ -79,24 +79,24 @@ export const Hero: React.FC<HeroProps> = ({
               </button>
             </div>
 
-            {/* Micro Dose Telemetry Strip */}
+            {/* Micro Dose Target Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full pt-2">
               <div className="p-3.5 rounded-lg bg-[#121318] border border-[#282a36]">
-                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Sugar Content</div>
+                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Sugar Target</div>
                 <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#ffb59e]">
                   0.0<span className="text-xs font-normal">g</span>
                 </div>
               </div>
 
               <div className="p-3.5 rounded-lg bg-[#121318] border border-[#282a36]">
-                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Metered Dose</div>
+                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Dose Target</div>
                 <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#ffb77f]">
                   10<span className="text-xs font-normal">mg/spray</span>
                 </div>
               </div>
 
               <div className="p-3.5 rounded-lg bg-[#121318] border border-[#282a36]">
-                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Bedtime Ceiling</div>
+                <div className="font-['JetBrains_Mono'] text-[11px] text-[#8d90a5]">Bedtime Goal</div>
                 <div className="font-['JetBrains_Mono'] tabular-nums text-xl font-bold text-[#00f0ff]">
                   &le;50<span className="text-xs font-normal">mg</span>
                 </div>
@@ -132,10 +132,10 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="font-['JetBrains_Mono'] text-[10px] text-[#ffb59e] uppercase font-bold tracking-wider">
-                    Metered Microdose Spray
+                    Lab Formulation Target
                   </div>
                   <div className="font-['Manrope'] text-xs font-medium text-[#e5e1e4] truncate">
-                    10 mg Exact Actuation · ~99% Bioavailable
+                    10 mg Metered Goal · Closed Alpha/Beta
                   </div>
                 </div>
               </div>

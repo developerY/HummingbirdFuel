@@ -27,7 +27,7 @@ export const FinalBanner: React.FC<FinalBannerProps> = ({
         </h2>
 
         <p className="font-['Manrope'] text-base md:text-lg text-[#e4beb3]/80 max-w-xl mx-auto mb-10 leading-relaxed">
-          Experience the precision power of AI-calibrated sublingual nutrition. Backed by science, engineered for human peak performance.
+          Pairing our live offline-first Android &amp; Wear OS personal wellness estimator with precision 10 mg metered formulations currently in closed alpha/beta lab development.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
@@ -35,15 +35,15 @@ export const FinalBanner: React.FC<FinalBannerProps> = ({
             onClick={onGetStarted}
             className="w-full sm:w-auto px-8 py-4 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-sm uppercase tracking-wider hover:brightness-110 shadow-[0_0_30px_rgba(255,90,31,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Get Started Now</span>
-            <span className="material-symbols-outlined text-[20px]">bolt</span>
+            <span>Explore Lab Store</span>
+            <span className="material-symbols-outlined text-[20px]">science</span>
           </button>
 
           <button
             onClick={onTalkToBiohacker}
             className="w-full sm:w-auto px-7 py-4 rounded-lg bg-[#121318] border border-[#282a36] text-[#e5e1e4] hover:bg-[#201f21] hover:border-[#ff5a1f]/40 font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer"
           >
-            Talk to a Biohacker
+            Contact Research Team
           </button>
         </div>
 
@@ -53,12 +53,12 @@ export const FinalBanner: React.FC<FinalBannerProps> = ({
             Worldwide Virtual R&amp;D
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[18px] text-[#ffb77f]">local_shipping</span>
-            Fast Carbon-Neutral Shipping
+            <span className="material-symbols-outlined text-[18px] text-[#ffb77f]">science</span>
+            Closed Alpha / Beta Testing
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[18px] text-[#ffb95a]">replay</span>
-            30-Day Money-Back Guarantee
+            <span className="material-symbols-outlined text-[18px] text-[#ffb95a]">verified</span>
+            3rd-Party Lab CoA Planned
           </span>
         </div>
       </div>

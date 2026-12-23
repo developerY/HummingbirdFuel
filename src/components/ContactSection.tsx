@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 
 const INQUIRY_LABELS: Record<string, string> = {
-  protocol: 'Dosage & Protocol Advice',
-  store: 'Order & Shipping Support',
-  wholesale: 'Athletic Team / Wholesale',
-  press: 'Research & Clinical Press',
+  protocol: 'Dosage & Protocol Questions',
+  store: 'Closed Alpha / Beta Access & Waitlist',
+  wholesale: 'Research & Team Partnerships',
+  press: 'App Support & General Inquiries',
 };
 
 export const ContactSection: React.FC = () => {
@@ -95,8 +95,8 @@ export const ContactSection: React.FC = () => {
                   <span>Worldwide Virtual Company • Remote Global Operations</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-[#ffb95a] text-[20px] shrink-0">verified_user</span>
-                  <span>30-Day Full Efficacy Guarantee on All First Orders</span>
+                  <span className="material-symbols-outlined text-[#ffb95a] text-[20px] shrink-0">science</span>
+                  <span>Closed Alpha / Beta Testing • Products Formulating in Our Labs</span>
                 </div>
               </div>
             </div>
@@ -104,7 +104,7 @@ export const ContactSection: React.FC = () => {
             <div className="p-4 rounded-xl bg-[#201f21] border border-[#282a36] flex items-center gap-4">
               <span className="material-symbols-outlined text-[#ffb77f] text-[28px] shrink-0">shield</span>
               <span className="font-['Manrope'] text-xs text-[#e4beb3]/80 leading-relaxed">
-                Every formula is 3rd-party lab tested for heavy metals, potency, microbial safety, and active bioavailability.
+                Quality Target: Every future commercial release batch is planned for independent 3rd-party laboratory testing for heavy metals, dose consistency, and microbial purity prior to public launch.
               </span>
             </div>
           </div>
@@ -167,7 +167,7 @@ export const ContactSection: React.FC = () => {
                     disabled={isSending}
                     maxLength={120}
                     className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all disabled:opacity-60"
-                    placeholder="e.g. Dr. Alex Mercer"
+                    placeholder="Your name"
                     required
                     type="text"
                   />
@@ -183,7 +183,7 @@ export const ContactSection: React.FC = () => {
                     disabled={isSending}
                     maxLength={254}
                     className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] placeholder:text-[#8d90a5]/60 transition-all disabled:opacity-60"
-                    placeholder="alex@performance.bio"
+                    placeholder="you@example.com"
                     required
                     type="email"
                   />
@@ -199,10 +199,10 @@ export const ContactSection: React.FC = () => {
                     disabled={isSending}
                     className="w-full bg-[#201f21] border border-[#282a36] px-4 py-3 rounded-lg font-['Manrope'] text-sm text-[#e5e1e4] focus:outline-none focus:border-[#ff5a1f] focus:ring-1 focus:ring-[#ff5a1f] cursor-pointer disabled:opacity-60"
                   >
-                    <option value="protocol">Dosage &amp; Protocol Advice</option>
-                    <option value="store">Order &amp; Shipping Support</option>
-                    <option value="wholesale">Athletic Team / Wholesale</option>
-                    <option value="press">Research &amp; Clinical Press</option>
+                    <option value="protocol">Dosage &amp; Protocol Questions</option>
+                    <option value="store">Closed Alpha / Beta Access &amp; Waitlist</option>
+                    <option value="wholesale">Research &amp; Team Partnerships</option>
+                    <option value="press">App Support &amp; General Inquiries</option>
                   </select>
                 </div>
 

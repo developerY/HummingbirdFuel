@@ -281,7 +281,7 @@ export const IntroVideoSection: React.FC<IntroVideoSectionProps> = ({
                 onClick={onOrderClick}
                 className="px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs uppercase tracking-wider hover:brightness-110 shadow-lg transition-all cursor-pointer"
               >
-                Order System
+                Explore Lab Store
               </button>
             )}
           </div>

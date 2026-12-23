@@ -29,9 +29,8 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
   const [customPmCount, setCustomPmCount] = useState<number>(1);
   const [includeDock, setIncludeDock] = useState<boolean>(false);
 
-  // COA verification input
-  const [coaBatchInput, setCoaBatchInput] = useState<string>('HF-2025-04');
-  const [coaVerifiedModal, setCoaVerifiedModal] = useState<boolean>(false);
+  // Target QA benchmarks modal
+  const [coaTargetModal, setCoaTargetModal] = useState<boolean>(false);
 
   useEffect(() => {
     if (activeSubpage) {
@@ -71,11 +70,11 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
   const masteryProduct =
     uniqueProducts.find((p) => p.id === 'circadian-mastery-system') || uniqueProducts[0];
 
-  // Customizer Data
+  // Customizer Data (Target Formulations)
   const amOptions = [
-    { title: 'Standard 5mg Alkaloid Matrix', shortTitle: 'Standard', sub: '90 Mists • 5mg Matrix', price: 38 },
-    { title: 'Double 10mg Velocity Matrix', shortTitle: 'High Velocity', sub: '90 Mists • 10mg Matrix', price: 44 },
-    { title: 'Zero Alkaloid Adaptogen Focus', shortTitle: 'Pure Focus', sub: "Lion's Mane + B12 Only", price: 36 },
+    { title: '10 mg Metered Target Matrix', shortTitle: '10 mg Target', sub: 'Target: 50 Sprays · 500 mg Cap', price: 38 },
+    { title: '5 mg Gentle Target Matrix', shortTitle: '5 mg Target', sub: 'Target: 50 Sprays · 250 mg Cap', price: 36 },
+    { title: 'Zero-Caffeine Adaptogen Target', shortTitle: 'Zero-Caf Target', sub: "Planned Lion's Mane + B12", price: 36 },
   ];
 
   const selectedAm = amOptions[customAmIndex];
@@ -91,27 +90,27 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
     if (!masteryProduct) return;
     const customBundleProduct: Product = {
       id: `custom-stack-${Date.now()}`,
-      name: `Custom Circadian Protocol (${selectedAm.shortTitle} + ${customPmCount}x PM${includeDock ? ' + Dock' : ''})`,
-      subtitle: 'Personalized protocol configuration (currently formulating in lab)',
+      name: `Draft Circadian Protocol (${selectedAm.shortTitle} + ${customPmCount}× PM${includeDock ? ' + Dock' : ''})`,
+      subtitle: 'Planned target configuration (closed alpha/beta — formulating in lab)',
       price: customFinalTotal,
-      rating: 5.0,
+      rating: 0,
       reviewCount: 0,
       image: masteryProduct.image,
-      altText: 'Custom personalized circadian stack',
+      altText: 'Planned custom circadian stack concept',
       category: 'kit',
-      spraysCount: `${90 + customPmCount * 90} Total Mists`,
-      flavorOrScent: 'Custom Multi-Phase Terpenes',
+      spraysCount: `Target: 50 AM + ${customPmCount * 90} PM Actuations`,
+      flavorOrScent: 'Target Multi-Phase Flavor Profile',
       features: [
-        `AM Day Fuel: ${selectedAm.title}`,
-        `PM Night Reset: ${customPmCount}x Month Supply (${customPmCount * 90} Sprays)`,
-        includeDock ? 'Includes Titanium Dual Dock Case' : 'Compact pocket flasks',
+        `AM Day Fuel Target: ${selectedAm.title}`,
+        `PM Night Reset Target: ${customPmCount}× Unit Concept`,
+        includeDock ? 'Includes Planned Titanium Dock Concept' : 'Sealed pocket flask concept',
       ],
       keyIngredients: masteryProduct.keyIngredients,
       description:
-        'Custom neuro-metabolic stack configuration tailored to your daily cognitive schedule and evening wind-down.',
-      usageProtocol: 'Follow standard morning and evening micro-dispense protocol.',
+        'Draft protocol configuration saved for reference during closed alpha/beta lab development.',
+      usageProtocol: 'Target protocol subject to closed alpha/beta validation.',
       inStock: false,
-      batchNumber: 'HF-LAB-R&D',
+      batchNumber: 'R&D-TARGET-SPEC',
     };
 
     onAddToCart(customBundleProduct, false, 1);
@@ -207,11 +206,11 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
               {/* Category Chips */}
               <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
                 {[
-                  { id: 'all', label: `ALL PRODUCTS (${uniqueProducts.length})` },
+                  { id: 'all', label: `ALL CONCEPTS (${uniqueProducts.length})` },
                   { id: 'systems', label: 'CIRCADIAN SYSTEMS' },
-                  { id: 'day', label: 'DAY PROTOCOLS' },
-                  { id: 'night', label: 'NIGHT PROTOCOLS' },
-                  { id: 'refills', label: 'HARDWARE & REFILLS' },
+                  { id: 'day', label: 'DAY TARGETS' },
+                  { id: 'night', label: 'NIGHT TARGETS' },
+                  { id: 'refills', label: 'HARDWARE & R&D PACKS' },
                 ].map((btn) => (
                   <button
                     key={btn.id}
@@ -397,8 +396,8 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
                       onClick={() => onAddToCart(product, isSub, 1)}
                       className="flex-1 py-3 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs sm:text-sm uppercase tracking-wide hover:brightness-110 shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
-                      <span>Add to Cart (${finalPrice.toFixed(2)})</span>
+                      <span className="material-symbols-outlined text-[18px]">bookmark_add</span>
+                      <span>Save to Queue (${finalPrice.toFixed(2)} est.)</span>
                     </button>
                   </div>
                 </div>
@@ -423,7 +422,7 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
                   Build Your Custom Circadian Protocol
                 </h2>
                 <p className="font-['Manrope'] text-sm text-[#e4beb3]/80 mt-1">
-                  Preview a custom AM + PM combination as we finalize lab formulations. Bundles with 2 items receive 15% off; 3+ items unlock 25% off.
+                  Preview a target AM + PM combination while we finalize closed alpha/beta lab formulations. Planned bundle targets aim for 15% savings on 2 items and 25% on 3+ items (public ordering not yet open).
                 </p>
               </div>
 
@@ -562,17 +561,17 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
                     <span>-${customDiscountVal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-[#8d90a5]">
-                    <span>Shipping</span>
-                    <span className="text-[#ffb59e]">FREE (Carbon Neutral)</span>
+                    <span>Availability</span>
+                    <span className="text-[#ffb77f]">Closed Alpha / Beta Only</span>
                   </div>
                 </div>
               </div>
 
-              {/* Total & Add Stack CTA */}
+              {/* Total & Save Draft Stack CTA */}
               <div className="flex flex-col gap-3 pt-2">
                 <div className="flex items-baseline justify-between">
                   <span className="font-['JetBrains_Mono'] text-xs text-[#8d90a5] uppercase">
-                    ESTIMATED TOTAL
+                    TARGET ESTIMATE
                   </span>
                   <div className="text-right">
                     <span className="font-['Space_Grotesk'] text-2xl font-bold text-[#e5e1e4]">
@@ -587,7 +586,7 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
                   className="w-full py-4 rounded-xl bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-sm uppercase tracking-wider hover:brightness-110 shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all"
                 >
                   <span className="material-symbols-outlined text-[20px]">layers</span>
-                  <span>Save Custom Stack to Cart</span>
+                  <span>Save Draft Stack to Queue</span>
                 </button>
               </div>
             </div>
@@ -595,163 +594,188 @@ export const StoreScreen: React.FC<StoreScreenProps> = ({
         </div>
       </section>
 
-      {/* SECTION 4: Transparent Formulation & Lab Certificate Telemetry */}
+      {/* SECTION 4: Planned Quality Benchmarks & Target Kinetics Model */}
       <section id="coa-section" className="w-full max-w-[1280px] mx-auto px-5 md:px-12 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
-          {/* Lab Telemetry Data Card */}
+          {/* Planned Lab Quality Standards Card */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="flex items-center gap-2 font-['JetBrains_Mono'] text-xs text-[#ffb59e] uppercase">
               <span className="material-symbols-outlined text-[16px]">biotech</span>
-              <span>Lab Quality Standards</span>
+              <span>Target Lab Quality Standards (Pre-Release)</span>
             </div>
 
             <h2 className="font-['Space_Grotesk'] text-3xl font-bold text-[#e5e1e4]">
-              Formulation Standards &amp; 3rd-Party Lab COA
+              Planned 3rd-Party Lab CoA Benchmarks
             </h2>
 
             <p className="font-['Manrope'] text-sm md:text-base text-[#e4beb3]/80 leading-relaxed">
-              Every production batch is designed to be quarantined and verified by independent third-party laboratories via high-performance liquid chromatography (HPLC) and mass spectrometry for heavy metals, potency, and microbial purity.
+              Because our formulations are currently in closed alpha/beta lab development, commercial Certificates of Analysis (CoAs) have not yet been issued. Our quality target is to have every future commercial batch independently tested by accredited third-party laboratories via HPLC and mass spectrometry prior to public release.
             </p>
 
-            {/* Interactive COA Batch Lookup Tool */}
-            <div className="bg-[#1c1b1d] border border-[#282a36] p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mt-1">
-              <div className="relative flex-1">
-                <span className="material-symbols-outlined absolute left-3 top-2.5 text-[#8d90a5] text-[18px]">
-                  search
+            {/* Honest Pre-Release Target Benchmarks Trigger */}
+            <div className="bg-[#1c1b1d] border border-[#282a36] p-4 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-1">
+              <div className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-[#ffb77f] text-[20px] mt-0.5 shrink-0">
+                  assignment_turned_in
                 </span>
-                <input
-                  type="text"
-                  value={coaBatchInput}
-                  onChange={(e) => setCoaBatchInput(e.target.value)}
-                  placeholder="Enter Batch ID..."
-                  className="w-full bg-[#121318] text-[#e5e1e4] pl-10 pr-3 py-2 rounded-lg font-['JetBrains_Mono'] text-xs border border-[#282a36] focus:outline-none focus:border-[#ff5a1f] uppercase"
-                />
+                <div>
+                  <div className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] font-bold uppercase">
+                    Batch CoA Lookup Opens Upon Commercial Launch
+                  </div>
+                  <div className="font-['Manrope'] text-xs text-[#8d90a5] mt-0.5">
+                    Inspect the purity, dosing tolerance, and microbial targets we are engineering toward.
+                  </div>
+                </div>
               </div>
               <button
                 type="button"
-                onClick={() => setCoaVerifiedModal(true)}
-                className="px-5 py-2 rounded-lg bg-[#2a2a2c] hover:bg-[#353437] text-[#e5e1e4] font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold transition-all shrink-0 cursor-pointer"
+                onClick={() => setCoaTargetModal(true)}
+                className="px-4 py-2 rounded-lg bg-[#2a2a2c] hover:bg-[#353437] text-[#ffb77f] font-['JetBrains_Mono'] text-xs uppercase tracking-wider font-semibold transition-all shrink-0 cursor-pointer"
               >
-                Preview Lab COA
+                View Target QA Specs
               </button>
             </div>
 
-            {/* Verified Lab Badges Grid */}
+            {/* Target Lab Standards Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="p-3 rounded-lg bg-[#0e0e10] border border-[#282a36] text-center">
                 <span className="material-symbols-outlined text-[#ffb59e] text-[24px] mb-1">verified</span>
-                <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] block font-semibold">cGMP SPEC</span>
-                <span className="font-['Manrope'] text-[11px] text-[#8d90a5]">Cleanroom Target</span>
+                <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] block font-semibold">cGMP GOAL</span>
+                <span className="font-['Manrope'] text-[11px] text-[#8d90a5]">3rd-Party Manufacturing Target</span>
               </div>
               <div className="p-3 rounded-lg bg-[#0e0e10] border border-[#282a36] text-center">
                 <span className="material-symbols-outlined text-[#00f0ff] text-[24px] mb-1">science</span>
                 <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] block font-semibold">HPLC ASSAY</span>
-                <span className="font-['Manrope'] text-[11px] text-[#8d90a5]">Potency Verification</span>
+                <span className="font-['Manrope'] text-[11px] text-[#8d90a5]">Planned Dose Verification</span>
               </div>
               <div className="p-3 rounded-lg bg-[#0e0e10] border border-[#282a36] text-center">
                 <span className="material-symbols-outlined text-[#ffb95a] text-[24px] mb-1">eco</span>
-                <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] block font-semibold">VEGAN &amp; CLEAN</span>
+                <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] block font-semibold">CLEAN TARGET</span>
                 <span className="font-['Manrope'] text-[11px] text-[#8d90a5]">Zero Artificial Dyes</span>
               </div>
               <div className="p-3 rounded-lg bg-[#0e0e10] border border-[#282a36] text-center">
                 <span className="material-symbols-outlined text-[#ffb77f] text-[24px] mb-1">block</span>
                 <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] block font-semibold">ZERO SUGAR</span>
-                <span className="font-['Manrope'] text-[11px] text-[#8d90a5]">Keto-Friendly Carrier</span>
+                <span className="font-['Manrope'] text-[11px] text-[#8d90a5]">Target Carrier Spec</span>
               </div>
             </div>
           </div>
 
-          {/* SVG Absorption Kinetics Comparison Chart */}
+          {/* Illustrative Pharmacokinetic Fractionation Model Chart (Aligned with McCarthy 2025 & Wyatt 2004) */}
           <div className="lg:col-span-5 bg-[#201f21] border border-[#282a36] p-6 rounded-2xl flex flex-col gap-4 shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-['JetBrains_Mono'] text-xs text-[#e5e1e4] uppercase font-bold">
-                KINETIC PHARMACOKINETICS
+                TARGET FRACTIONATION PROFILE
               </span>
               <div className="text-right">
                 <span className="font-['JetBrains_Mono'] text-xs text-[#ff5a1f] font-semibold block">
-                  ESTIMATED CLEARANCE CURVE
+                  ILLUSTRATIVE MODEL TARGET
                 </span>
-                <span className="font-['JetBrains_Mono'] text-[10px] text-fuchsia-300/90">
-                  Bloodstream uptake modeling: experimental work in progress
+                <span className="font-['JetBrains_Mono'] text-[10px] text-[#8d90a5]">
+                  Oral caffeine PK · Tmax ~90 min (McCarthy 2025)
                 </span>
               </div>
             </div>
 
-            {/* Clean Inline Kinetics Chart */}
+            {/* Illustrative Bolus Spike vs. Front-Loaded Microdose Plateau Chart */}
             <div className="w-full h-48 relative flex items-end pt-4 pb-2">
               <svg className="w-full h-full overflow-visible" fill="none" viewBox="0 0 300 120">
-                <line className="text-[#353437]/40" stroke="currentColor" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="300" y1="30" y2="30" />
-                <line className="text-[#353437]/40" stroke="currentColor" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="300" y1="70" y2="70" />
-                <line className="text-[#353437]/40" stroke="currentColor" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="300" y1="110" y2="110" />
+                {/* Comfort ceiling reference line */}
+                <line className="text-[#ff5a1f]/40" stroke="currentColor" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="300" y1="45" y2="45" />
+                <line className="text-[#353437]/40" stroke="currentColor" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="300" y1="80" y2="80" />
+                <line className="text-[#353437]/50" stroke="currentColor" strokeWidth="1" x1="0" x2="300" y1="112" y2="112" />
 
-                <path className="text-[#8d90a5]" d="M 0 110 Q 70 105, 140 85 T 300 70" fill="none" stroke="currentColor" strokeDasharray="4 4" strokeWidth="2" />
-                <path className="text-[#ff5a1f]" d="M 0 110 Q 30 15, 80 18 T 300 50" fill="none" stroke="currentColor" strokeWidth="3.5" />
+                {/* 200+ mg Bolus Drink: spikes past ceiling & decays with high bedtime residual */}
+                <path
+                  className="text-[#8d90a5]"
+                  d="M 0 112 C 45 108, 65 10, 95 14 C 135 20, 210 55, 300 72"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeDasharray="4 4"
+                  strokeWidth="2"
+                />
 
-                <circle className="text-[#ffb59e]" cx="80" cy="18" fill="currentColor" r="4.5" />
-                <circle className="text-[#ff5a1f]/40" cx="80" cy="18" fill="none" r="9" stroke="currentColor" strokeWidth="1.5" />
+                {/* Front-Loaded 10 mg Microdose Target: stays below ceiling & clears low by bedtime */}
+                <path
+                  className="text-[#ff5a1f]"
+                  d="M 0 112 C 35 106, 65 62, 105 58 C 145 54, 175 64, 215 84 C 248 98, 276 104, 300 107"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3.5"
+                />
+
+                <circle className="text-[#ffb59e]" cx="105" cy="58" fill="currentColor" r="4" />
+                <circle className="text-[#00f0ff]" cx="296" cy="107" fill="currentColor" r="4" />
               </svg>
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs font-['Manrope'] pt-2 bg-[#1c1b1d] border border-[#282a36] p-3 rounded-lg gap-2">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-1 bg-[#ff5a1f] rounded"></span>
-                <span className="text-[#e5e1e4] font-medium">Metered Microdose Profile</span>
+                <span className="text-[#e5e1e4] font-medium">Front-Loaded Microdose Target</span>
               </div>
               <div className="flex items-center gap-2 text-[#8d90a5]">
                 <span className="w-3 h-1 bg-[#8d90a5] rounded"></span>
-                <span>Traditional Ingestion (60–90m)</span>
+                <span>200+ mg Bolus Spike &amp; Carryover</span>
               </div>
             </div>
+            <p className="font-['JetBrains_Mono'] text-[10px] text-fuchsia-300/85 leading-relaxed">
+              Personal wellness estimation model (not a medical claim). Bloodstream PK validation: experimental work in progress.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* COA Batch Verification Modal */}
-      {coaVerifiedModal && (
+      {/* Planned QA Target Benchmarks Modal */}
+      {coaTargetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div onClick={() => setCoaVerifiedModal(false)} className="absolute inset-0 bg-black/80 backdrop-blur-md" />
+          <div onClick={() => setCoaTargetModal(false)} className="absolute inset-0 bg-black/80 backdrop-blur-md" />
           <div className="relative w-full max-w-lg bg-[#121318] border border-[#282a36] rounded-2xl shadow-2xl p-6 z-10">
             <div className="flex justify-between items-center pb-3 border-b border-[#282a36] mb-4">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#ff5a1f] text-[22px]">verified</span>
+                <span className="material-symbols-outlined text-[#ffb77f] text-[22px]">science</span>
                 <span className="font-['Space_Grotesk'] text-lg font-bold text-[#e5e1e4]">
-                  Lab Spec Preview: Batch {coaBatchInput}
+                  Target 3rd-Party QA Benchmarks
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => setCoaVerifiedModal(false)}
+                onClick={() => setCoaTargetModal(false)}
                 className="text-[#8d90a5] hover:text-white cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[20px]">close</span>
               </button>
             </div>
 
+            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-400/30 text-xs font-['Manrope'] text-[#e4beb3]/90 mb-4 leading-relaxed">
+              <strong className="text-[#ffb77f]">Pre-Release Notice:</strong> These values represent our engineering quality targets—not certified results from a commercial production lot. Independent 3rd-party CoAs will be published for each lot prior to general public availability.
+            </div>
+
             <div className="space-y-3 text-xs font-['JetBrains_Mono'] mb-6">
-              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                <span className="text-[#8d90a5]">Heavy Metals Target (Pb, Cd, As):</span>
-                <span className="text-[#ffb59e] font-bold">&lt;0.001 PPM</span>
+              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                <span className="text-[#8d90a5]">Heavy Metals Target (Pb, Cd, As, Hg):</span>
+                <span className="text-[#ffb59e] font-bold text-right">Target: Below USP Limits</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                <span className="text-[#8d90a5]">HPLC Active Potency Spec:</span>
-                <span className="text-[#ffb77f] font-bold">10 mg ±2% / spray</span>
+              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                <span className="text-[#8d90a5]">HPLC Dose Uniformity Goal:</span>
+                <span className="text-[#ffb77f] font-bold text-right">Target: 10 mg ±2% / actuation</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                <span className="text-[#8d90a5]">Microbial Colony Spec:</span>
-                <span className="text-[#00f0ff] font-bold">0 CFU/g (STERILE)</span>
+              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                <span className="text-[#8d90a5]">Microbial Purity Standard:</span>
+                <span className="text-[#00f0ff] font-bold text-right">Target: USP &lt;61&gt;/&lt;62&gt; Pass</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between">
-                <span className="text-[#8d90a5]">Aerosol Droplet Mean Diameter:</span>
-                <span className="text-[#e5e1e4] font-bold">5.12 μm ±0.15 μm</span>
+              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex justify-between gap-3">
+                <span className="text-[#8d90a5]">Sealed Flask Payload Cap:</span>
+                <span className="text-[#e5e1e4] font-bold text-right">Target: ≤500 mg AM Max</span>
               </div>
             </div>
 
             <button
               type="button"
-              onClick={() => setCoaVerifiedModal(false)}
+              onClick={() => setCoaTargetModal(false)}
               className="w-full py-2.5 rounded-lg bg-[#ff5a1f] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-xs uppercase tracking-wider hover:bg-[#ff8a00] cursor-pointer"
             >
-              Close Preview
+              Close Target Specs
             </button>
           </div>
         </div>
