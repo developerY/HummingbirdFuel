@@ -11,7 +11,6 @@ import { IntroVideoSection } from './components/IntroVideoSection';
 import { MicrodoseCalculator } from './components/MicrodoseCalculator';
 import { CircadianProtocol } from './components/CircadianProtocol';
 import { DeliveryPhysics } from './components/DeliveryPhysics';
-import { StoreSection } from './components/StoreSection';
 import { Testimonials } from './components/Testimonials';
 import { ContactSection } from './components/ContactSection';
 import { FinalBanner } from './components/FinalBanner';
@@ -182,15 +181,6 @@ export default function App() {
             <CircadianProtocol onLearnMore={() => handleNavigateRoute({ screen: 'science' })} />
 
             <DeliveryPhysics />
-
-            <StoreSection
-              products={PRODUCTS}
-              onAddToCart={(p) => handleAddToCart(p, false, 1)}
-              onViewProduct={(p) => setSelectedProduct(p)}
-              onNavigateToFullStore={() => {
-                handleNavigateRoute({ screen: 'store', subpage: 'all' });
-              }}
-            />
 
             <Testimonials />
 
