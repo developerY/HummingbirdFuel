@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hummingbird-fuel",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "developer@ylabz.com",
+      "allowed_sender_addresses": ["contact@hummingbirdfuel.com"]
+    }
+  ]
+}

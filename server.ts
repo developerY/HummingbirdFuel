@@ -163,10 +163,10 @@ async function sendViaCloudflareEmailService(payload: ContactEmailPayload): Prom
   </body>
 </html>`;
 
-  const emailMessage = {
+  const restEmailPayload = {
     from: fromEmail,
-    to: toEmail,
-    replyTo: payload.email,
+    to: [toEmail],
+    reply_to: payload.email,
     subject: safeSubject,
     text: textBody,
     html: htmlBody,
@@ -189,7 +189,7 @@ async function sendViaCloudflareEmailService(payload: ContactEmailPayload): Prom
           Authorization: `Bearer ${apiToken}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(emailMessage),
+        body: JSON.stringify(restEmailPayload),
         signal: controller.signal,
       });
 
@@ -231,7 +231,12 @@ async function sendViaCloudflareEmailService(payload: ContactEmailPayload): Prom
       const response = await fetch(validatedUrl.toString(), {
         method: 'POST',
         headers,
-        body: JSON.stringify(emailMessage),
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          category: payload.category,
+          message: payload.message,
+        }),
         signal: controller.signal,
       });
 
