@@ -94,25 +94,31 @@ export const ContactScreen: React.FC = () => {
 
         {/* Form and Lab Details Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 bg-[#121318] border border-[#282a36] p-8 md:p-12 rounded-3xl shadow-xl mb-16">
-          {/* Left: Contact Info & Facilities */}
+          {/* Left: Virtual Operations & Contact Info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <h2 className="font-['Space_Grotesk'] text-2xl font-bold text-[#e5e1e4] mb-4">
-                Laboratory Terminals
+                Worldwide Virtual Operations
               </h2>
               <div className="space-y-4 font-['JetBrains_Mono'] text-xs text-[#e4beb3]/90 mb-8">
                 <div className="p-4 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="font-bold text-[#ffb59e] uppercase mb-1">Central R&amp;D Cleanroom</div>
-                  <div>Neuro-Formulation Facility 01</div>
-                  <div className="text-[#8d90a5]">Austin, TX 78701 • USA</div>
-                  <div className="text-[#ffb77f] mt-1">Status: Active Batch Bottling</div>
+                  <div className="font-bold text-[#ffb59e] uppercase mb-1 flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[16px]">public</span>
+                    <span>Global Virtual Organization</span>
+                  </div>
+                  <div>Distributed Engineering &amp; Formulation R&amp;D</div>
+                  <div className="text-[#8d90a5]">100% Remote • Operating Worldwide</div>
+                  <div className="text-[#ffb77f] mt-1">Status: Closed Alpha / Beta Development</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#1c1b1d] border border-[#282a36]">
-                  <div className="font-bold text-[#00f0ff] uppercase mb-1">European Pharmacokinetics Lab</div>
-                  <div>Neuro-Metabolic Synthesis Unit</div>
-                  <div className="text-[#8d90a5]">CH-8005 Zürich • Switzerland</div>
-                  <div className="text-[#00f0ff] mt-1">Status: HPLC Quality Assurance</div>
+                  <div className="font-bold text-[#00f0ff] uppercase mb-1 flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[16px]">hub</span>
+                    <span>Digital-First Support</span>
+                  </div>
+                  <div>Online-Only Inquiries &amp; Collaboration</div>
+                  <div className="text-[#8d90a5]">No physical storefronts or public walk-in offices</div>
+                  <div className="text-[#00f0ff] mt-1">Response Window: Worldwide Async Support</div>
                 </div>
 
                 <div className="flex items-center gap-2 pt-2 text-[#8d90a5]">

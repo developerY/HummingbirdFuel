@@ -91,8 +91,8 @@ export const ContactSection: React.FC = () => {
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0">location_on</span>
-                  <span>Neuro-Formulation Labs • Austin, TX &amp; Zurich, CH</span>
+                  <span className="material-symbols-outlined text-[#ffb77f] text-[20px] shrink-0">public</span>
+                  <span>Worldwide Virtual Company • Remote Global Operations</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="material-symbols-outlined text-[#ffb95a] text-[20px] shrink-0">verified_user</span>

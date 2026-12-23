@@ -49,8 +49,8 @@ export const FinalBanner: React.FC<FinalBannerProps> = ({
 
         <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 mt-14 text-[#8d90a5] font-['JetBrains_Mono'] text-xs uppercase">
           <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[18px] text-[#ffb59e]">verified</span>
-            cGMP Facility
+            <span className="material-symbols-outlined text-[18px] text-[#ffb59e]">public</span>
+            Worldwide Virtual R&amp;D
           </span>
           <span className="flex items-center gap-1.5">
             <span className="material-symbols-outlined text-[18px] text-[#ffb77f]">local_shipping</span>

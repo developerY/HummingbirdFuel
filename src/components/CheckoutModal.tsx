@@ -16,16 +16,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 }) => {
   const [step, setStep] = useState<'details' | 'payment' | 'success'>('details');
   const [formData, setFormData] = useState({
-    firstName: 'Alex',
-    lastName: 'Mercer',
-    email: 'alex@performance.bio',
-    address: '404 Silicon Way, Suite 800',
-    city: 'Austin',
-    state: 'TX',
-    zip: '78701',
-    cardNumber: '•••• •••• •••• 4242',
-    expDate: '12/28',
-    cvv: '891'
+    firstName: '',
+    lastName: '',
+    email: '',
+    address: '',
+    city: '',
+    state: '',
+    zip: '',
+    cardNumber: '',
+    expDate: '',
+    cvv: ''
   });
   const [orderNumber, setOrderNumber] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
