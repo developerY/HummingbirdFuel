@@ -126,8 +126,7 @@ export default function App() {
   };
 
   const handleCheckout = () => {
-    setIsCartOpen(false);
-    setIsCheckoutOpen(true);
+    showToast('Checkout is disabled — products are currently in closed alpha/beta testing only.');
   };
 
   const handleOrderComplete = () => {

@@ -233,17 +233,30 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               </div>
 
-              {/* Checkout Trigger */}
+              {/* Closed Alpha/Beta Notice */}
+              <div className="p-3 rounded-lg bg-[#1c1b1d] border border-[#282a36] flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-[16px] text-[#8d90a5] mt-0.5 shrink-0">science</span>
+                <p className="font-['Manrope'] text-[11px] leading-relaxed text-[#8d90a5]">
+                  <span className="font-['JetBrains_Mono'] text-[#c6c7d4] uppercase tracking-wider font-semibold">Closed Alpha / Beta Only:</span>{' '}
+                  Our products are currently in closed alpha/beta testing and are not yet available to the general public.
+                </p>
+              </div>
+
+              {/* Checkout Trigger (Disabled - Closed Alpha/Beta) */}
               <button
-                onClick={onCheckout}
-                className="w-full py-3.5 rounded-lg bg-gradient-to-r from-[#ff5a1f] to-[#ff8a00] text-[#0e0e10] font-['Space_Grotesk'] font-bold text-sm uppercase tracking-wide hover:brightness-110 shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                type="button"
+                disabled
+                aria-disabled="true"
+                onClick={(e) => e.preventDefault()}
+                title="Checkout is disabled during closed alpha/beta testing"
+                className="w-full py-3.5 rounded-lg bg-[#24262f] border border-[#353746] text-[#7b7e92] font-['Space_Grotesk'] font-bold text-sm uppercase tracking-wide flex items-center justify-center gap-2 cursor-not-allowed opacity-70 select-none"
               >
                 <span className="material-symbols-outlined text-[18px]">lock</span>
                 <span>Proceed to Precision Checkout</span>
               </button>
 
-              <div className="text-center font-['JetBrains_Mono'] text-[10px] text-[#8d90a5]">
-                🔒 256-bit Encrypted SSL • 30-Day Money-Back Guarantee
+              <div className="text-center font-['JetBrains_Mono'] text-[10px] text-[#7b7e92] uppercase tracking-wider">
+                Closed Alpha / Beta Testing • Not Available to the General Public
               </div>
             </div>
           )}
